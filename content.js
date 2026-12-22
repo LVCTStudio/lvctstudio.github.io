@@ -1,0 +1,495 @@
+/* ==========================================================================
+   LVCT Studio: TODO EL CONTENIDO EDITABLE DEL SITIO
+   Cambia textos, proyectos, fechas y enlaces aquí. No hace falta tocar
+   script.js, light.js ni styles.css.
+   Cada texto tiene dos versiones: es (español) y en (inglés).
+   ========================================================================== */
+
+const STUDIO = {
+  email: "arqlauracamargot@gmail.com",
+
+  // Correo automático del formulario. Crea un formulario en formspree.io o
+  // web3forms.com y pega aquí la dirección que te den. Si queda vacío, el
+  // botón abre el correo de la persona con el mensaje ya escrito.
+  formEndpoint: "",
+
+  // Si quedan vacíos, no se muestran.
+  whatsapp: "_lvct.222_",    // nombre de usuario sin @, o número con indicativo: "57300..."
+  links: { LinkedIn: "https://www.linkedin.com/in/laura-valentina-camargo-toro-14046021b/", Instagram: "", Behance: "" },
+
+  // Proyectos en desarrollo que aún no tienen render:
+  // true = se ven con un espacio reservado; false = se ocultan hasta tener imagen.
+  showPending: false,
+
+  // Horario de atención, hora de Bogotá. Días: 0 domingo, 1 lunes ... 6 sábado.
+  hours: [
+    { days: [1, 2, 3, 4, 5], open: [[8, 12], [14, 18]], es: ["Lunes a viernes", "8:00 a. m. – 12:00 m. y 2:00 – 6:00 p. m."], en: ["Monday to Friday", "8:00 am – 12:00 pm and 2:00 – 6:00 pm"] },
+    { days: [6], open: [[9, 12]], es: ["Sábado", "9:00 a. m. – 12:00 m."], en: ["Saturday", "9:00 am – 12:00 pm"] },
+    { days: [0], open: [], es: ["Domingo", "Cerrado"], en: ["Sunday", "Closed"] }
+  ],
+
+  // Datos que la política de privacidad debe incluir (Decreto 1377 de 2013, art. 13).
+  legal: { address: "", phone: "", effective: { es: "22 de diciembre de 2026", en: "22 December 2026" } }
+};
+
+const TEXT = {
+  es: {
+    title: "LVCT Studio, Laura Valentina Camargo Toro, arquitecta en Bogotá",
+    skip: "Saltar al contenido",
+    nav: { work: "Proyectos", studio: "Estudio", contact: "Contacto" },
+    langButton: "English",
+    langLabel: "Switch to English",
+    heroTitle: "Arquitectura de la atmósfera, donde la <em>luz</em> se vuelve espacio",
+    heroLead: "Soy Laura Camargo, arquitecta e interiorista en Bogotá. Diseño espacios y mobiliario a medida, y los desarrollo en BIM hasta el detalle constructivo.",
+    heroWork: "Ver proyectos",
+    heroContact: "Escribirme",
+    roomLabel: "Hora del día",
+    roomAlt: "Paisaje imaginario: un arco sobre el agua, una escalera que sube hacia una nube y una esfera borgoña. El cielo cambia según la hora elegida.",
+    roomNote: "Mueve la hora: el lugar es imaginario, el sol es el de Bogotá hoy.",
+    roomState: (time, alt) => `${time}, hora solar. Sol a ${alt}° de altura`,
+    workTitle: "Proyectos",
+    open: "Ver proyecto",
+    ongoingTitle: "En desarrollo",
+    pending: "Render en preparación",
+    studioTitle: "Estudio",
+    bio: [
+      "Soy arquitecta e interiorista especializada en metodología BIM, coordinación técnica y diseño de mobiliario a medida. Trabajo desde la planimetría ejecutiva hasta el render y el recorrido virtual, para que la idea llegue a obra sin perder precisión.",
+      "Me interesan la arquitectura sostenible y bioclimática, la luz natural y los materiales honestos."
+    ],
+    servicesTitle: "Qué hago",
+    experienceTitle: "Experiencia",
+    educationTitle: "Formación",
+    toolsTitle: "Herramientas",
+    contactTitle: "Conversemos sobre tu próximo espacio",
+    contactLead: "Cuéntame qué quieres hacer y dónde. Trabajo en español e inglés.",
+    copy: "Copiar correo",
+    copied: "Correo copiado",
+    whatsapp: "Escribir por WhatsApp",
+    hoursTitle: "Horario de atención",
+    hoursNote: "Hora de Bogotá (UTC−5).",
+    openNow: "Abierto ahora.",
+    closedNow: "Cerrado ahora: escríbeme y respondo en el próximo horario.",
+    form: {
+      name: "Nombre",
+      email: "Correo electrónico",
+      type: "¿Qué necesitas?",
+      types: ["Diseño arquitectónico", "Diseño interior", "Mobiliario a medida", "Modelado BIM o renders", "Otro"],
+      place: "Ciudad (opcional)",
+      message: "Cuéntame del proyecto",
+      hint: "Tipo de espacio, medidas aproximadas y fecha en que lo necesitas.",
+      consentBefore: "Autorizo el uso de mis datos para responder esta consulta, según la",
+      consentLink: "política de privacidad",
+      send: "Enviar consulta",
+      sending: "Enviando",
+      errName: "Escribe tu nombre.",
+      errEmail: "Escribe un correo válido, por ejemplo nombre@correo.com.",
+      errMessage: "Describe el proyecto en una o dos frases.",
+      errConsent: "Marca la autorización para poder responderte.",
+      sent: "Consulta enviada. Te responderé al correo que escribiste.",
+      mail: "Se abrió tu aplicación de correo con el mensaje listo; falta que lo envíes desde allí. Si no se abrió, escribe a",
+      failed: "No se pudo enviar. Tu texto sigue aquí: inténtalo de nuevo o escribe a",
+      subject: "Consulta de proyecto"
+    },
+    sheet: { close: "Cerrar", context: "Contexto", place: "Lugar", year: "Año", type: "Tipo", role: "Mi trabajo", tools: "Herramientas", prev: "Anterior", next: "Siguiente" },
+    privacy: "Política de privacidad",
+    top: "Volver arriba"
+  },
+
+  en: {
+    title: "LVCT Studio, Laura Valentina Camargo Toro, architect in Bogotá",
+    skip: "Skip to content",
+    nav: { work: "Projects", studio: "Studio", contact: "Contact" },
+    langButton: "Español",
+    langLabel: "Cambiar a español",
+    heroTitle: "Architecture of atmosphere, where <em>light</em> becomes space",
+    heroLead: "I am Laura Camargo, an architect and interior designer based in Bogotá. I design spaces and bespoke furniture, developing each project in BIM from concept through to construction detailing.",
+    heroWork: "View projects",
+    heroContact: "Get in touch",
+    roomLabel: "Time of day",
+    roomAlt: "Imaginary landscape: a freestanding arch over still water, a flight of floating steps ascending into a cloud, and a burgundy sphere. The sky changes with the selected time.",
+    roomNote: "The setting is imaginary; the sun follows today’s path over Bogotá.",
+    roomState: (time, alt) => `${time} solar time. Sun ${alt}° above the horizon`,
+    workTitle: "Projects",
+    open: "View project",
+    ongoingTitle: "In progress",
+    pending: "Render forthcoming",
+    studioTitle: "Studio",
+    bio: [
+      "I am an architect and interior designer specialising in BIM methodology, technical coordination and bespoke furniture. My work spans construction documentation, photorealistic rendering and virtual walkthroughs, ensuring that design intent is carried through to site with precision.",
+      "My practice is grounded in sustainable and bioclimatic design, the qualities of natural light and an honest expression of materials."
+    ],
+    servicesTitle: "Services",
+    experienceTitle: "Experience",
+    educationTitle: "Education and licensure",
+    toolsTitle: "Software",
+    contactTitle: "Let’s discuss your next space",
+    contactLead: "Tell me about your project, its location and what you hope to achieve. I work in both English and Spanish.",
+    copy: "Copy email address",
+    copied: "Email address copied",
+    whatsapp: "Message on WhatsApp",
+    hoursTitle: "Office hours",
+    hoursNote: "All times are Bogotá time (UTC−5).",
+    openNow: "Currently open.",
+    closedNow: "Currently closed. Leave a message and I will reply when the studio reopens.",
+    form: {
+      name: "Name",
+      email: "Email address",
+      type: "Service required",
+      types: ["Architectural design", "Interior design", "Bespoke furniture", "BIM modelling or visualisation", "Other"],
+      place: "Project location (optional)",
+      message: "Project brief",
+      hint: "Type of space, approximate floor area and intended timeline.",
+      consentBefore: "I consent to the processing of my personal data for the purpose of responding to this enquiry, in accordance with the",
+      consentLink: "privacy policy",
+      send: "Send enquiry",
+      sending: "Sending",
+      errName: "Please enter your name.",
+      errEmail: "Please enter a valid email address, for example name@email.com.",
+      errMessage: "Please describe the project in a sentence or two.",
+      errConsent: "Please give your consent so that I can respond.",
+      sent: "Your enquiry has been sent. I will reply to the email address provided.",
+      mail: "Your email application should have opened with the message drafted; please send it from there to complete your enquiry. If it did not open, write to",
+      failed: "Your enquiry could not be sent. Your text has been kept, so please try again or write to",
+      subject: "Project enquiry"
+    },
+    sheet: { close: "Close", context: "Context", place: "Location", year: "Year", type: "Typology", role: "Scope of work", tools: "Software", prev: "Previous", next: "Next" },
+    privacy: "Privacy policy",
+    top: "Back to top"
+  }
+};
+
+/* PROYECTOS. El orden de la lista es el orden en la página.
+   images: [archivo, ancho, alto, pie en español, pie en inglés]. La primera es la portada.
+   Con progress: true aparece en "En desarrollo". Ahí cada imagen es un espacio
+   reservado: guarda tu render en assets/ con ese nombre exacto y aparece solo.
+   Cuando el proyecto esté terminado, borra la línea progress: true. */
+const PROJECTS = [
+  {
+    id: "maratu",
+    context: { es: "Proyecto académico, Universidad Católica de Colombia", en: "Academic project, Universidad Católica de Colombia" },
+    year: "2023",
+    title: { es: "Centro de Artes Digitales Maratú", en: "Maratú Digital Arts Centre" },
+    type: { es: "Equipamiento cultural", en: "Cultural facility" },
+    place: { es: "Barrio Maratú, Engativá, Bogotá", en: "Maratú, Engativá, Bogotá" },
+    role: { es: "Diseño arquitectónico, análisis urbano y visualización", en: "Architectural design, urban analysis and visualisation" },
+    summary: {
+      es: "Arte y tecnología en un barrio residencial de Engativá. Tres niveles perforados por vacíos llevan luz al interior, y una plaza conecta el edificio con el barrio.",
+      en: "A centre for art and technology in a residential district of Engativá. Voids carved through its three storeys draw daylight deep into the plan, while a public plaza anchors the building in its neighbourhood."
+    },
+    text: {
+      es: ["El volumen parte de un prisma que se perfora en el primer nivel, se dilata en el segundo y se abre con vacíos verticales.", "La orientación solar y los vientos definieron la implantación: el estudio de asoleación guía la eficiencia energética y el confort de los espacios. El conjunto enlaza equipamientos y lotes de oportunidad del sector."],
+      en: ["The massing originates in a simple prism, carved away at ground level, extended on the floor above and punctuated by vertical voids.", "Solar orientation and prevailing winds determined the siting, with solar analysis informing both energy performance and occupant comfort. At the urban scale, the scheme connects existing community facilities with underused plots."]
+    },
+    tools: [],
+    images: [
+      ["maratu-plaza.jpg", 1600, 900, "Render de la plaza y la fachada principal", "Exterior render: public plaza and principal façade"],
+      ["maratu-esquina.jpg", 1600, 900, "Render desde la esquina, con la celosía vertical", "Exterior render: corner view with vertical screen façade"],
+      ["maratu-interior.jpg", 1152, 648, "Render interior: vacío central y luz cenital", "Interior render: central void with overhead daylighting"],
+      ["maratu-axonometria.jpg", 1396, 717, "Axonometría del conjunto", "Axonometric view of the scheme"],
+      ["maratu-planta.jpg", 1464, 896, "Planta del primer nivel", "Ground floor plan"]
+    ]
+  },
+  {
+    id: "pedrosillo",
+    context: { es: "Proyecto académico, prácticas en LNG Arquitectos", en: "Academic project, internship at LNG Arquitectos" },
+    year: "2022",
+    title: { es: "Diseño Interior Pedrosillo", en: "Pedrosillo House Refurbishment" },
+    type: { es: "Reforma de vivienda", en: "Residential refurbishment" },
+    place: { es: "Salamanca, España", en: "Salamanca, Spain" },
+    role: { es: "Levantamiento, modelo BIM, diseño interior y visualización", en: "Measured survey, BIM modelling, interior design and visualisation" },
+    summary: {
+      es: "Una casa de dos plantas, rígida y poco eficiente, se vuelve clara y continua sin perder su estructura.",
+      en: "The refurbishment of a compartmentalised two-storey house into a legible, free-flowing home, with its original structure retained."
+    },
+    text: {
+      es: ["La distribución original obligaba a cruzar zonas de servicio para llegar a los espacios comunes. La cocina y el comedor se reubican para ganar luz, ventilación y relación con el exterior, y los pasillos se reducen. Arriba, dormitorios y baño se redistribuyen en estancias más equilibradas.", "La fachada pasa de verde a blanco. El color claro refleja más radiación solar y reduce la ganancia térmica."],
+      en: ["The existing layout required occupants to pass through service areas to reach the communal rooms. The kitchen and dining area were relocated to improve daylight, natural ventilation and the connection with the outdoors, while circulation space was reduced. On the upper floor, the bedrooms and bathroom were reconfigured into better-proportioned rooms.", "The façade was changed from green to white: the lighter finish has a higher solar reflectance and therefore reduces heat gain through the envelope."]
+    },
+    tools: ["AutoCAD", "ArchiCAD", "Twinmotion"],
+    images: [
+      ["pedrosillo-fachada.jpg", 1536, 1024, "Visualización de la fachada reformada", "Visualisation of the refurbished exterior"],
+      ["pedrosillo-sur-antes.jpg", 1008, 560, "Antes: fachada sur", "Existing: south elevation"],
+      ["pedrosillo-sur-despues.jpg", 999, 540, "Después: fachada sur", "Proposed: south elevation"],
+      ["pedrosillo-planta-antes.jpg", 509, 530, "Antes: planta baja", "Existing: ground floor plan"],
+      ["pedrosillo-planta-despues.jpg", 515, 550, "Después: planta baja", "Proposed: ground floor plan"]
+    ]
+  },
+  {
+    id: "kurandza",
+    context: { es: "Proyecto académico, octavo semestre, Universidad Católica de Colombia", en: "Academic project, eighth semester, Universidad Católica de Colombia" },
+    year: "2022",
+    title: { es: "Centro de Aprendizaje Kurandza", en: "Kurandza Learning Centre" },
+    type: { es: "Equipamiento educativo", en: "Educational facility" },
+    place: { es: "Chivonguene, Gaza, Mozambique", en: "Chivonguene, Gaza, Mozambique" },
+    role: { es: "Diseño arquitectónico, detalle constructivo y paisaje", en: "Architectural design, construction detailing and landscape design" },
+    summary: {
+      es: "Un lugar para que niñas y mujeres de la comunidad completen sus estudios, organizado alrededor de un patio.",
+      en: "A learning centre arranged around a central courtyard, conceived to enable girls and women in the community to complete their education."
+    },
+    text: {
+      es: ["El centro atiende sobre todo a niñas de 6 a 19 años y también recibe a sus hijos pequeños. Los usos se reparten en pabellones alrededor de un espacio central, con límites claros entre lo común y lo privado.", "Cubierta ligera de estructura de madera, muros calados con patrones y sistemas de bajo consumo: recolección de agua lluvia, torre de agua y baños de compostaje."],
+      en: ["The centre primarily serves girls aged 6 to 19 and also provides care for students’ young children. The programme is distributed across a series of pavilions set around a central open space, establishing clear thresholds between communal and private areas.", "A lightweight timber roof structure and patterned, perforated walls are combined with low-impact systems, including rainwater harvesting, a water tower and composting toilets."]
+    },
+    tools: [],
+    images: [
+      ["kurandza-patio.jpg", 1280, 720, "Render del patio central", "Exterior render: central courtyard"],
+      ["kurandza-seccion.jpg", 922, 570, "Corte constructivo en perspectiva", "Perspective section showing the construction build-up"],
+      ["kurandza-pabellon.jpg", 502, 218, "Render de un pabellón con muro calado", "Exterior render: pavilion with perforated wall"],
+      ["kurandza-exterior.jpg", 502, 226, "Render del acceso entre árboles", "Exterior render: approach through the trees"],
+      ["kurandza-conjunto.jpg", 574, 453, "Vista aérea de la implantación", "Aerial view of the site layout"]
+    ]
+  },
+  {
+    id: "san-cristobal",
+    context: { es: "Proyecto académico, Universidad Católica de Colombia", en: "Academic project, Universidad Católica de Colombia" },
+    year: "2021",
+    title: { es: "Vivienda San Cristóbal I y II", en: "San Cristóbal Housing I & II" },
+    type: { es: "Vivienda colectiva", en: "Collective housing" },
+    place: { es: "San Cristóbal, Bogotá", en: "San Cristóbal, Bogotá" },
+    role: { es: "Diseño arquitectónico y urbano, detalle constructivo y visualización", en: "Architectural and urban design, construction detailing and visualisation" },
+    summary: {
+      es: "Apartamentos de varias tipologías, comercio y espacio público frente a la ronda del río Fucha.",
+      en: "A mixed-use housing scheme combining a range of apartment types, retail units and public space alongside the Fucha River corridor."
+    },
+    text: {
+      es: ["El proyecto responde a la pendiente del terreno y a la falta de vegetación del sector. Un zócalo de comercio y zonas sociales libera la cubierta para áreas verdes, y el espacio público se compone como una trama de zonas duras y blandas.", "Las tipologías van del apartamento para una persona al de familia, algunas en dos niveles."],
+      en: ["The project responds to a sloping site and a marked lack of vegetation in the area. A podium accommodates retail units and communal amenities, the rooftops are given over to planted terraces, and the public realm is composed as an interplay of hard and soft landscaping.", "Dwellings range from single-occupancy units to family apartments, including a number of duplexes."]
+    },
+    tools: [],
+    images: [
+      ["san-cristobal-aerea.jpg", 1268, 678, "Render aéreo del conjunto", "Aerial render of the scheme"],
+      ["san-cristobal-calle.jpg", 770, 442, "Render desde la calle", "Exterior render: street view"],
+      ["san-cristobal-interior.jpg", 478, 228, "Render interior de un apartamento en dos niveles", "Interior render: duplex apartment"],
+      ["san-cristobal-axonometria.jpg", 777, 530, "Axonometría general", "General axonometric view"],
+      ["san-cristobal-detalle.jpg", 513, 715, "Axonometría constructiva", "Axonometric construction detail"]
+    ]
+  },
+  {
+    id: "casa-eclectica",
+    progress: true,
+    context: { es: "Proyecto propio", en: "Independent project" },
+    year: "2026",
+    title: { es: "Casa ecléctica", en: "Eclectic house" },
+    type: { es: "Vivienda unifamiliar", en: "Single-family dwelling" },
+    place: { es: "Medellín, Colombia", en: "Medellín, Colombia" },
+    role: { es: "Diseño y modelado BIM", en: "Design and BIM modelling" },
+    summary: {
+      es: "Una casa de dos pisos con mobiliario diseñado en la misma estética ecléctica.",
+      en: "A two-storey dwelling whose architecture and furniture share a single eclectic design language."
+    },
+    text: {
+      es: ["La distribución amplía los espacios de uso diario para que la casa sea cómoda. El segundo piso reúne las alcobas alrededor de un baño compartido."],
+      en: ["The layout gives generous proportions to the principal living spaces. On the upper floor, the bedrooms are arranged around a shared bathroom."]
+    },
+    tools: ["Revit"],
+    images: [
+      ["casa-eclectica-1.jpg", 1600, 1067, "Render principal", "Main render"],
+      ["casa-eclectica-2.jpg", 1600, 1067, "Fachada", "Façade"],
+      ["casa-eclectica-3.jpg", 1600, 1067, "Interior", "Interior"]
+    ]
+  },
+  {
+    id: "mobiliario",
+    progress: true,
+    context: { es: "Proyecto propio", en: "Independent project" },
+    year: "2026",
+    title: { es: "Mobiliario paramétrico", en: "Parametric furniture" },
+    type: { es: "Colección de LVCT Studio", en: "LVCT Studio collection" },
+    place: { es: "Bogotá, Colombia", en: "Bogotá, Colombia" },
+    role: { es: "Diseño de mobiliario y modelado paramétrico", en: "Furniture design and parametric modelling" },
+    summary: {
+      es: "Cocinas modulares de estilo mid-century, en línea o en L, y muebles de baño de 0,60 × 0,60 m con bordes redondeados.",
+      en: "Modular kitchens in a mid-century idiom, in linear and L-shaped configurations, together with 0.60 × 0.60 m vanity units with rounded edges."
+    },
+    text: {
+      es: ["Cada pieza es una familia paramétrica: se ajusta a las medidas del espacio y conserva sus proporciones y su documentación técnica.", "Las familias se integran en modelos BIM residenciales para dimensionar, documentar y visualizar el mueble en su lugar."],
+      en: ["Each piece is developed as a parametric family that adapts to the dimensions of the space while preserving its proportions and associated technical documentation.", "The families can be integrated into residential BIM models, allowing each piece to be dimensioned, documented and visualised in context."]
+    },
+    tools: ["Revit", "Solid Edge"],
+    images: [
+      ["mobiliario-1.jpg", 1600, 1067, "Render de la cocina", "Kitchen render"],
+      ["mobiliario-2.jpg", 1600, 1067, "Versión en L", "L-shaped configuration"],
+      ["mobiliario-3.jpg", 1600, 1067, "Mueble de baño", "Vanity unit"]
+    ]
+  },
+  {
+    id: "cafeteria",
+    progress: true,
+    context: { es: "Proyecto propio", en: "Independent project" },
+    year: "2026",
+    title: { es: "Cafetería mid-century", en: "Mid-century café" },
+    type: { es: "Interior comercial", en: "Hospitality interior" },
+    place: { es: "", en: "" },
+    role: { es: "Diseño y modelado BIM", en: "Design and BIM modelling" },
+    summary: {
+      es: "Una cafetería de esquina con barra en L, reservados y una tarima elevada.",
+      en: "A corner café organised around an L-shaped bar, with booth seating and a raised platform."
+    },
+    text: {
+      es: ["El mobiliario se diseña a medida como familias de Revit: reservados, mesas, sillas, barra y vitrina para copas."],
+      en: ["All joinery and loose furniture is purpose-designed and modelled as Revit families, including the booths, tables, chairs, bar counter and glassware display cabinet."]
+    },
+    tools: ["Revit"],
+    images: [
+      ["cafeteria-1.jpg", 1600, 1067, "Render principal", "Main render"],
+      ["cafeteria-2.jpg", 1600, 1067, "Barra", "Bar"],
+      ["cafeteria-3.jpg", 1600, 1067, "Zona de reservados", "Booth seating"]
+    ]
+  },
+  {
+    id: "torre",
+    progress: true,
+    context: { es: "Proyecto propio", en: "Independent project" },
+    year: "2026",
+    title: { es: "Torre de vivienda", en: "Residential tower" },
+    type: { es: "Vivienda colectiva", en: "Collective housing" },
+    place: { es: "", en: "" },
+    role: { es: "Diseño y modelado BIM", en: "Design and BIM modelling" },
+    summary: {
+      es: "Siete niveles organizados en espiral alrededor de un atrio circular con escalera helicoidal.",
+      en: "A seven-storey residential tower with a pinwheel plan, organised around a circular atrium and a helical staircase."
+    },
+    text: {
+      es: ["El primer nivel reúne los espacios comunes a doble altura. Arriba, los apartamentos se reparten alrededor del atrio, en diálogo con la obra de Tadao Ando."],
+      en: ["Double-height communal spaces occupy the ground floor. Above, the apartments are arranged around the atrium in a composition informed by the work of Tadao Ando."]
+    },
+    tools: ["Revit"],
+    images: [
+      ["torre-1.jpg", 1600, 1067, "Render principal", "Main render"],
+      ["torre-2.jpg", 1600, 1067, "Atrio", "Atrium"],
+      ["torre-3.jpg", 1600, 1067, "Interior", "Interior"]
+    ]
+  },
+  {
+    id: "valquiria",
+    progress: true,
+    context: { es: "Proyecto propio", en: "Independent project" },
+    year: "2026",
+    title: { es: "Edificio Valquiria", en: "Valquiria Building" },
+    type: { es: "Edificio de inspiración art nouveau", en: "Art Nouveau-inspired building" },
+    place: { es: "", en: "" },
+    role: { es: "Diseño y modelado BIM", en: "Design and BIM modelling" },
+    summary: {
+      es: "Estructura de acero, fachada de ladrillo y vanos curvos, en cinco niveles.",
+      en: "A five-storey steel-framed building with a brick façade and curved openings."
+    },
+    text: {
+      es: ["Ventanas, puertas y barandas se modelan pieza por pieza según su ficha de diseño, y el ladrillo sigue el contorno de cada vano."],
+      en: ["Windows, doors and balustrades are individually modelled from their specification sheets, with the brickwork following the contour of each opening."]
+    },
+    tools: ["Revit"],
+    images: [
+      ["valquiria-1.jpg", 1600, 1067, "Render principal", "Main render"],
+      ["valquiria-2.jpg", 1600, 1067, "Fachada", "Façade"],
+      ["valquiria-3.jpg", 1600, 1067, "Detalle de ventana", "Window detail"]
+    ]
+  },
+  {
+    id: "museo-colonial",
+    progress: true,
+    context: { es: "Proyecto académico, máster MIRDIA", en: "Academic project, MIRDIA master’s" },
+    year: "2026–2027",
+    title: { es: "Museo Colonial, Sala 5", en: "Museo Colonial, Room 5" },
+    type: { es: "Diagnóstico lumínico", en: "Lighting assessment for heritage conservation" },
+    place: { es: "Bogotá, Colombia", en: "Bogotá, Colombia" },
+    role: { es: "Modelo BIM, simulación y análisis lumínico", en: "BIM modelling, lighting simulation and analysis" },
+    summary: {
+      es: "Un método para medir y simular la luz que reciben las obras de una sala histórica, sin intervenir el edificio.",
+      en: "A non-invasive methodology for measuring and simulating the light exposure of artworks in a historic gallery, with no alteration to the building fabric."
+    },
+    text: {
+      es: ["La metodología lleva el modelo de Autodesk Revit a DIALux evo y contrasta la simulación con mediciones de luxómetro. Sirve para evaluar la luz natural y artificial y apoyar la conservación preventiva.", "Es el trabajo fin de máster del MIRDIA (universidades de Almería, Málaga y Córdoba). La defensa está prevista para febrero de 2027."],
+      en: ["The workflow transfers the Autodesk Revit model to DIALux evo and validates the simulation against on-site illuminance measurements. Both daylight and electric lighting are assessed in support of preventive conservation.", "The project forms my master’s thesis for the MIRDIA programme, run jointly by the universities of Almería, Málaga and Córdoba. The defence is scheduled for February 2027."]
+    },
+    tools: ["Revit", "DIALux evo", "Twinmotion"],
+    images: [
+      ["museo-colonial-1.jpg", 1600, 1067, "Render principal", "Main render"],
+      ["museo-colonial-2.jpg", 1600, 1067, "Simulación lumínica", "Lighting simulation"],
+      ["museo-colonial-3.jpg", 1600, 1067, "Modelo BIM de la sala", "BIM model of the gallery"]
+    ]
+  }
+];
+
+const SERVICES = [
+  { es: ["Arquitectura sostenible y bioclimática", "Proyectos pensados desde el clima, la luz natural y el confort pasivo."], en: ["Sustainable and bioclimatic architecture", "Design driven by climate, daylight and passive environmental strategies."] },
+  { es: ["Diseño interior", "Redistribución, materiales e iluminación para vivir mejor lo que ya existe."], en: ["Interior design", "Spatial reconfiguration, material selection and lighting design that realise the potential of existing spaces."] },
+  { es: ["Mobiliario a medida", "Del concepto a los planos de despiece, la carpintería y los materiales para fabricar."], en: ["Bespoke furniture", "From concept design to cutting lists, joinery drawings and material specifications for fabrication."] },
+  { es: ["BIM y visualización", "Modelos, planimetría ejecutiva, renders y recorridos virtuales."], en: ["BIM and visualisation", "BIM models, construction drawings, photorealistic renders and virtual walkthroughs."] }
+];
+
+/* [fechas, título, detalle] */
+const EXPERIENCE = [
+  { es: ["2024 – hoy", "Arquitecta, diseñadora de mobiliario y visualizadora 3D", "Independiente, Bogotá"], en: ["2024 – present", "Architect, furniture designer and 3D visualiser", "Self-employed, Bogotá"] },
+  { es: ["Ene – mar 2025", "Residente de obra (temporal)", "Akanto Estudio, Bogotá"], en: ["Jan – Mar 2025", "Site architect (temporary position)", "Akanto Estudio, Bogotá"] },
+  { es: ["Feb – jul 2022", "Prácticas en arquitectura e interiorismo", "LNG Arquitectos, Salamanca"], en: ["Feb – Jul 2022", "Architecture and interior design internship", "LNG Arquitectos, Salamanca"] }
+];
+const EDUCATION = [
+  { es: ["2025 – 2027", "Máster en Representación y Diseño en Ingeniería y Arquitectura, en curso", "Universidades de Almería, Málaga y Córdoba"], en: ["2025 – 2027", "Master’s in Representation and Design in Engineering and Architecture, in progress", "Universities of Almería, Málaga and Córdoba"] },
+  { es: ["2024 – 2025", "Máster Internacional Doble en Arquitectura Interior, Decoración y Diseño 3D", "ESNECA Business School"], en: ["2024 – 2025", "Dual International Master’s in Interior Architecture, Decoration and 3D Design", "ESNECA Business School"] },
+  { es: ["2019 – 2024", "Arquitecta", "Universidad Católica de Colombia. Matrícula profesional CPNAA"], en: ["2019 – 2024", "Bachelor of Architecture", "Universidad Católica de Colombia. Registered architect, CPNAA (Colombia)"] }
+];
+const TOOLS = [
+  { es: "BIM, CAD y cálculo", en: "BIM, CAD and structural analysis", list: "Revit, ArchiCAD, AutoCAD, CYPE, OpenBIM, Solid Edge, DIALux evo" },
+  { es: "Modelado y visualización", en: "3D modelling and visualisation", list: "SketchUp, Blender, V-Ray, Lumion, Twinmotion, Unreal Engine" },
+  { es: "SIG, fotogrametría y diseño", en: "GIS, photogrammetry and graphic design", list: "Metashape, Pix4D, CloudCompare, QGIS, Mission Planner, TerrSet, Adobe, Canva" }
+];
+
+/* POLÍTICA DE PRIVACIDAD. Dirección y teléfono salen de STUDIO.legal. */
+const PRIVACY = {
+  es: (s) => `
+    <h2>Política de privacidad</h2>
+    <p>Rige desde el ${s.legal.effective.es}. Se aplica la Ley 1581 de 2012 y el Decreto 1377 de 2013, compilado en el Decreto 1074 de 2015 (Colombia).</p>
+    <h3>Quién responde por tus datos</h3>
+    <p>Laura Valentina Camargo Toro, LVCT Studio. Domicilio: Bogotá, Colombia.${s.legal.address ? ` Dirección: ${s.legal.address}.` : ""}${s.legal.phone ? ` Teléfono: ${s.legal.phone}.` : ""} Correo: <a href="mailto:${s.email}">${s.email}</a>. En ese correo atiendo directamente peticiones, consultas y reclamos.</p>
+    <h3>Qué datos uso y para qué</h3>
+    <ul>
+      <li>Nombre, correo, ciudad y descripción del proyecto, para responder tu consulta y preparar una propuesta. Si escribes por WhatsApp, también tu usuario o número.</li>
+      <li>Si me contratas, los datos necesarios para desarrollar el proyecto y cumplir las obligaciones contractuales, contables y legales.</li>
+      <li>Fotografías, renders o planos de tu proyecto se publican solo con tu autorización expresa y separada.</li>
+    </ul>
+    <p>Escribir por el formulario no te suscribe a publicidad ni a boletines. Si algún día los envío, pediré una autorización aparte.</p>
+    <p>Los campos marcados como opcionales puedes dejarlos vacíos. No envíes datos sensibles, como información de salud.</p>
+    <h3>Con quién los comparto</h3>
+    <p>Con nadie, salvo obligación legal o cuando el proyecto lo requiera (por ejemplo, constructores, calculistas o proveedores de correo y formularios), bajo deber de confidencialidad.</p>
+    <h3>Cuánto tiempo los conservo</h3>
+    <p>El necesario para atender tu consulta o desarrollar el proyecto, y el que exijan las normas contables y legales. Después los elimino.</p>
+    <h3>Tus derechos</h3>
+    <ul>
+      <li>Conocer, actualizar y rectificar tus datos, y acceder a ellos gratis.</li>
+      <li>Pedir prueba de la autorización y saber qué uso se les ha dado.</li>
+      <li>Revocar la autorización o pedir que se eliminen, salvo que exista un deber legal o contractual de conservarlos.</li>
+      <li>Presentar quejas ante la Superintendencia de Industria y Comercio, después de haber hecho el trámite conmigo.</li>
+    </ul>
+    <h3>Cómo ejercerlos</h3>
+    <p>Escribe a <a href="mailto:${s.email}">${s.email}</a> con tu nombre, tu solicitud y un medio de respuesta. Las consultas se responden en máximo 10 días hábiles y los reclamos en máximo 15 días hábiles. Si hace falta más tiempo, te aviso el motivo y la nueva fecha antes del vencimiento.</p>
+    <h3>Seguridad y navegación</h3>
+    <p>Aplico medidas técnicas y administrativas razonables para proteger tus datos. Este sitio no usa cookies de seguimiento; solo guarda en tu navegador el idioma que elegiste.</p>`,
+  en: (s) => `
+    <h2>Privacy policy</h2>
+    <p>Effective from ${s.legal.effective.en}. This policy is governed by Colombian Law 1581 of 2012 and Decree 1377 of 2013, as compiled in Decree 1074 of 2015. In the event of any discrepancy, the Spanish version shall prevail.</p>
+    <h3>Data controller</h3>
+    <p>Laura Valentina Camargo Toro, LVCT Studio, domiciled in Bogotá, Colombia.${s.legal.address ? ` Address: ${s.legal.address}.` : ""}${s.legal.phone ? ` Telephone: ${s.legal.phone}.` : ""} Email: <a href="mailto:${s.email}">${s.email}</a>. I personally handle all requests, queries and complaints received at this address.</p>
+    <h3>Data collected and purposes of processing</h3>
+    <ul>
+      <li>Your name, email address, project location and brief, in order to respond to your enquiry and prepare a proposal. If you contact me via WhatsApp, this also includes your username or telephone number.</li>
+      <li>If you engage my services, the data required to carry out the project and fulfil contractual, accounting and legal obligations.</li>
+      <li>Photographs, renders or drawings of your project will be published only with your separate and express consent.</li>
+    </ul>
+    <p>Submitting the form does not subscribe you to advertising or newsletters. Should I offer these in future, I will request separate consent.</p>
+    <p>Fields marked as optional may be left blank. Please do not submit sensitive data, such as health information.</p>
+    <h3>Disclosure to third parties</h3>
+    <p>Your data will not be disclosed to third parties unless required by law or necessary for the project (for example, to contractors, structural engineers, or email and form providers), in which case a duty of confidentiality will apply.</p>
+    <h3>Retention period</h3>
+    <p>Data is retained for as long as necessary to respond to your enquiry or carry out the project, and for any period required by accounting and legal regulations. It is then deleted.</p>
+    <h3>Your rights</h3>
+    <ul>
+      <li>To access, update and rectify your data, free of charge.</li>
+      <li>To request proof of the consent granted and information on how your data has been used.</li>
+      <li>To withdraw your consent or request the erasure of your data, unless a legal or contractual obligation requires its retention.</li>
+      <li>To lodge a complaint with the Colombian data protection authority, the Superintendencia de Industria y Comercio, having first submitted your request to me.</li>
+    </ul>
+    <h3>Exercising your rights</h3>
+    <p>Please write to <a href="mailto:${s.email}">${s.email}</a>, stating your name, your request and your preferred means of reply. Queries are answered within 10 business days and complaints within 15 business days. If additional time is required, I will inform you of the reasons and the new response date before the original deadline expires.</p>
+    <h3>Security and browsing</h3>
+    <p>I apply reasonable technical and administrative measures to safeguard your data. This website does not use tracking cookies; it stores only your language preference in your browser.</p>`
+};
