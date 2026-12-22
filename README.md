@@ -1,6 +1,6 @@
 # LVCT Studio: portafolio (español e inglés)
 
-Abre `index.html` con doble clic para verlo. No necesita instalación. El paisaje de fondo se anima solo cuando el sitio se ve desde internet; con doble clic aparece como imagen fija.
+Abre `index.html` con doble clic para verlo. No necesita instalación. La portada se anima solo cuando el sitio se ve desde internet; con doble clic aparece como imagen fija.
 
 ## Qué archivo toca cada cosa
 
@@ -9,8 +9,9 @@ Abre `index.html` con doble clic para verlo. No necesita instalación. El paisaj
 | Textos, proyectos, fechas, enlaces, política | `content.js` |
 | Colores y tamaños | `styles.css` |
 | Imágenes | carpeta `assets/` |
-| Imagen de portada | `assets/portada.webp`, junto con `portada-zonas.png` (indica qué se mueve) |
-| Recorrido de la cámara al bajar | la lista `stops` en `light.js` |
+| Render de la portada | `assets/escena-*.jpg` (luz ambiente, 12 posiciones del sol y noche; `-s` es la versión para celular) y `nubes.jpg` |
+| Colores del cielo según la hora | la lista `KEYS` en `light.js` |
+| Nombre de cada grada e imágenes visibles de un proyecto | `short` y `show` en `content.js` |
 | Comportamiento | `script.js` y `light.js` (no hace falta tocarlos) |
 
 ## Antes de publicar
@@ -42,7 +43,7 @@ Copia un bloque de `PROJECTS` en `content.js`. Cada imagen se escribe así:
 
     ["archivo.jpg", ancho, alto, "pie en español", "pie en inglés"]
 
-La primera es la portada. Con `progress: true` el proyecto aparece en «En desarrollo».
+La primera es la portada. `show` elige cuáles se ven en la página: la primera grande y las demás de apoyo. Los cuatro primeros proyectos aparecen en las gradas de la portada. Con `progress: true` el proyecto aparece en «En desarrollo».
 Usa JPG de unos 1600 px de ancho.
 
 ## Fuentes

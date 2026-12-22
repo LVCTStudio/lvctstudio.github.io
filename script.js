@@ -45,12 +45,17 @@
   }
 
   /* ---------- Página ---------- */
-  function card(p, cls = "", tag = "article") {
-    const head = `<h3><button type="button" data-open="${p.id}">${p.title[lang]}</button></h3>
-      <p class="meta">${p.type[lang]}. ${[p.place[lang], p.year].filter(Boolean).join(", ")}<br>${p.context[lang].split(",")[0]}</p>`;
-    const body = `<p>${p.summary[lang]}</p><span class="more" aria-hidden="true">${t().open}</span>`;
-    return `<${tag} class="card ${cls}"><div class="art"><figure>${img(p.images[0])}</figure>${cls ? `<figure class="inset">${img(p.images[2])}</figure>` : ""}</div><div>${head}${body}</div></${tag}>`;
+  // Los planos, cortes y axonometrías se muestran completos; los renders llenan su marco
+  const DRAWING = /planta|seccion|axonometria|detalle/;
+  const say = (p) => `<div class="say"><h3><button type="button" data-open="${p.id}">${p.title[lang]}</button></h3>
+      <p class="meta">${p.type[lang]}. ${[p.place[lang], p.year].filter(Boolean).join(", ")}<br>${p.context[lang].split(",")[0]}</p>
+      <p>${p.summary[lang]}</p><span class="more" aria-hidden="true">${t().open}</span></div>`;
+  function row(p, i) {
+    const [main, ...extra] = (p.show || [0]).map((n) => p.images[n]);
+    return `<article class="card row ${i ? "" : "lead"}"><figure class="main">${img(main, i > 0)}</figure>${say(p)}
+      <div class="extra">${extra.map((x) => `<figure class="${DRAWING.test(x[0]) ? "draw" : ""}">${img(x)}</figure>`).join("")}</div></article>`;
   }
+  const small = (p) => `<li class="card"><figure class="main">${img(p.images[0])}</figure>${say(p)}</li>`;
 
   function render() {
     document.documentElement.lang = lang;
@@ -63,13 +68,12 @@
     $("room").setAttribute("aria-label", t().roomAlt);
 
     const shown = listed().filter((p) => !p.progress);
-    $("projects").innerHTML = shown.map((p, i) => {
-      const wide = i === 0 || (i === shown.length - 1 && shown.length % 2 === 0);
-      return card(p, !wide ? "" : i === 0 ? "lead" : "last");
-    }).join("");
+    $("projects").innerHTML = shown.map(row).join("");
+    $("treads").innerHTML = shown.slice(0, 4).map((p) => `<li><button type="button" data-open="${p.id}"><b>${(p.short || p.title)[lang]}</b><small>${p.type[lang]}</small></button></li>`).join("");
+    document.dispatchEvent(new Event("projects:shown"));
     const ongoing = listed().filter((p) => p.progress);
     $("ongoing").hidden = $("ongoing-title").hidden = !ongoing.length;
-    $("ongoing").innerHTML = ongoing.map((p) => card(p, "", "li")).join("");
+    $("ongoing").innerHTML = ongoing.map(small).join("");
 
     $("bio").innerHTML = t().bio.map((x) => `<p>${x}</p>`).join("");
     $("services").innerHTML = SERVICES.map((s) => `<div><dt>${s[lang][0]}</dt><dd>${s[lang][1]}</dd></div>`).join("");

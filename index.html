@@ -13,9 +13,8 @@
 <meta property="og:description" content="Arquitectura, diseño interior, mobiliario a medida y visualización BIM en Bogotá.">
 <meta property="og:image" content="https://lvctstudio.github.io/assets/portada.jpg">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
-<link rel="preload" href="assets/portada.webp?v=2" as="image" type="image/webp">
 <link rel="preload" href="assets/fonts/cormorant.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=20261222170702">
+<link rel="stylesheet" href="styles.css?v=202612221742">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Laura Valentina Camargo Toro","jobTitle":"Arquitecta","url":"https://lvctstudio.github.io/","sameAs":["https://www.linkedin.com/in/laura-valentina-camargo-toro-14046021b/"],"email":"mailto:arqlauracamargot@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Bogotá","addressCountry":"CO"},"alumniOf":"Universidad Católica de Colombia","knowsLanguage":["es","en"],"worksFor":{"@type":"Organization","name":"LVCT Studio"}}
 </script>
@@ -33,22 +32,22 @@
   <button class="lang" id="lang" type="button">English</button>
 </header>
 
-<div class="room"><canvas id="room" role="img"></canvas></div>
-<div class="hour" id="pill">
-  <label for="hour" data-t="roomLabel">Hora del día</label>
-  <input id="hour" type="range" min="5" max="22" step="0.25" value="8.25">
-  <output id="hourState" for="hour"></output>
-  <button id="play" class="text" type="button" aria-pressed="false" data-t="roomPlay">Ver pasar el día</button>
-  <p data-t="roomNote">Lugar imaginario, sol real de Bogotá.</p>
-</div>
-
 <main id="contenido">
-  <section class="hero wrap">
-    <h1 id="title">Arquitectura de la atmósfera, donde la <em>luz</em> se vuelve espacio</h1>
-    <p data-t="heroLead">Soy Laura Camargo, arquitecta e interiorista en Bogotá. Diseño espacios y mobiliario a medida, y los desarrollo en BIM hasta el detalle constructivo.</p>
-    <p class="actions"><a class="btn" href="#proyectos" data-t="heroWork">Ver proyectos</a> <a class="btn line" href="#contacto" data-t="heroContact">Escribirme</a></p>
+  <section class="hero">
+    <div class="room"><canvas id="room" role="img"></canvas></div>
+    <div class="intro wrap">
+      <h1 id="title">Arquitectura de la atmósfera, donde la <em>luz</em> se vuelve espacio</h1>
+      <p data-t="heroLead">Soy Laura Camargo, arquitecta e interiorista en Bogotá. Diseño espacios y mobiliario a medida, y los desarrollo en BIM hasta el detalle constructivo.</p>
+      <p class="actions"><a class="btn" href="#proyectos" data-t="heroWork">Ver proyectos</a> <a class="btn line" href="#contacto" data-t="heroContact">Escribirme</a></p>
+    </div>
+    <ul class="treads" id="treads"></ul>
+    <div class="hour">
+      <label for="hour" data-t="roomLabel">Hora del día</label>
+      <input id="hour" type="range" min="5" max="22" step="0.25" value="8.25">
+      <output id="hourState" for="hour"></output>
+      <button id="play" class="text" type="button" aria-pressed="false" data-t="roomPlay">Ver pasar el día</button>
+    </div>
   </section>
-  <section class="scene" id="escena"><img src="assets/portada.webp?v=2" width="1728" height="2304" alt=""></section>
 
   <section class="wrap work" id="proyectos">
     <h2 data-t="workTitle">Proyectos</h2>
@@ -107,8 +106,8 @@
 <dialog id="sheet" aria-labelledby="sheet-title"></dialog>
 <dialog id="policy" class="policy"></dialog>
 
-<script src="content.js?v=20261222170702"></script>
-<script src="script.js?v=20261222170702"></script>
-<script src="light.js?v=20261222170702"></script>
+<script src="content.js?v=202612221742"></script>
+<script src="script.js?v=202612221742"></script>
+<script src="light.js?v=202612221742"></script>
 </body>
 </html>

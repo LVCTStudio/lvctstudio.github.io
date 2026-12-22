@@ -44,8 +44,7 @@ const TEXT = {
     heroWork: "Ver proyectos",
     heroContact: "Escribirme",
     roomLabel: "Hora del día",
-    roomAlt: "Interior imaginario de bóvedas claras abierto a un lago: una piscina de bordes curvos, una cascada, vitrales, cortinas, un sofá rosa entre flores y una lámpara como una luna. El ambiente cambia del amanecer a la noche según la hora elegida.",
-    roomNote: "Lugar imaginario, sol real de Bogotá.",
+    roomAlt: "Un podio de cuatro gradas de piedra clara sobre el agua, un arco y una escalera que sube hacia una nube. La luz sigue el sol de Bogotá, de la mañana a la noche, según la hora elegida.",
     roomPlay: "Ver pasar el día",
     roomState: (time, alt, hour) => `${time}, hora solar. ${alt > 0 ? `Sol a ${alt}° de altura` : hour < 12 ? "El sol aún no sale" : "El sol ya se ocultó"}`,
     workTitle: "Proyectos",
@@ -107,8 +106,7 @@ const TEXT = {
     heroWork: "View projects",
     heroContact: "Get in touch",
     roomLabel: "Time of day",
-    roomAlt: "Imaginary vaulted interior opening onto a lake, with a curved pool, a waterfall, stained glass, drapery, a pink sofa among flowers and a moon-like pendant lamp. The atmosphere shifts from dawn to night with the selected time.",
-    roomNote: "An imaginary setting under Bogotá’s real sun.",
+    roomAlt: "A stepped podium of four pale stone tiers rising from still water, crowned by an arch and a stair that ascends into a cloud. The light follows the sun over Bogotá, from morning to night, with the selected time.",
     roomPlay: "Watch the day unfold",
     roomState: (time, alt, hour) => `${time} solar time. ${alt > 0 ? `Sun ${alt}° above the horizon` : hour < 12 ? "Before sunrise" : "After sunset"}`,
     workTitle: "Projects",
@@ -168,6 +166,8 @@ const TEXT = {
 const PROJECTS = [
   {
     id: "maratu",
+    short: { es: "Maratú", en: "Maratú" },   // nombre en la grada de la portada
+    show: [0, 2, 4],   // imágenes en la página: principal y apoyos (0 = la primera)
     context: { es: "Proyecto académico, Universidad Católica de Colombia", en: "Academic project, Universidad Católica de Colombia" },
     year: "2023",
     title: { es: "Centro de Artes Digitales Maratú", en: "Maratú Digital Arts Centre" },
@@ -193,6 +193,8 @@ const PROJECTS = [
   },
   {
     id: "pedrosillo",
+    short: { es: "Pedrosillo", en: "Pedrosillo" },   // nombre en la grada de la portada
+    show: [0, 4],   // imágenes en la página: principal y apoyos (0 = la primera)
     context: { es: "Proyecto académico, prácticas en LNG Arquitectos", en: "Academic project, internship at LNG Arquitectos" },
     year: "2022",
     title: { es: "Diseño Interior Pedrosillo", en: "Pedrosillo House Refurbishment" },
@@ -218,6 +220,8 @@ const PROJECTS = [
   },
   {
     id: "kurandza",
+    short: { es: "Kurandza", en: "Kurandza" },   // nombre en la grada de la portada
+    show: [0, 1],   // imágenes en la página: principal y apoyos (0 = la primera)
     context: { es: "Proyecto académico, octavo semestre, Universidad Católica de Colombia", en: "Academic project, eighth semester, Universidad Católica de Colombia" },
     year: "2022",
     title: { es: "Centro de Aprendizaje Kurandza", en: "Kurandza Learning Centre" },
@@ -243,6 +247,8 @@ const PROJECTS = [
   },
   {
     id: "san-cristobal",
+    short: { es: "San Cristóbal", en: "San Cristóbal" },   // nombre en la grada de la portada
+    show: [0, 3],   // imágenes en la página: principal y apoyos (0 = la primera)
     context: { es: "Proyecto académico, Universidad Católica de Colombia", en: "Academic project, Universidad Católica de Colombia" },
     year: "2021",
     title: { es: "Vivienda San Cristóbal I y II", en: "San Cristóbal Housing I & II" },
