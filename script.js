@@ -229,6 +229,8 @@
       location.href = `mailto:${STUDIO.email}?subject=${encodeURIComponent(`${f.subject}: ${data.get("type")}`)}&body=${encodeURIComponent(body)}`;
       return;
     }
+    data.set("_subject", `${f.subject}: ${data.get("type")}`);
+    data.set("consent", new Date().toISOString());   // constancia de la autorización
     $("send").disabled = true;
     $("send").textContent = f.sending;
     try {

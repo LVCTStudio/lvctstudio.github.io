@@ -11,7 +11,7 @@ const STUDIO = {
   // Correo automático del formulario. Crea un formulario en formspree.io o
   // web3forms.com y pega aquí la dirección que te den. Si queda vacío, el
   // botón abre el correo de la persona con el mensaje ya escrito.
-  formEndpoint: "",
+  formEndpoint: "https://formspree.io/f/mljnojpe",
 
   // Si quedan vacíos, no se muestran.
   whatsapp: "_lvct.222_",    // nombre de usuario sin @, o número con indicativo: "57300..."
@@ -450,7 +450,8 @@ const PRIVACY = {
     <p>Escribir por el formulario no te suscribe a publicidad ni a boletines. Si algún día los envío, pediré una autorización aparte.</p>
     <p>Los campos marcados como opcionales puedes dejarlos vacíos. No envíes datos sensibles, como información de salud.</p>
     <h3>Con quién los comparto</h3>
-    <p>Con nadie, salvo obligación legal o cuando el proyecto lo requiera (por ejemplo, constructores, calculistas o proveedores de correo y formularios), bajo deber de confidencialidad.</p>
+    <p>Con nadie, salvo obligación legal o cuando el proyecto lo requiera (por ejemplo, constructores o calculistas), bajo deber de confidencialidad.</p>
+    <p>El formulario de este sitio se procesa con Formspree, un proveedor de Estados Unidos que recibe tu mensaje y me lo envía por correo. Si prefieres no usarlo, escríbeme directamente.</p>
     <h3>Cuánto tiempo los conservo</h3>
     <p>El necesario para atender tu consulta o desarrollar el proyecto, y el que exijan las normas contables y legales. Después los elimino.</p>
     <h3>Tus derechos</h3>
@@ -478,7 +479,8 @@ const PRIVACY = {
     <p>Submitting the form does not subscribe you to advertising or newsletters. Should I offer these in future, I will request separate consent.</p>
     <p>Fields marked as optional may be left blank. Please do not submit sensitive data, such as health information.</p>
     <h3>Disclosure to third parties</h3>
-    <p>Your data will not be disclosed to third parties unless required by law or necessary for the project (for example, to contractors, structural engineers, or email and form providers), in which case a duty of confidentiality will apply.</p>
+    <p>Your data will not be disclosed to third parties unless required by law or necessary for the project (for example, to contractors or structural engineers), in which case a duty of confidentiality will apply.</p>
+    <p>The form on this website is processed by Formspree, a provider based in the United States, which receives your message and forwards it to me by email. If you would rather not use it, please write to me directly.</p>
     <h3>Retention period</h3>
     <p>Data is retained for as long as necessary to respond to your enquiry or carry out the project, and for any period required by accounting and legal regulations. It is then deleted.</p>
     <h3>Your rights</h3>
