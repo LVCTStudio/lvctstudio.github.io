@@ -210,14 +210,14 @@ void main(){
     const w = canvas.clientWidth, h = canvas.clientHeight;
     const top = (id) => document.getElementById(id).getBoundingClientRect().top + scrollY;
     const end = (id) => top(id) + document.getElementById(id).offsetHeight;
-    const whole = Math.min(w * 1.02, h * 0.87 * 0.75);         // imagen completa
+    const whole = Math.min(w * 1.02, (h - 112) * 0.75);        // imagen completa, sobre el control
     const full = Math.max(w * 1.14, h * 0.75 * 1.2);           // llena la pantalla
     const lake = still.matches ? whole : full * 1.12;
     const near = still.matches ? whole : full;
     // No deja ver los bordes cuando la imagen llena la pantalla
     const hold = (v, half) => half > 0.5 ? 0.5 : Math.min(1 - half, Math.max(half, v));
     const stop = (y, size, x, v, open, fog, hour = null) => size <= whole
-      ? { y, size, x: 0.5, v: 0.5 + h * 0.055 / (size * 4 / 3), open, fog, hour }
+      ? { y, size, x: 0.5, v: 0.5 + 48 / (size * 4 / 3), open, fog, hour }
       : { y, size, x: hold(x, (w / 2 + h * 0.13) / size), v: hold(v, (h / 2 + h * 0.13) / (size * 4 / 3)), open, fog, hour };
     const p = top("proyectos"), pe = end("proyectos"), e = top("estudio"), ee = end("estudio"), c = top("contacto");
     stops = [
