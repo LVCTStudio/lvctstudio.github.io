@@ -329,11 +329,16 @@ void main(){
   const pill = document.getElementById("pill");
   let frozen = false, clock = 40, last = 0, slow = 0, count = 0, stalls = 0, dirty = true;
 
+  // Pausa que se retoma sola; si vuelve a trabarse, descansa el doble
+  let pause = 1500, wake = 0;
+  function rest(now) { frozen = true; quality = 1; wake = now + pause; pause = Math.min(pause * 2, 60000); }
+
   function frame(now) {
     requestAnimationFrame(frame);
     const gap = now - last;
     if (!ready || document.hidden) { last = now; return; }
     const calm = still.matches;
+    if (frozen && now > wake) { frozen = false; stalls = slow = count = 0; last = now; }
     if (playing) {
       slider.value = Math.min(+slider.max, playing.from + (now - playing.start) / 1000 * 0.95);
       if (+slider.value >= +slider.max) stop();
@@ -357,12 +362,12 @@ void main(){
       slow += gap; count++;
       if (count === 40) {
         // Menos resolución si va lento; si aun así no alcanza, queda quieta
-        if (slow / count > (view.fog > 0.7 ? 66 : 46)) { if (quality > 0.7) quality *= 0.85; else { frozen = true; quality = 1; } }
+        if (slow / count > (view.fog > 0.7 ? 66 : 46)) { if (quality > 0.7) quality *= 0.85; else rest(now); }
         slow = count = 0;
       }
     } else if (moving && last) {
       quality = Math.max(0.6, quality * 0.8);
-      if (++stalls > 4) { frozen = true; quality = 1; }
+      if (++stalls > 4) rest(now);
     }
     pointer.x += (pointer.tx - pointer.x) * 0.06;
     pointer.y += (pointer.ty - pointer.y) * 0.06;
