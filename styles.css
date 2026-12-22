@@ -20,8 +20,8 @@
   --arch:999px 999px 0 0;
 }
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:40px}
-body{margin:0;background:var(--cream);color:var(--ink);font:400 1.0625rem/1.65 var(--text)}
+html{background:var(--cream);scroll-behavior:smooth;scroll-padding-top:40px}
+body{margin:0;color:var(--ink);font:400 1.0625rem/1.65 var(--text)}
 .wrap{width:100%;max-width:1328px;margin-inline:auto;padding-inline:clamp(20px,4vw,44px)}
 h1,h2,h3{font-family:var(--display);font-weight:500;margin:0;color:var(--burgundy);text-wrap:balance;line-height:1}
 h2{font-size:clamp(3.1rem,7vw,6rem);font-weight:400;letter-spacing:-.02em}
@@ -57,24 +57,31 @@ button{cursor:pointer}
   .bar{gap:10px}
 }
 
-/* Portada */
-.hero{position:relative;display:flex;flex-direction:column;min-height:max(100svh,660px);background:var(--peach-1);overflow:hidden}
-.room{position:absolute;inset:0;background:url(assets/portada.webp) right 60%/65% auto no-repeat}
-.room canvas{display:block;width:100%;height:100%;opacity:0;transition:opacity .8s}
-.room canvas.is-ready{opacity:1}
-.room::after{content:"";position:absolute;inset:auto 0 0;height:19%;background:linear-gradient(rgb(254 249 245/0),rgb(254 249 245/.78) 50%,var(--cream))}
-.intro,.hour{position:relative}
-.intro{flex:1;display:flex;flex-direction:column;justify-content:center;padding-top:104px;padding-bottom:20px}
-.intro>*{max-width:min(46vw,610px)}
-h1{font-size:clamp(3rem,5.7vw,5.6rem);font-weight:400;line-height:.98;letter-spacing:-.025em}
-h1{isolation:isolate}
-h1 em{position:relative;z-index:-1;font:400 1.38em/.4 var(--script);letter-spacing:0;color:#af3360;padding-inline:.02em .08em}
-.intro>div{margin-top:28px}
-.intro>div p:first-child{font-size:1.13rem;max-width:40ch}
-.hour{display:grid;grid-template-columns:auto minmax(140px,300px) auto 1fr;align-items:center;gap:0 20px;padding-block:8px 22px;font-size:.98rem}
+/* El paisaje vive detrás de toda la página */
+.room{position:fixed;inset:0 0 auto;height:100lvh;z-index:-1;background:linear-gradient(#c3d6e6,#e9e4f2 45%,#fef9f5)}
+.room canvas{display:block;width:100%;height:100%;opacity:0;transition:opacity 1.2s}
+.live .room canvas{opacity:1}
+
+/* Portada: primero el título, entre nubes */
+.hero{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100svh;padding-block:110px 130px;text-align:center}
+h1{font-size:clamp(3rem,8.2vw,8.2rem);font-weight:400;line-height:.96;letter-spacing:-.03em;max-width:11.5em;isolation:isolate}
+h1 em{position:relative;z-index:-1;font:400 1.36em/.4 var(--script);letter-spacing:0;color:#af3360;padding-inline:.02em .08em}
+.hero>p{font-size:1.2rem;max-width:44ch;margin-top:32px}
+.hero .actions{justify-content:center;margin-top:28px;max-width:none}
+
+/* Después, la imagen completa y el recorrido. Sin animación se ve fija. */
+.scene img{width:min(100%,75svh);margin-inline:auto}
+.live .scene{height:360lvh}
+.live .scene img{display:none}
+
+/* Control de la hora */
+.hour{position:fixed;z-index:4;left:50%;bottom:16px;translate:-50% 0;display:none;grid-template-columns:auto 250px auto auto;align-items:center;gap:0 20px;width:max-content;max-width:calc(100vw - 24px);padding:4px 28px 10px;border-radius:32px;background:rgb(254 249 245/.86);font-size:.98rem;transition:opacity .4s,visibility .4s}
+.live .hour{display:grid}
+.hour.away{opacity:0;visibility:hidden}
 .hour label{font-weight:600}
-.hour p{text-align:right;text-wrap:balance}
-.hour output{font-variant-numeric:tabular-nums}
+.hour output{min-width:19.5em;font-variant-numeric:tabular-nums}
+.hour p{grid-column:1/-1;margin-top:-6px;text-align:center;font-size:.94rem;color:var(--soft)}
+.hour .text{min-height:44px;font-weight:600;color:var(--burgundy)}
 #hour{appearance:none;width:100%;height:44px;margin:0;background:linear-gradient(90deg,#4a3f86,#8e7cc3 5%,#d798b1 8%,#efc191 17%,#73bacb 41%,#efc191 68%,#d798b1 76%,#8e7cc3 82%,#4a3f86) center/100% 4px no-repeat;cursor:grab}
 #hour::-webkit-slider-thumb{appearance:none;width:26px;height:26px;border-radius:50%;background:var(--burgundy);border:3px solid var(--cream)}
 #hour::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--burgundy);border:3px solid var(--cream)}
@@ -197,23 +204,18 @@ figcaption{margin-top:10px;font-size:.98rem;color:var(--soft)}
   .contact .wrap,.cv{grid-template-columns:1fr}
   .services,.ongoing{grid-template-columns:1fr 1fr}
   .hour{grid-template-columns:auto 1fr auto}
-  .hour p{grid-column:1/-1;text-align:left}
-}
-/* Pantalla vertical: el título sobre el cielo, el arco debajo */
-@media(max-width:680px),(max-aspect-ratio:21/20){
-  .hero{min-height:max(100svh,calc(550px + 138vw))}
-  .intro{justify-content:flex-start;padding-top:128px}
-  .intro>*{max-width:none}
-  h1{font-size:clamp(2.7rem,11.6vw,5.4rem)}
+  .hour output{display:none}
 }
 @media(max-width:680px){
   .bar{flex-wrap:wrap;padding-top:8px;gap:0 16px}
   .bar nav{order:3;width:100%;justify-content:space-between}
-  .intro>div{margin-top:18px}
   .actions{margin-top:18px;gap:10px}
   .btn{padding-inline:21px}
-  .hour{grid-template-columns:1fr}
+  .hour{grid-template-columns:1fr auto;gap:0 14px;width:calc(100vw - 24px);padding-inline:20px}
   .hour label{position:absolute;clip-path:inset(50%)}
+  h1{font-size:clamp(2.9rem,13.4vw,5.4rem)}
+  .hero{padding-block:120px 120px}
+  .hero>p{font-size:1.1rem;margin-top:24px}
   #projects .card,#projects .card:nth-child(3){grid-column:1/-1;display:block;margin-top:0}
   .card.lead h3,.card.last h3{margin-top:26px}
   .card .inset,.last .inset{width:48%;right:0;left:auto}
@@ -228,13 +230,25 @@ figcaption{margin-top:10px;font-size:.98rem;color:var(--soft)}
 
 [hidden]{display:none!important}
 
-/* Noche en la portada: los textos sobre el cielo pasan a crema */
-.hero h1,.hero h1 em,.intro p,.brand,.hero .btn.line,.bar nav a,.lang{transition:color .5s,border-color .5s,background-color .5s}
-.night .hero h1,.night .intro p,.night .brand{color:var(--cream)}
+/* De noche los textos sobre el cielo pasan a crema */
+.hero h1,.hero h1 em,.hero>p,.brand,.hero .btn.line,.bar nav a,.lang{transition:color .5s,border-color .5s,background-color .5s}
+.night .hero h1,.night .hero>p,.night .brand{color:var(--cream)}
 .night .hero h1 em{color:#f0b9cc}
 .night .hero .btn.line{background:none;border-color:var(--cream);color:var(--cream)}
 .night .hero .btn.line:hover{background:var(--cream);color:var(--burgundy)}
-.hour p .text{margin-left:14px;min-height:44px;font-weight:600;color:var(--burgundy)}
-@media(max-width:680px){.night .bar nav a,.night .lang{color:var(--cream)}.hour p .text{margin-left:0;display:block}}
-@media(max-width:960px),(max-aspect-ratio:21/20){.room::after{height:160px;background:linear-gradient(rgb(254 249 245/0),rgb(254 249 245/.86) 38%,var(--cream))}}
-@media(max-width:680px){.room::after{height:230px}}
+
+/* Con el paisaje activo, las secciones flotan sobre él. Entre una y otra queda
+   espacio libre para verlo. */
+.live .studio,.live .contact{background:none}
+.live .work{padding-bottom:0}
+.live .studio{margin-top:135lvh;padding-bottom:0}
+.live .contact{margin-top:175lvh;color:var(--cream);padding-top:72px}
+.live .contact :is(h2,h3,.mail,.links){color:var(--cream)}
+.live .contact .hint{color:var(--lilac-2)}
+.live .contact .wrap>div .btn.line{background:none;border-color:var(--cream);color:var(--cream)}
+.live .contact .wrap>div .btn.line:hover{background:var(--cream);color:var(--burgundy)}
+.live .contact .wrap>div :focus-visible{outline-color:var(--cream)}
+.live .contact form{color:var(--ink);background:rgb(254 249 245/.93)}
+.live .contact form .hint{color:var(--soft)}
+.live .card:not(.lead,.last) figure,.live .art>figure:first-child{box-shadow:0 30px 60px -30px rgb(80 50 100/.45)}
+@media(max-width:680px){.night .bar nav a,.night .lang{color:var(--cream)}}

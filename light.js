@@ -32,7 +32,7 @@
   const VERT = "attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}";
   const FRAG = `
 precision highp float;
-uniform vec2 R, M; uniform vec4 V; uniform float T, A, E, H; uniform sampler2D I, K, N;
+uniform vec2 R, M; uniform vec4 V; uniform float T, A, H, O, F; uniform sampler2D I, K, N;
 vec3 k(float r,float g,float b){return vec3(r,g,b)/255.;}
 float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 /* ruido leído de una textura: mucho más liviano que calcularlo */
@@ -52,14 +52,17 @@ void main(){
   float dusk=exp(-pow((A+.06)/.09,2.));
 
   vec2 u=(px-V.xy)/V.zw, s=px/R.y;
-  /* La imagen nace entre nubes: por la izquierda en ancho, por arriba en vertical */
-  float e=E>.5?u.x:u.y, across=E>.5?s.y*2.1:s.x*2.6, al=e<0.?0.:1., rim=0., puff=0.;
-  if(e>0.&&e<.46){
-    vec2 ed=vec2(across,e*4.5-T*.018); float wa=fbm(vec2(across*2.,e*7.)+T*.02)*.8;
-    float m=fbm(ed+wa);
-    al=smoothstep(.0,.17,e+(m-.5)*mix(.34,.40,E)-mix(.045,.05,E))*smoothstep(0.,.09,e);
-    rim=smoothstep(0.,.5,al)*smoothstep(1.,.45,al);
-    if(rim>0.) puff=smoothstep(-.09,.12,m-fbm(ed+vec2(.10,-.12)+wa)+.02);
+  /* O abre las nubes desde el centro; los bordes de la imagen quedan entre bruma */
+  vec2 ed=min(px-V.xy,V.xy+V.zw-px)/R.y; float de=min(ed.x,ed.y);
+  float al=de<-.06?0.:1., rim=0., puff=0.;
+  if(O<=0.) al=0.;
+  else if(al>0.&&(O<1.||de<.2)){
+    vec2 cq=s*1.7+vec2(T*.016,-T*.01); float wa=fbm(s*2.6+T*.02)*.9;
+    float m=fbm(cq+wa);
+    al=smoothstep(0.,.13,de+(m-.5)*.12+.050); al*=al*(3.-2.*al)*.5+.5; al*=smoothstep(-.01,.03,de);
+    if(O<1.) al*=smoothstep(0.,.26,O*1.75-length((px-.5*R)/R.y)*1.05+(m-.5)*.75-.22);
+    rim=smoothstep(0.,.5,al)*smoothstep(1.,.35,al)*.8;
+    if(rim>0.) puff=smoothstep(-.09,.12,m-fbm(cq+vec2(.10,-.12)+wa)+.02);
   }
   /* Cielo y nubes detrás del texto */
   float y=px.y/R.y;
@@ -67,12 +70,12 @@ void main(){
   hi=mix(hi,mix(k(196.,172.,222.),k(172.,140.,200.),eve),gold*.8); mi=mix(mi,mix(k(247.,212.,208.),k(243.,186.,176.),eve),gold*.8); lo=mix(lo,k(249.,220.,186.),gold*.8);
   hi=mix(hi,k(38.,33.,78.),night); mi=mix(mi,k(70.,58.,116.),night); lo=mix(lo,k(100.,84.,142.),night);
   vec3 bg=mix(mix(hi,mi,smoothstep(0.,.42,y)),lo,smoothstep(.35,.9,y));
-  if(al<1.){ vec2 w=s*vec2(1.5,2.6)+vec2(T*.012,0.);
+  if(al<1.||F>0.){ vec2 w=s*vec2(1.5,2.6)+vec2(T*.012,0.);
   float n=fbm(w+fbm(w*1.4+T*.01)*.9), l=fbm(w+vec2(.10,-.16)+fbm(w*1.4+T*.01)*.9);
   vec3 cloud=mix(k(214.,204.,232.),k(255.,251.,247.),smoothstep(-.10,.13,n-l+.03));
   cloud=mix(cloud,mix(k(58.,49.,100.),k(112.,98.,158.),smoothstep(-.10,.13,n-l+.03)),night);
   bg=mix(bg,cloud,smoothstep(.40,.72,n)*.75);}
-  if(night>0.&&al<1.){ vec2 g=s*30., id=floor(g); float h=hash(id); vec2 o=fract(g)-.5-.6*(vec2(hash(id+3.),hash(id+8.))-.5);
+  if(night>0.&&(al<1.||F>0.)){ vec2 g=s*30., id=floor(g); float h=hash(id); vec2 o=fract(g)-.5-.6*(vec2(hash(id+3.),hash(id+8.))-.5);
     bg+=night*step(.80,h)*smoothstep(.55,.05,y)*(.45+.55*sin(T*(.8+h)+h*50.))*smoothstep(.075,0.,length(o))*.8; }
 
   vec3 col=bg;
@@ -107,7 +110,10 @@ void main(){
   float fl=noise(vec2(u.x*210.,u.y*16.-T*4.6)), f2=noise(vec2(u.x*90.+5.,u.y*7.-T*3.1));
   d+=vec2((f2-.5)*.0030,(fl-.5)*.011)*b.r;
 
-  col=texture2D(I,clamp(u+d,.001,.999)).rgb;
+  vec2 uu=clamp(u+d,.001,.999); col=texture2D(I,uu).rgb;
+  /* un poco más de nitidez en muros, plantas y telas */
+  vec2 tx=vec2(1.2/1728.,1.2/2304.);
+  col=clamp(col+(col-.25*(texture2D(I,uu+vec2(tx.x,0.)).rgb+texture2D(I,uu-vec2(tx.x,0.)).rgb+texture2D(I,uu+vec2(0.,tx.y)).rgb+texture2D(I,uu-vec2(0.,tx.y)).rgb))*.55*(1.-a.r*.6),0.,1.);
   float lum=dot(col,vec3(.3,.59,.11));
   col+=(smoothstep(.50,.95,fl)*.30+(f2-.5)*.13)*b.r*vec3(.95,.98,1.);
 
@@ -128,10 +134,10 @@ void main(){
 
   /* hora del día */
   vec3 dayc=pow(col,vec3(.90))*vec3(1.01,1.015,1.02);
-  vec3 lowc=col*vec3(.92,.80,.90)+vec3(.035,.012,.035);
+  vec3 lowc=col*vec3(.96,.89,.94)+vec3(.022,.010,.022);
   vec3 raw=col; col=mix(lowc,dayc,day);
-  col=mix(col,mix(raw*vec3(1.04,.88,.90)+vec3(.05,.015,.03),raw*vec3(1.12,.80,.70)+vec3(.07,.012,.02),eve),gold*.75);
-  col=mix(col,raw*vec3(.60,.52,.80)+vec3(.03,.01,.06),dusk*.7*(1.-night));
+  col=mix(col,mix(raw*vec3(1.03,.93,.95)+vec3(.03,.012,.022),raw*vec3(1.12,.88,.78)+vec3(.035,.010,.012),eve),gold*.7);
+  col=mix(col,raw*vec3(.62,.58,.82)+vec3(.02,.01,.04),dusk*.65*(1.-night));
 
   /* el sol cruza la ventana y se refleja en el lago */
   vec2 so=vec2(mix(.50,.76,smoothstep(5.5,18.5,H)),.435-A*.62), sd=(u-so)*vec2(.75,1.);
@@ -185,6 +191,8 @@ void main(){
   col=mix(col,mix(mix(k(216.,205.,232.),k(255.,250.,246.),puff),mix(k(66.,56.,110.),k(134.,120.,180.),puff),night),rim*.88);
   col=mix(bg,col,al);
   }
+  /* bruma detrás de los textos de cada sección */
+  if(F>0.) col=mix(col,mix(bg,k(254.,249.,245.),.42*(1.-night)),F);
   col+=(hash(gl_FragCoord.xy+fract(T))-.5)*.014;
   gl_FragColor=vec4(col,1.);
 }`;
@@ -192,6 +200,56 @@ void main(){
   const gl = canvas.getContext("webgl", { antialias: false, alpha: true, preserveDrawingBuffer: true });
   let draw = () => {}, quality = 1, ready = false;
   let shown = +slider.value;   // hora dibujada: sigue al control poco a poco
+  const view = { size: 1, x: 0.5, y: 0.5, open: 0, fog: 0, hour: null };
+
+  /* Recorrido de cámara según el scroll. Cada parada dice dónde ocurre (en px de
+     scroll), qué se ve de la imagen (x, y, tamaño), cuánto se abren las nubes,
+     cuánta bruma hay detrás del texto y qué hora es (null = la del control). */
+  let stops = [];
+  function route() {
+    const w = canvas.clientWidth, h = canvas.clientHeight;
+    const top = (id) => document.getElementById(id).getBoundingClientRect().top + scrollY;
+    const end = (id) => top(id) + document.getElementById(id).offsetHeight;
+    const whole = Math.min(w * 1.02, h * 0.87 * 0.75);         // imagen completa
+    const full = Math.max(w * 1.14, h * 0.75 * 1.2);           // llena la pantalla
+    const lake = still.matches ? whole : full * 1.12;
+    const near = still.matches ? whole : full;
+    // No deja ver los bordes cuando la imagen llena la pantalla
+    const hold = (v, half) => half > 0.5 ? 0.5 : Math.min(1 - half, Math.max(half, v));
+    const stop = (y, size, x, v, open, fog, hour = null) => size <= whole
+      ? { y, size, x: 0.5, v: 0.5 + h * 0.055 / (size * 4 / 3), open, fog, hour }
+      : { y, size, x: hold(x, (w / 2 + h * 0.13) / size), v: hold(v, (h / 2 + h * 0.13) / (size * 4 / 3)), open, fog, hour };
+    const p = top("proyectos"), pe = end("proyectos"), e = top("estudio"), ee = end("estudio"), c = top("contacto");
+    stops = [
+      stop(0, whole * 0.95, 0.5, 0.5, 0, 0),
+      stop(h * 0.5, whole * 0.95, 0.5, 0.5, 0, 0),
+      stop(h * 1.3, whole, 0.5, 0.5, 1, 0),
+      stop(h * 1.85, whole, 0.5, 0.5, 1, 0),
+      stop(h * 2.65, near, 0.32, 0.22, 1, 0),
+      stop(h * 3.55, near, 0.68, 0.84, 1, 0),
+      stop(p - h * 0.55, near, 0.68, 0.84, 1, 0.88),
+      stop(pe - h * 0.12, near, 0.5, 0.40, 1, 0.88, 15.5),
+      stop(pe + h * 0.14, lake, 0.60, 0.44, 1, 0, 17.2),
+      stop(pe + h * 0.45, lake, 0.60, 0.46, 1, 0, 17.5),
+      stop(e - h * 0.55, lake, 0.60, 0.46, 1, 0.86, 17.5),
+      stop(ee - h * 0.12, lake, 0.55, 0.50, 1, 0.86, 17.6),
+      stop(ee + h * 0.14, near, 0.55, 0.45, 1, 0, 17.8),
+      stop(ee + h * 0.72, near, 0.55, 0.50, 1, 0, 20.3),
+      stop(c - h * 0.5, near, 0.45, 0.72, 1, 0.55, 20.5),
+      stop(1e7, near, 0.45, 0.72, 1, 0.55, 20.5)
+    ];
+  }
+  function follow() {
+    let i = 1;
+    while (i < stops.length - 1 && scrollY > stops[i].y) i++;
+    const a = stops[i - 1], b = stops[i];
+    let t = Math.min(1, Math.max(0, (scrollY - a.y) / Math.max(1, b.y - a.y)));
+    t = t * t * (3 - 2 * t);
+    const mix = (m, n) => m + (n - m) * t;
+    const base = +slider.value;
+    return { size: a.size * Math.pow(b.size / a.size, t), x: mix(a.x, b.x), y: mix(a.v, b.v), open: mix(a.open, b.open), fog: mix(a.fog, b.fog), hour: mix(a.hour ?? base, b.hour ?? base) };
+  }
+  const still = matchMedia("(prefers-reduced-motion: reduce)");
   const pointer = { x: 0, y: 0, tx: 0, ty: 0 };
 
   function start(images) {
@@ -211,7 +269,7 @@ void main(){
     const loc = gl.getAttribLocation(program, "p");
     gl.enableVertexAttribArray(loc);
     gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-    const U = Object.fromEntries(["R", "M", "V", "T", "A", "E", "H", "I", "K", "N"].map((n) => [n, gl.getUniformLocation(program, n)]));
+    const U = Object.fromEntries(["R", "M", "V", "T", "A", "H", "O", "F", "I", "K", "N"].map((n) => [n, gl.getUniformLocation(program, n)]));
     images.forEach((image, i) => {
       gl.activeTexture(gl.TEXTURE0 + i);
       gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
@@ -231,15 +289,11 @@ void main(){
     draw = (time) => {
       const w = canvas.clientWidth, h = canvas.clientHeight;
       if (!w || !h) return;
-      const k = Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(1.8e6 / (w * h))) * quality;
+      const k = Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(1.8e6 / (w * h))) * quality * (view.fog > 0.7 ? 0.7 : 1);
       const cw = Math.round(w * k), ch = Math.round(h * k);
       if (canvas.width !== cw || canvas.height !== ch) { canvas.width = cw; canvas.height = ch; }
-      const wide = w / h > 1.05;
-      // Encuadre de la imagen (3:4): a la derecha en ancho, abajo en vertical
-      const iw = wide ? Math.max(w * 0.655, h * 0.80) : Math.max(w * 1.25, h * 0.44);
-      const ih = iw * 4 / 3;
-      const x = wide ? w - iw * 0.968 : (w - iw) * 0.62;
-      const y = wide ? (h - ih) * 0.28 : h - ih * 0.985;
+      const iw = view.size, ih = iw * 4 / 3;
+      const x = w / 2 - view.x * iw, y = h / 2 - view.y * ih;
       gl.viewport(0, 0, cw, ch);
       gl.uniform2f(U.R, cw, ch);
       gl.uniform2f(U.M, pointer.x, pointer.y);
@@ -247,9 +301,10 @@ void main(){
       gl.uniform1f(U.T, time);
       gl.uniform1f(U.A, sun(shown)[1]);
       gl.uniform1f(U.H, shown);
-      gl.uniform1f(U.E, wide ? 1 : 0);
+      gl.uniform1f(U.O, view.open);
+      gl.uniform1f(U.F, view.fog);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
-      canvas.classList.add("is-ready");
+      document.documentElement.classList.add("live");
     };
     ready = true;
     dirty = true;
@@ -261,36 +316,42 @@ void main(){
     image.onerror = no;
     image.src = src;
   });
-  if (gl) Promise.all([load("assets/portada.webp"), load("assets/portada-zonas.png?v=2")]).then(start)
-    .catch(() => console.info("Portada fija: la animación necesita abrir el sitio desde internet."));
+  if (gl) Promise.all([load("assets/portada.webp?v=2"), load("assets/portada-zonas.png?v=2")]).then(start)
+    .catch(() => console.info("Fondo fijo: la animación necesita abrir el sitio desde internet."));
 
-  /* El movimiento se detiene fuera de pantalla, si la persona
-     prefiere menos movimiento, o si el equipo no alcanza a dibujarlas bien. */
-  const still = matchMedia("(prefers-reduced-motion: reduce)");
-  let visible = true, frozen = false, clock = 40, last = 0, slow = 0, count = 0, stalls = 0, dirty = true;
+  /* El movimiento se detiene si la persona prefiere menos movimiento o si el equipo no alcanza a dibujarlas bien. */
+  const pill = document.getElementById("pill");
+  let frozen = false, clock = 40, last = 0, slow = 0, count = 0, stalls = 0, dirty = true;
 
   function frame(now) {
     requestAnimationFrame(frame);
     const gap = now - last;
-    if (!ready || !visible || document.hidden) { last = now; return; }
+    if (!ready || document.hidden) { last = now; return; }
     const calm = still.matches;
     if (playing) {
       slider.value = Math.min(+slider.max, playing.from + (now - playing.start) / 1000 * 0.95);
       if (+slider.value >= +slider.max) stop();
       report(+slider.value);
     }
-    const diff = +slider.value - shown;
-    if (Math.abs(diff) > 0.004) { shown = calm ? +slider.value : shown + diff * Math.min(1, gap / 260); dirty = true; }
-    else shown = +slider.value;
+    const goal = follow(), ease = Math.min(1, gap / 140);
+    for (const key of ["size", "x", "y", "open", "fog"]) {
+      const step = goal[key] - view[key];
+      if (Math.abs(step) > (key === "size" ? 0.3 : 0.0004)) { view[key] += step * ease; dirty = true; }
+      else view[key] = goal[key];
+    }
+    const diff = goal.hour - shown;
+    if (Math.abs(diff) > 0.004) { shown = calm ? goal.hour : shown + diff * Math.min(1, gap / 260); dirty = true; }
+    else shown = goal.hour;
+    pill.classList.toggle("away", scrollY > stops[6].y);
     document.body.classList.toggle("night", sun(shown)[1] < -0.05);
     const moving = !calm && !frozen;
-    if (gap < 28 || (!dirty && !moving)) return;
+    if (gap < (view.fog > 0.7 ? 45 : 28) || (!dirty && !moving)) return;
     if (moving && gap < 400) {
       clock += gap / 1000;
       slow += gap; count++;
       if (count === 40) {
         // Menos resolución si va lento; si aun así no alcanza, queda quieta
-        if (slow / count > 46) { if (quality > 0.7) quality *= 0.85; else { frozen = true; quality = 1; } }
+        if (slow / count > (view.fog > 0.7 ? 66 : 46)) { if (quality > 0.7) quality *= 0.85; else { frozen = true; quality = 1; } }
         slow = count = 0;
       }
     } else if (moving && last) {
@@ -316,8 +377,11 @@ void main(){
   slider.addEventListener("keydown", () => { stop(); slider.step = "0.25"; });
   const update = () => { dirty = true; report(+slider.value); };
   slider.addEventListener("input", update);
-  new ResizeObserver(update).observe(canvas);
-  new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(canvas);
+  const measure = new ResizeObserver(() => { route(); update(); });
+  measure.observe(canvas);
+  measure.observe(document.body);
+  route();
+  Object.assign(view, follow());
   if (matchMedia("(hover: hover)").matches) window.addEventListener("pointermove", (e) => {
     pointer.tx = e.clientX / innerWidth * 2 - 1;
     pointer.ty = e.clientY / innerHeight * 2 - 1;
