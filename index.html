@@ -15,7 +15,7 @@
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/portada.webp" as="image" type="image/webp">
 <link rel="preload" href="assets/fonts/cormorant.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=202612221638">
+<link rel="stylesheet" href="styles.css?v=202612221645">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Laura Valentina Camargo Toro","jobTitle":"Arquitecta","url":"https://lvctstudio.github.io/","sameAs":["https://www.linkedin.com/in/laura-valentina-camargo-toro-14046021b/"],"email":"mailto:arqlauracamargot@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Bogotá","addressCountry":"CO"},"alumniOf":"Universidad Católica de Colombia","knowsLanguage":["es","en"],"worksFor":{"@type":"Organization","name":"LVCT Studio"}}
 </script>
@@ -47,9 +47,9 @@
     </div>
     <div class="hour wrap">
       <label for="hour" data-t="roomLabel">Hora del día</label>
-      <input id="hour" type="range" min="6.5" max="17.5" step="0.25" value="8.25">
+      <input id="hour" type="range" min="5" max="22" step="0.25" value="8.25">
       <output id="hourState" for="hour"></output>
-      <p data-t="roomNote">Mueve la hora: el lugar es imaginario, el sol es el de Bogotá hoy.</p>
+      <p><span data-t="roomNote">Lugar imaginario, sol real de Bogotá.</span> <button id="play" class="text" type="button" aria-pressed="false" data-t="roomPlay">Ver pasar el día</button></p>
     </div>
   </section>
 
@@ -110,8 +110,8 @@
 <dialog id="sheet" aria-labelledby="sheet-title"></dialog>
 <dialog id="policy" class="policy"></dialog>
 
-<script src="content.js?v=202612221638"></script>
-<script src="script.js?v=202612221638"></script>
-<script src="light.js?v=202612221638"></script>
+<script src="content.js?v=202612221645"></script>
+<script src="script.js?v=202612221645"></script>
+<script src="light.js?v=202612221645"></script>
 </body>
 </html>

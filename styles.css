@@ -75,7 +75,7 @@ h1 em{position:relative;z-index:-1;font:400 1.38em/.4 var(--script);letter-spaci
 .hour label{font-weight:600}
 .hour p{text-align:right;text-wrap:balance}
 .hour output{font-variant-numeric:tabular-nums}
-#hour{appearance:none;width:100%;height:44px;margin:0;background:linear-gradient(90deg,#bab0da,#efc191 25%,#73bacb 50%,#efc191 75%,#8e7cc3) center/100% 4px no-repeat;cursor:grab}
+#hour{appearance:none;width:100%;height:44px;margin:0;background:linear-gradient(90deg,#4a3f86,#8e7cc3 5%,#d798b1 8%,#efc191 17%,#73bacb 41%,#efc191 68%,#d798b1 76%,#8e7cc3 82%,#4a3f86) center/100% 4px no-repeat;cursor:grab}
 #hour::-webkit-slider-thumb{appearance:none;width:26px;height:26px;border-radius:50%;background:var(--burgundy);border:3px solid var(--cream)}
 #hour::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--burgundy);border:3px solid var(--cream)}
 
@@ -228,3 +228,12 @@ figcaption{margin-top:10px;font-size:.98rem;color:var(--soft)}
 @media print{.bar,.room,.hour,form,.actions{display:none}}
 
 [hidden]{display:none!important}
+
+/* Noche en la portada: los textos sobre el cielo pasan a crema */
+.hero h1,.hero h1 em,.intro p,.brand,.hero .btn.line,.bar nav a,.lang{transition:color .5s,border-color .5s,background-color .5s}
+.night .hero h1,.night .intro p,.night .brand{color:var(--cream)}
+.night .hero h1 em{color:#f0b9cc}
+.night .hero .btn.line{background:none;border-color:var(--cream);color:var(--cream)}
+.night .hero .btn.line:hover{background:var(--cream);color:var(--burgundy)}
+.hour p .text{margin-left:14px;min-height:44px;font-weight:600;color:var(--burgundy)}
+@media(max-width:680px){.night .bar nav a,.night .lang{color:var(--cream)}.hour p .text{margin-left:0;display:block}}

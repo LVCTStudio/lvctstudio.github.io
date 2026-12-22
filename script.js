@@ -95,7 +95,7 @@
 
   function showRoom() {
     if (!room) return;
-    const text = t().roomState(room.time, room.alt);
+    const text = t().roomState(room.time, room.alt, room.hour);
     $("hourState").textContent = text;
     $("hour").setAttribute("aria-valuetext", text);
   }
