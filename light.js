@@ -331,7 +331,10 @@ void main(){
 
   // Pausa que se retoma sola; si vuelve a trabarse, descansa el doble
   let pause = 1500, wake = 0;
-  function rest(now) { frozen = true; quality = 1; wake = now + pause; pause = Math.min(pause * 2, 60000); }
+  function rest(now) { frozen = true; quality = 1; wake = now + pause; pause = Math.min(pause * 2, 12000); }
+  const resume = () => { pause = 1500; wake = 0; quality = 1; stalls = slow = count = 0; };
+  window.addEventListener("focus", resume);
+  document.addEventListener("visibilitychange", resume);
 
   function frame(now) {
     requestAnimationFrame(frame);
