@@ -1,6 +1,8 @@
-/* Paisaje de la portada: un arco en el agua, una escalera que entra en una nube
-   y el cielo de Bogotá según la hora. No necesita librerías. Si el navegador no
-   tiene WebGL, queda la imagen fija assets/portada.jpg. */
+/* Portada viva: la imagen assets/portada.webp con agua, cascada, cortinas,
+   plantas, nubes y niebla en movimiento, y luz según la hora en Bogotá.
+   assets/portada-zonas.png dice qué parte de la imagen es cada cosa, así que
+   si cambias la imagen hay que rehacer también ese archivo.
+   Sin WebGL, o al abrir index.html con doble clic, se ve la imagen fija. */
 (() => {
   const canvas = document.getElementById("room");
   const slider = document.getElementById("hour");
@@ -30,146 +32,114 @@
   const VERT = "attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}";
   const FRAG = `
 precision highp float;
-uniform vec2 R; uniform vec3 S; uniform float T; uniform vec2 C; uniform float Z;
-
-/* Paleta de marca */
-vec3 k(float r,float g,float b){return pow(vec3(r,g,b)/255.,vec3(2.2));}
-#define LILA k(186.,176.,218.)
-#define LILA_CLARO k(221.,214.,236.)
-#define VIOLETA k(142.,124.,195.)
-#define AGUA k(143.,199.,213.)
-#define AGUA_CLARA k(212.,234.,238.)
-#define DURAZNO k(245.,212.,178.)
-#define CREMA k(254.,249.,245.)
-#define ROSA k(222.,170.,190.)
-#define BORGONA k(140.,0.,52.)
-
-float hash(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
-float noise(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);
-  return mix(mix(mix(hash(i),hash(i+vec3(1,0,0)),f.x),mix(hash(i+vec3(0,1,0)),hash(i+vec3(1,1,0)),f.x),f.y),
-             mix(mix(hash(i+vec3(0,0,1)),hash(i+vec3(1,0,1)),f.x),mix(hash(i+vec3(0,1,1)),hash(i+vec3(1,1,1)),f.x),f.y),f.z);}
-float fbm(vec3 p){float a=.5,s=0.;for(int i=0;i<4;i++){s+=a*noise(p);p=p*2.03+7.1;a*=.5;}return s;}
-
-const float ZA=7.4;                       /* plano del arco */
-float arco(vec2 p,float r,float h){return p.y>h?length(vec2(p.x,p.y-h))-r:abs(p.x)-r;}
-float box(vec3 p,vec3 b){vec3 q=abs(p)-b;return length(max(q,0.))+min(max(q.x,max(q.y,q.z)),0.)-.02;}
-
-/* Escalera que sale del agua, cruza el arco y se pierde en la nube */
-float steps(vec3 p){
-  float i=clamp(floor((p.z-3.6)/.62+.5),0.,9.),d=1e5;
-  for(int j=-1;j<=1;j++){float n=clamp(i+float(j),0.,9.);
-    d=min(d,box(p-vec3(0.,.10+n*.27,3.6+n*.62),vec3(.92,.055,.29)));}
-  return d;
-}
-vec2 map(vec3 p){
-  float slab=max(arco(p.xy,1.95,3.35),abs(p.z-ZA)-.34);
-  slab=max(slab,-arco(p.xy,1.32,3.35));
-  vec2 r=vec2(slab,1.);
-  float s=steps(p); if(s<r.x) r=vec2(s,1.);
-  float b=length(p-vec3(-1.62,.33+.02*sin(T*.7),4.9))-.40; if(b<r.x) r=vec2(b,2.);
-  b=length(p-vec3(3.35,4.55+.06*sin(T*.4),8.6))-.50; if(b<r.x) r=vec2(b,3.);
-  return r;
-}
-vec3 nor(vec3 p){vec2 e=vec2(.002,0);return normalize(vec3(map(p+e.xyy).x-map(p-e.xyy).x,map(p+e.yxy).x-map(p-e.yxy).x,map(p+e.yyx).x-map(p-e.yyx).x));}
-
-float dia(){return smoothstep(.12,.72,S.y);}
-vec3 sunCol(){return mix(vec3(1.,.70,.48),vec3(1.,.95,.88),dia());}
-vec3 sky(vec3 d){
-  float h=clamp(d.y,0.,1.),m=dia();
-  vec3 lo=mix(DURAZNO,CREMA,m), mi=mix(mix(ROSA,CREMA,.35),AGUA_CLARA,m), hi=mix(LILA,mix(AGUA,LILA,.18),m);
-  vec3 c=mix(lo,mi,smoothstep(0.,.20,h)); c=mix(c,hi,smoothstep(.12,.72,h));
-  c+=sunCol()*.35*pow(max(dot(d,S),0.),5.);
-  /* bruma de nubes lejanas */
-  vec3 q=vec3(d.x/(h+.32)*1.6+T*.006,h*7.,2.);
-  float n=smoothstep(.46,.78,fbm(q)+.10*smoothstep(.35,.05,h));
-  return mix(c,mix(CREMA,LILA_CLARO,.25),n*.72*smoothstep(.75,.12,h));
-}
-/* Dentro del arco es otra hora: anochecer con estrellas */
-vec3 noche(vec3 d,vec2 p){
-  float y=clamp((p.y-.2)/4.5,0.,1.);
-  vec3 c=mix(DURAZNO,ROSA,smoothstep(0.,.35,y)); c=mix(c,VIOLETA*.92,smoothstep(.25,1.,y));
-  vec2 g=p*5.,i=floor(g); float h=hash(vec3(i,3.));
-  vec2 o=fract(g)-.5-.3*(vec2(hash(vec3(i,5.)),hash(vec3(i,9.)))-.5);
-  float tw=.6+.4*sin(T*1.3+h*40.);
-  return c+CREMA*tw*step(.72,h)*smoothstep(.45,.8,y)*(smoothstep(.09,.0,length(o))+.5*smoothstep(.03,0.,min(abs(o.x),abs(o.y)))*smoothstep(.28,0.,length(o)));
-}
-
-float dens(vec3 p){
-  float t=T*.035;
-  vec3 a=(p-vec3(.95+.25*sin(t*2.),2.75,8.7))/vec3(2.3,.80,1.25);
-  vec3 b=(p-vec3(-2.6+.3*sin(t*1.6+1.),1.15,9.6))/vec3(2.5,.62,1.);
-  vec3 c=(p-vec3(-.75+.15*sin(t*2.2+3.),2.15,6.35))/vec3(1.05,.34,.5);
-  float f=max(max(1.-dot(a,a),1.-dot(b,b)),1.-dot(c,c));
-  if(f<-.7) return 0.;
-  return clamp((f*.95+(fbm(p*1.55+vec3(-t*2.,0,t))-.52)*2.7)*1.5,0.,1.);
-}
-/* Nubes con volumen: rgb y opacidad */
-vec4 nubes(vec3 o,vec3 d,float tm,float j,float hq){
-  float t=max((5.6-o.z)/max(d.z,.05),0.),e=min((11.2-o.z)/max(d.z,.05),tm);
-  if(e<=t) return vec4(0.);
-  vec4 s=vec4(0.); float n=hq>.5?30.:12.,dt=(e-t)/n; t+=dt*j;
-  for(int i=0;i<30;i++){
-    if(float(i)>=n||s.a>.97) break;
-    vec3 p=o+d*t; float q=dens(p);
-    if(q>.01){
-      float l=clamp(.55+(q-dens(p+S*.42))*.85+.16*(p.y-2.),0.,1.);
-      vec3 c=mix(mix(LILA,LILA_CLARO,.45),mix(CREMA*1.06,sunCol()*1.05,.30),l);
-      float a=1.-exp(-q*dt*4.6); s.rgb+=c*a*(1.-s.a); s.a+=a*(1.-s.a);
-    }
-    t+=dt;
-  }
-  return s;
-}
-float shadow(vec3 p){float t=.04,r=1.;for(int i=0;i<22;i++){float h=map(p+S*t).x;r=min(r,9.*h/t);t+=clamp(h,.04,.5);if(r<.01||t>8.)break;}return clamp(r,0.,1.);}
-
-vec3 scene(vec3 o,vec3 d,float hq,float j,out float tw){
-  float t=.05,m=0.; tw=-1.;
-  float water=d.y<-.001?-o.y/d.y:1e4;
-  for(int i=0;i<80;i++){vec2 h=map(o+d*t);if(h.x<.0015*t){m=h.y;break;}t+=h.x*.92;if(t>16.||t>water)break;}
-  vec3 c;
-  if(m>.5&&t<water){
-    vec3 p=o+d*t,n=nor(p);
-    vec3 al=m<1.5?mix(CREMA,DURAZNO,.20)*(.93+.07*fbm(p*3.)):m<2.5?k(150.,0.,66.)*1.1:mix(ROSA,CREMA,.15);
-    float df=max(dot(n,S),0.); if(df>0.) df*=shadow(p+n*.01);
-    vec3 amb=mix(mix(LILA,ROSA,.25),sky(vec3(0.,.55,.8)),.5+.5*n.y);
-    c=al*(amb*.74+sunCol()*df*.62+DURAZNO*.10*max(-n.y,0.));
-    if(m>1.5){float f=pow(1.-max(dot(-d,n),0.),3.);c+=sky(reflect(d,n))*vec3(.9,.8,1.)*(.03+.32*f);c+=CREMA*.45*pow(max(dot(reflect(d,n),S),0.),60.);}
-    c=mix(c,sky(vec3(d.x,.05,d.z)),smoothstep(7.,16.,t)*.35);
-  } else {
-    float za=(ZA-o.z)/max(d.z,.001); vec2 q=(o+d*za).xy;
-    bool portal=d.z>0.&&arco(q,1.32,3.35)<0.&&q.y>0.;
-    if(water<1e3&&!(portal&&water>za)){tw=water;c=vec3(0.);t=water;}
-    else {c=portal?noche(d,q):sky(d);t=30.;}
-  }
-  if(tw<0.||hq>.5){vec4 n=nubes(o,d,t,j,hq);c=c*(1.-n.a)+n.rgb;if(tw>=0.)tw=water+n.a*0.;}
-  return c;
-}
+uniform vec2 R, M; uniform vec4 V; uniform float T, A, E; uniform sampler2D I, K;
+vec3 k(float r,float g,float b){return vec3(r,g,b)/255.;}
+float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
+  return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);}
+mat2 m2=mat2(.8,.6,-.6,.8);
+float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<5;i++){s+=a*noise(p);p=m2*p*2.03+3.7;a*=.5;}return s;}
+/* zonas: a = agua, cielo, plantas; b = cascada, cortinas, niebla del lago */
+vec3 za(vec2 u){return texture2D(K,vec2(clamp(u.x,.002,.998)*.5,u.y)).rgb;}
+vec3 zb(vec2 u){return texture2D(K,vec2(.5+clamp(u.x,.002,.998)*.5,u.y)).rgb;}
+vec2 wave(vec2 q){return vec2(noise(q*vec2(1.,2.2)+vec2(T*.35,-T*.9))+.5*noise(q*vec2(2.3,5.)+vec2(-T*.5,-T*1.4)),
+                              noise(q*vec2(1.3,2.6)+vec2(-T*.3,-T*.8)+9.)+.5*noise(q*vec2(2.9,5.6)+vec2(T*.45,-T*1.3)+4.))-.75;}
 void main(){
-  vec2 u=(gl_FragCoord.xy-C*R)/R.y*Z;
-  vec3 o=vec3(-.5,1.72,-3.6), d=normalize(vec3(u.x+.045,u.y,1.));
-  float j=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715)))),tw,x;
-  vec3 c=scene(o,d,1.,j,tw);
-  if(tw>0.){
-    vec3 p=o+d*tw; float far=smoothstep(4.,40.,tw);
-    vec2 e=vec2(.05,0.); vec3 w=vec3(p.x*1.1,T*.22,p.z*2.6);
-    float a=fbm(w); vec3 n=normalize(vec3((a-fbm(w+e.xyy))*.55,1.,(a-fbm(w+e.yyx))*.75)*vec3(1.-far*.8,1.,1.-far*.8));
-    vec3 r=reflect(d,n); r.y=abs(r.y)+.002;
-    vec3 rc=scene(p+vec3(0.,.01,0.),r,0.,j,x);
-    float F=.42+.58*pow(1.-max(-d.y,0.),5.);
-    vec3 deep=mix(mix(LILA,ROSA,.35),AGUA,dia());
-    vec3 q=mix(deep*.86,rc,F);
-    q=mix(q,sky(vec3(d.x,.03,d.z)),smoothstep(10.,60.,tw)*.8);
-    vec4 cl=nubes(o,d,tw,j,1.); c=q*(1.-cl.a)+cl.rgb;
-  }
-  c=pow(clamp(c,0.,1.),vec3(1./2.2));
-  c+=(j-.5)*.022;                          /* grano fino */
-  gl_FragColor=vec4(c,1.);
+  vec2 px=vec2(gl_FragCoord.x,R.y-gl_FragCoord.y);
+  float day=smoothstep(.10,.70,A), low=1.-day;
+
+  /* Cielo y nubes detrás del texto */
+  float y=px.y/R.y; vec2 s=px/R.y;
+  vec3 hi=mix(k(190.,180.,222.),k(171.,212.,222.),day), mi=mix(k(240.,214.,214.),k(225.,240.,243.),day), lo=mix(k(247.,224.,200.),k(254.,249.,245.),day);
+  vec3 bg=mix(mix(hi,mi,smoothstep(0.,.42,y)),lo,smoothstep(.35,.9,y));
+  vec2 w=s*vec2(1.5,2.6)+vec2(T*.012,0.);
+  float n=fbm(w+fbm(w*1.4+T*.01)*.9), l=fbm(w+vec2(.10,-.16)+fbm(w*1.4+T*.01)*.9);
+  vec3 cloud=mix(k(214.,204.,232.),k(255.,251.,247.),smoothstep(-.10,.13,n-l+.03));
+  bg=mix(bg,cloud,smoothstep(.40,.72,n)*.75);
+
+  /* Imagen con un poco de profundidad al mover el cursor */
+  vec2 u=(px-V.xy)/V.zw;
+  float near=clamp(length((u-vec2(.62,.50))*vec2(1.,.9))*1.5,0.,1.);
+  u-=M*(near-.35)*.011;
+  vec3 a=za(u), b=zb(u);
+  float br=.5+.5*sin(T*.5);
+
+  vec2 d=vec2(0.);
+  /* agua: ondas en perspectiva, más grandes cerca */
+  float z=max(u.y-.492,.004), persp=min(z*2.1,1.);
+  vec2 q=vec2((u.x-.6)/(z+.05)*2.6,1.15/(z+.055)), wv=wave(q);
+  vec2 dw=wv*vec2(.0135,.0085)*(.12+persp);
+  d+=dw*a.r*smoothstep(.15,.9,za(u+dw).r);
+  /* anillos donde cae la cascada */
+  vec2 c=(u-vec2(.452,.598))*vec2(1.,3.1); float rr=length(c);
+  d.y+=sin(rr*170.-T*6.)*.0016*exp(-rr*9.)*a.r;
+  /* plantas y enredaderas */
+  float gust=.6+.8*noise(vec2(u.x*2.-T*.28,T*.12));
+  float hang=smoothstep(.40,.34,u.y)*smoothstep(.15,.36,u.y)*1.6;
+  float ph=u.x*26.+u.y*17.;
+  vec2 dp=vec2(sin(T*1.25+ph)+.5*sin(T*2.3+ph*1.9),.35*cos(T*1.05+ph*1.3))*.00135*gust*(.8+hang+smoothstep(.7,1.,u.y));
+  d+=dp*a.b*(1.-a.r);
+  /* cortinas: sujetas arriba, sueltas abajo */
+  float cy=smoothstep(.25,.57,u.y);
+  float side=step(.6,u.x);
+  d.x+=(sin(T*.8-u.y*13.+u.x*22.)*.62+.38*sin(T*1.7-u.y*22.+u.x*48.))*mix(.0022,.0072,side)*cy*b.g*gust;
+  /* cascada */
+  float fl=noise(vec2(u.x*210.,u.y*16.-T*4.6)), f2=noise(vec2(u.x*90.+5.,u.y*7.-T*3.1));
+  d+=vec2((f2-.5)*.0030,(fl-.5)*.011)*b.r;
+
+  vec3 col=texture2D(I,clamp(u+d,.001,.999)).rgb;
+  float lum=dot(col,vec3(.3,.59,.11));
+  col+=(smoothstep(.50,.95,fl)*.30+(f2-.5)*.13)*b.r*vec3(.95,.98,1.);
+
+  /* destellos en el agua y luz de fondo que ondula */
+  float gl=smoothstep(.10,.45,wv.x*.6+wv.y*.9)*smoothstep(.62,.86,noise(q*vec2(3.2,13.)+vec2(T*.5,-T*1.6))*.65+noise(q*vec2(7.,27.)+vec2(-T*.7,-T*2.))*.45);
+  col+=gl*a.r*(.04+.17*smoothstep(.35,.75,lum)*smoothstep(.0,.16,z)+.05*smoothstep(.35,.75,lum))*mix(k(255.,214.,170.),vec3(1.),day);
+  float ca=1.-abs(2.*fbm(q*vec2(.9,1.)+T*.16)-1.); col+=pow(ca,9.)*.13*a.r*smoothstep(.70,.95,u.y)*k(190.,235.,235.);
+
+  /* nubes del cielo y niebla */
+  float nc=fbm(vec2(u.x*4.2-T*.022,u.y*11.+T*.004));
+  col=mix(col,mix(k(250.,214.,204.),vec3(1.,.99,.98),day),smoothstep(.46,.76,nc)*.34*a.g);
+  float mi2=fbm(vec2(u.x*6.-T*.045,u.y*17.));
+  col=mix(col,k(245.,240.,246.),smoothstep(.36,.72,mi2)*.58*b.b);
+  float sp=exp(-dot((u-vec2(.452,.588))*vec2(8.,15.),(u-vec2(.452,.588))*vec2(8.,15.)));
+  col=mix(col,vec3(1.),sp*.62*smoothstep(.25,.75,fbm(u*vec2(15.,20.)+vec2(0.,T*.55))));
+
+  /* hora del día */
+  col=mix(col*vec3(.92,.80,.90)+vec3(.035,.012,.035),pow(col,vec3(.90))*vec3(1.01,1.015,1.02),day);
+  /* luna encendida, con su reflejo */
+  vec2 mo=(u-vec2(.6567,.2556))*vec2(.75,1.); float md=length(mo);
+  float lamp=(.35+.85*low)*(.88+.12*br);
+  vec3 li=k(255.,205.,140.)*lamp*(.10*exp(-md*md*150.)+.26*exp(-md*7.)); col=1.-(1.-col)*(1.-li*smoothstep(1.05,.55,lum)-li*.25);
+  col+=k(255.,190.,120.)*lamp*.20*a.r*exp(-pow((u.x-.67)*6.5,2.))*smoothstep(.62,.95,u.y)*(.55+1.2*max(wv.y,0.));
+  /* rayos desde los óculos */
+  float ang=(u.x-.33)-(u.y)*.30; float ray=smoothstep(.17,0.,abs(ang))*smoothstep(.72,.05,u.y)*(.45+.75*fbm(vec2(ang*16.,T*.08)));
+  col+=mix(k(255.,190.,150.),k(255.,248.,235.),day)*ray*.13*(1.-col);
+  /* vitrales */
+  float vi=smoothstep(.20,.17,length((u-vec2(.10,.225))*vec2(1.,.95)))*smoothstep(.10,.32,max(col.r,col.b)-col.g);
+  col+=col*vi*(.25+.22*br);
+  /* polen */
+  for(int i=0;i<16;i++){float fi=float(i),h=hash(vec2(fi,7.)),g=hash(vec2(fi,3.));
+    vec2 p=vec2(fract(h+T*.006*(g-.4)+.02*sin(T*.3+fi)),.95-fract(g+T*.011*(.5+h))*.75);
+    float r=length((u-p)*vec2(.75,1.)); col+=k(255.,236.,200.)*.55*smoothstep(.0032,0.,r)*(.4+.6*sin(T*1.4+fi*2.));}
+
+  /* La imagen nace entre nubes: por la izquierda en ancho, por arriba en vertical */
+  float e=E>.5?u.x:u.y, across=E>.5?s.y*2.1:s.x*2.6;
+  float m=fbm(vec2(across,e*4.5-T*.018)+fbm(vec2(across*2.,e*7.)+T*.02)*.8);
+  float al=smoothstep(.0,mix(.17,.17,E),e+(m-.5)*mix(.34,.40,E)-mix(.045,.05,E));
+  float rim=smoothstep(0.,.5,al)*smoothstep(1.,.45,al);
+  float sh=fbm(vec2(across+.10,e*4.5-T*.018-.12)+fbm(vec2(across*2.,e*7.)+T*.02)*.8);
+  col=mix(col,mix(k(216.,205.,232.),k(255.,250.,246.),smoothstep(-.09,.12,m-sh+.02)),rim*.88);
+  if(e<0.) al=0.;
+  col=mix(bg,col,al);
+  col+=(hash(gl_FragCoord.xy+fract(T))-.5)*.014;
+  gl_FragColor=vec4(col,1.);
 }`;
 
-  const gl = canvas.getContext("webgl", { antialias: false, preserveDrawingBuffer: true });
-  let draw = () => {}, quality = 1;
+  const gl = canvas.getContext("webgl", { antialias: false, alpha: true, preserveDrawingBuffer: true });
+  let draw = () => {}, quality = 1, ready = false;
+  const pointer = { x: 0, y: 0, tx: 0, ty: 0 };
 
-  if (gl) {
+  function start(images) {
     const program = gl.createProgram();
     for (const [type, src] of [[gl.VERTEX_SHADER, VERT], [gl.FRAGMENT_SHADER, FRAG]]) {
       const s = gl.createShader(type);
@@ -179,35 +149,59 @@ void main(){
       gl.attachShader(program, s);
     }
     gl.linkProgram(program);
-    if (gl.getProgramParameter(program, gl.LINK_STATUS)) {
-      gl.useProgram(program);
-      gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
-      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-      const loc = gl.getAttribLocation(program, "p");
-      gl.enableVertexAttribArray(loc);
-      gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-      const U = Object.fromEntries(["R", "S", "T", "C", "Z"].map((n) => [n, gl.getUniformLocation(program, n)]));
-      draw = (time = 40) => {
-        const w = canvas.clientWidth, h = canvas.clientHeight;
-        if (!w || !h) return;
-        const k = Math.min(window.devicePixelRatio || 1, 1.5, Math.sqrt(1.4e6 / (w * h))) * quality;
-        const cw = Math.round(w * k), ch = Math.round(h * k);
-        if (canvas.width !== cw || canvas.height !== ch) { canvas.width = cw; canvas.height = ch; }
-        const wide = w / h > 1.05;
-        gl.viewport(0, 0, cw, ch);
-        gl.uniform2f(U.R, cw, ch);
-        gl.uniform3fv(U.S, sun(+slider.value));
-        gl.uniform1f(U.T, time);
-        // Centro del arco en pantalla y encuadre: a la derecha en ancho, abajo en vertical
-        gl.uniform2f(U.C, wide ? 0.685 : 0.5, wide ? 0.425 : 0.27);
-        gl.uniform1f(U.Z, wide ? 0.76 : Math.max(0.95, 0.60 * h / w));
-        gl.drawArrays(gl.TRIANGLES, 0, 3);
-        canvas.classList.add("is-ready");
-      };
-    }
+    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return;
+    gl.useProgram(program);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    const loc = gl.getAttribLocation(program, "p");
+    gl.enableVertexAttribArray(loc);
+    gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    const U = Object.fromEntries(["R", "M", "V", "T", "A", "E", "I", "K"].map((n) => [n, gl.getUniformLocation(program, n)]));
+    images.forEach((image, i) => {
+      gl.activeTexture(gl.TEXTURE0 + i);
+      gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, image);
+      for (const [k, v] of [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
+    });
+    gl.uniform1i(U.I, 0);
+    gl.uniform1i(U.K, 1);
+
+    draw = (time) => {
+      const w = canvas.clientWidth, h = canvas.clientHeight;
+      if (!w || !h) return;
+      const k = Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(2.4e6 / (w * h))) * quality;
+      const cw = Math.round(w * k), ch = Math.round(h * k);
+      if (canvas.width !== cw || canvas.height !== ch) { canvas.width = cw; canvas.height = ch; }
+      const wide = w / h > 1.05;
+      // Encuadre de la imagen (3:4): a la derecha en ancho, abajo en vertical
+      const iw = wide ? Math.max(w * 0.655, h * 0.80) : Math.max(w * 1.25, h * 0.44);
+      const ih = iw * 4 / 3;
+      const x = wide ? w - iw * 0.968 : (w - iw) * 0.62;
+      const y = wide ? (h - ih) * 0.28 : h - ih * 0.985;
+      gl.viewport(0, 0, cw, ch);
+      gl.uniform2f(U.R, cw, ch);
+      gl.uniform2f(U.M, pointer.x, pointer.y);
+      gl.uniform4f(U.V, x * k, y * k, iw * k, ih * k);
+      gl.uniform1f(U.T, time);
+      gl.uniform1f(U.A, sun(+slider.value)[1]);
+      gl.uniform1f(U.E, wide ? 1 : 0);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      canvas.classList.add("is-ready");
+    };
+    ready = true;
+    dirty = true;
   }
 
-  /* Las nubes se mueven despacio. Se detienen fuera de pantalla, si la persona
+  const load = (src) => new Promise((ok, no) => {
+    const image = new Image();
+    image.onload = () => ok(image);
+    image.onerror = no;
+    image.src = src;
+  });
+  if (gl) Promise.all([load("assets/portada.webp"), load("assets/portada-zonas.png")]).then(start)
+    .catch(() => console.info("Portada fija: la animación necesita abrir el sitio desde internet."));
+
+  /* El movimiento se detiene fuera de pantalla, si la persona
      prefiere menos movimiento, o si el equipo no alcanza a dibujarlas bien. */
   const still = matchMedia("(prefers-reduced-motion: reduce)");
   let visible = true, frozen = false, clock = 40, last = 0, slow = 0, count = 0, stalls = 0, dirty = true;
@@ -215,21 +209,23 @@ void main(){
   function frame(now) {
     requestAnimationFrame(frame);
     const gap = now - last;
-    if (!visible || document.hidden) { last = now; return; }
+    if (!ready || !visible || document.hidden) { last = now; return; }
     const moving = !still.matches && !frozen;
-    if (!dirty && (!moving || gap < 32)) return;
+    if (!dirty && (!moving || gap < 15)) return;
     if (moving && gap < 400) {
       clock += gap / 1000;
       slow += gap; count++;
-      if (count === 24) {
+      if (count === 40) {
         // Menos resolución si va lento; si aun así no alcanza, queda quieta
-        if (slow / count > 48) { if (quality > 0.5) quality *= 0.78; else { frozen = true; quality = 1; } }
+        if (slow / count > 36) { if (quality > 0.5) quality *= 0.78; else { frozen = true; quality = 1; } }
         slow = count = 0;
       }
     } else if (moving && last) {
       quality = Math.max(0.45, quality * 0.7);
       if (++stalls > 4) { frozen = true; quality = 1; }
     }
+    pointer.x += (pointer.tx - pointer.x) * 0.06;
+    pointer.y += (pointer.ty - pointer.y) * 0.06;
     last = now; dirty = false;
     draw(clock);
   }
@@ -237,6 +233,10 @@ void main(){
   slider.addEventListener("input", update);
   new ResizeObserver(update).observe(canvas);
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(canvas);
+  if (matchMedia("(hover: hover)").matches) window.addEventListener("pointermove", (e) => {
+    pointer.tx = e.clientX / innerWidth * 2 - 1;
+    pointer.ty = e.clientY / innerHeight * 2 - 1;
+  }, { passive: true });
   report(+slider.value);
   requestAnimationFrame(frame);
 })();

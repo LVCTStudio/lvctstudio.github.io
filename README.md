@@ -1,6 +1,6 @@
 # LVCT Studio: portafolio (español e inglés)
 
-Abre `index.html` con doble clic para verlo. No necesita instalación.
+Abre `index.html` con doble clic para verlo. No necesita instalación. La portada se anima solo cuando el sitio se ve desde internet; con doble clic aparece fija.
 
 ## Qué archivo toca cada cosa
 
@@ -9,6 +9,7 @@ Abre `index.html` con doble clic para verlo. No necesita instalación.
 | Textos, proyectos, fechas, enlaces, política | `content.js` |
 | Colores y tamaños | `styles.css` |
 | Imágenes | carpeta `assets/` |
+| Imagen de portada | `assets/portada.webp`, junto con `portada-zonas.png` (indica qué se mueve) |
 | Comportamiento | `script.js` y `light.js` (no hace falta tocarlos) |
 
 ## Antes de publicar
