@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LVCT Studio, Laura Valentina Camargo Toro, arquitecta en Bogotá</title>
 <meta name="description" content="Portafolio de Laura Valentina Camargo Toro, arquitecta e interiorista en Bogotá: arquitectura bioclimática, diseño interior, mobiliario a medida y visualización BIM.">
-<meta name="theme-color" content="#8c0034">
+<meta name="theme-color" content="#1b1d29">
 <link rel="canonical" href="https://lvctstudio.github.io/">
 <meta property="og:url" content="https://lvctstudio.github.io/">
 <meta property="og:type" content="website">
@@ -14,7 +14,7 @@
 <meta property="og:image" content="https://lvctstudio.github.io/assets/portada.jpg">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/cormorant.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=202612221743">
+<link rel="stylesheet" href="styles.css?v=202612221858">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Laura Valentina Camargo Toro","jobTitle":"Arquitecta","url":"https://lvctstudio.github.io/","sameAs":["https://www.linkedin.com/in/laura-valentina-camargo-toro-14046021b/"],"email":"mailto:arqlauracamargot@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Bogotá","addressCountry":"CO"},"alumniOf":"Universidad Católica de Colombia","knowsLanguage":["es","en"],"worksFor":{"@type":"Organization","name":"LVCT Studio"}}
 </script>
@@ -43,45 +43,83 @@
     <ul class="treads" id="treads"></ul>
     <div class="hour">
       <label for="hour" data-t="roomLabel">Hora del día</label>
-      <input id="hour" type="range" min="5" max="22" step="0.25" value="8.25">
+      <input id="hour" type="range" min="5" max="22" step="0.25" value="17">
       <output id="hourState" for="hour"></output>
       <button id="play" class="text" type="button" aria-pressed="false" data-t="roomPlay">Ver pasar el día</button>
     </div>
   </section>
 
-  <section class="wrap work" id="proyectos">
-    <h2 data-t="workTitle">Proyectos</h2>
-    <div id="projects"></div>
-    <h3 class="sub" id="ongoing-title" data-t="ongoingTitle">En desarrollo</h3>
+  <section class="cut index" id="proyectos">
+    <canvas class="fall" aria-hidden="true"></canvas>
+    <div class="lead">
+      <h2 data-t="workTitle">Proyectos</h2>
+      <p data-t="workLead"></p>
+      <div class="filters" id="filters" role="group"></div>
+    </div>
+    <ul class="rows" id="rows"></ul>
+  </section>
+
+  <section class="level" data-level="0" id="nivel-1">
+    <img class="plate" alt="" loading="lazy">
+    <canvas aria-hidden="true"></canvas>
+  </section>
+  <section class="level" data-level="1" id="nivel-2">
+    <img class="plate" alt="" loading="lazy">
+    <canvas aria-hidden="true"></canvas>
+  </section>
+  <section class="level" data-level="2" id="nivel-3">
+    <img class="plate" alt="" loading="lazy">
+    <canvas aria-hidden="true"></canvas>
+  </section>
+  <section class="level" data-level="3" id="nivel-4">
+    <img class="plate" alt="" loading="lazy">
+    <canvas aria-hidden="true"></canvas>
+  </section>
+
+  <section class="cut more" id="more" hidden>
+    <canvas class="fall" aria-hidden="true"></canvas>
+    <h3 id="ongoing-title" data-t="ongoingTitle">En desarrollo</h3>
     <ul class="ongoing" id="ongoing"></ul>
   </section>
 
-  <section class="studio" id="estudio">
-    <div class="wrap">
+  <section class="level" data-level="4" id="estudio">
+    <img class="plate" alt="" loading="lazy">
+    <canvas aria-hidden="true"></canvas>
+    <div class="say">
       <h2 data-t="studioTitle">Estudio</h2>
       <div class="bio" id="bio"></div>
-      <h3 class="sub" data-t="servicesTitle">Qué hago</h3>
+      <p><a class="btn" id="cv" download data-t="cv">Hoja de vida (PDF)</a></p>
+    </div>
+  </section>
+  <section class="cut profile" id="perfil">
+    <canvas class="fall" aria-hidden="true"></canvas>
+    <div class="main">
+      <h3 data-t="servicesTitle">Qué hago</h3>
       <dl class="services" id="services"></dl>
-      <div class="cv">
-        <div><h3 class="sub" data-t="experienceTitle">Experiencia</h3><ul id="experience"></ul></div>
-        <div><h3 class="sub" data-t="educationTitle">Formación</h3><ul id="education"></ul></div>
-      </div>
-      <h3 class="sub" data-t="toolsTitle">Herramientas</h3>
+      <h3 data-t="experienceTitle">Experiencia</h3><ul class="cv" id="experience"></ul>
+      <h3 data-t="educationTitle">Formación</h3><ul class="cv" id="education"></ul>
+    </div>
+    <div class="side">
+      <h3 data-t="toolsTitle">Herramientas</h3>
       <dl class="tools" id="tools"></dl>
     </div>
   </section>
 
+  <section class="level" data-level="5" id="mar">
+    <img class="plate" alt="" loading="lazy">
+    <canvas aria-hidden="true"></canvas>
+    <h2 data-t="contactTitle">Conversemos sobre tu próximo espacio</h2>
+  </section>
   <section class="contact" id="contacto">
     <div class="wrap">
       <div>
-        <h2 data-t="contactTitle">Conversemos sobre tu próximo espacio</h2>
-        <p data-t="contactLead">Cuéntame qué quieres hacer y dónde. Trabajo en español e inglés.</p>
+        <p class="big" data-t="contactLead">Cuéntame qué quieres hacer y dónde. Trabajo en español e inglés.</p>
+        <p class="actions"><button class="btn" type="button" data-ask="0" data-t="askProject">Consulta de proyecto</button> <button class="btn line" type="button" data-ask="5" data-t="askJob">Entrevista o vacante</button></p>
         <p class="mail"><a id="mail" href="mailto:arqlauracamargot@gmail.com">arqlauracamargot@gmail.com</a></p>
-        <p class="actions"><a class="btn" id="wa" rel="noopener" data-t="whatsapp">Escribir por WhatsApp</a> <button class="btn line" id="copy" type="button" data-t="copy">Copiar correo</button></p>
-        <h3 class="sub" data-t="hoursTitle">Horario de atención</h3>
+        <p class="links"><button class="text" id="copy" type="button" data-t="copy">Copiar correo</button> <a id="wa" rel="noopener" data-t="whatsapp">Escribir por WhatsApp</a> <span id="links"></span></p>
+        <h3 data-t="hoursTitle">Horario de atención</h3>
         <dl class="hours" id="hours"></dl>
         <p class="hint" id="open"></p>
-        <p class="links" id="links"></p>
       </div>
       <form id="form" novalidate>
         <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" hidden>
@@ -106,8 +144,9 @@
 <dialog id="sheet" aria-labelledby="sheet-title"></dialog>
 <dialog id="policy" class="policy"></dialog>
 
-<script src="content.js?v=202612221743"></script>
-<script src="script.js?v=202612221743"></script>
-<script src="light.js?v=202612221743"></script>
+<script src="content.js?v=202612221858"></script>
+<script src="script.js?v=202612221858"></script>
+<script src="light.js?v=202612221858"></script>
+<script src="corte.js?v=202612221858"></script>
 </body>
 </html>
