@@ -205,7 +205,6 @@ figcaption{margin-top:10px;font-size:.98rem;color:var(--soft)}
   .intro{justify-content:flex-start;padding-top:128px}
   .intro>*{max-width:none}
   h1{font-size:clamp(2.7rem,11.6vw,5.4rem)}
-  .room::after{height:16%}
 }
 @media(max-width:680px){
   .bar{flex-wrap:wrap;padding-top:8px;gap:0 16px}
@@ -237,3 +236,4 @@ figcaption{margin-top:10px;font-size:.98rem;color:var(--soft)}
 .night .hero .btn.line:hover{background:var(--cream);color:var(--burgundy)}
 .hour p .text{margin-left:14px;min-height:44px;font-weight:600;color:var(--burgundy)}
 @media(max-width:680px){.night .bar nav a,.night .lang{color:var(--cream)}.hour p .text{margin-left:0;display:block}}
+@media(max-width:960px),(max-aspect-ratio:21/20){.room::after{height:230px;background:linear-gradient(rgb(254 249 245/0),rgb(254 249 245/.86) 38%,var(--cream))}}
