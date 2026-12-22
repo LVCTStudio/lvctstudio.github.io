@@ -32,7 +32,7 @@
   const VERT = "attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}";
   const FRAG = `
 precision highp float;
-uniform vec2 R, M; uniform vec4 V; uniform float T, A, H, O, F; uniform sampler2D I, K, N;
+uniform vec2 R, M; uniform vec4 V; uniform float T, A, H, O, F, G; uniform sampler2D I, K, N;
 vec3 k(float r,float g,float b){return vec3(r,g,b)/255.;}
 float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 /* ruido leído de una textura: mucho más liviano que calcularlo */
@@ -52,18 +52,16 @@ void main(){
   float dusk=exp(-pow((A+.06)/.09,2.));
 
   vec2 u=(px-V.xy)/V.zw, s=px/R.y;
-  /* O abre las nubes desde el centro; los bordes de la imagen quedan entre bruma */
-  vec2 ed=min(px-V.xy,V.xy+V.zw-px)/R.y; float de=min(ed.x,ed.y);
-  float al=de<-.06?0.:1., rim=0., puff=0.;
-  if(O<=0.) al=0.;
-  else if(al>0.&&(O<1.||de<.2)){
-    vec2 cq=s*1.7+vec2(T*.016,-T*.01); float wa=fbm(s*2.6+T*.02)*.9;
-    float m=fbm(cq+wa);
-    al=smoothstep(0.,.13,de+(m-.5)*.12+.050); al*=al*(3.-2.*al)*.5+.5; al*=smoothstep(-.01,.03,de);
-    if(O<1.) al*=smoothstep(0.,.26,O*1.75-length((px-.5*R)/R.y)*1.05+(m-.5)*.75-.22);
-    rim=smoothstep(0.,.5,al)*smoothstep(1.,.35,al)*.8;
-    if(rim>0.) puff=smoothstep(-.09,.12,m-fbm(cq+vec2(.10,-.12)+wa)+.02);
-  }
+  /* La escena se ve a través de un arco de borde nítido. O lo trae desde
+     lejos; G = 1 es arco y G = 0 es la pantalla llena. */
+  float op=min(V.w/R.y,1.);
+  float lf=max(V.x,-.03*R.y), rt=min(V.x+V.z,R.x+.03*R.y);
+  vec2 half_=vec2((rt-lf)*.5,V.w*.5), ce=vec2((rt+lf)*.5,V.y+V.w-half_.y);
+  float rad=min(half_.x,half_.y)*G; vec2 pc=px-ce;
+  float ra=pc.y<0.?rad:rad*.0;
+  vec2 qd=abs(pc)-half_+ra;
+  float sd_=(min(max(qd.x,qd.y),0.)+length(max(qd,0.))-ra)/R.y;
+  float aa=1.2/R.y, born=smoothstep(0.,.05,O), al=O<=.001?0.:smoothstep(aa,-aa,sd_)*born;
   /* Cielo y nubes detrás del texto */
   float y=px.y/R.y;
   vec3 hi=mix(k(190.,180.,222.),k(171.,212.,222.),day), mi=mix(k(240.,214.,214.),k(225.,240.,243.),day), lo=mix(k(247.,224.,200.),k(254.,249.,245.),day);
@@ -78,6 +76,11 @@ void main(){
   if(night>0.&&(al<1.||F>0.)){ vec2 g=s*30., id=floor(g); float h=hash(id); vec2 o=fract(g)-.5-.6*(vec2(hash(id+3.),hash(id+8.))-.5);
     bg+=night*step(.80,h)*smoothstep(.55,.05,y)*(.45+.55*sin(T*(.8+h)+h*50.))*smoothstep(.075,0.,length(o))*.8; }
 
+  if(O>.001&&al<1.){
+    float wall=smoothstep(aa,-aa,sd_-.016*op);
+    vec3 plaster=mix(mix(k(255.,251.,246.),k(232.,222.,226.),smoothstep(-.5,.5,pc.x/half_.x)),k(150.,136.,186.),night);
+    bg=mix(bg*(1.-.18*exp(-max(sd_-.016*op,0.)*26./op)*born*(1.-night*.5)),plaster,wall*born);
+  }
   vec3 col=bg;
   if(al>0.){
   /* Imagen con un poco de profundidad al mover el cursor */
@@ -188,7 +191,8 @@ void main(){
     float r=length((u-p)*vec2(.75,1.)), tw=max(.4+.6*sin(T*1.4+fi*2.),0.);
     col+=mix(k(255.,236.,200.)*.55*smoothstep(.0032,0.,r),k(255.,226.,130.)*(smoothstep(.0028,0.,r)+.35*exp(-r*r*9000.)),night)*tw;}
 
-  col=mix(col,mix(mix(k(216.,205.,232.),k(255.,250.,246.),puff),mix(k(66.,56.,110.),k(134.,120.,180.),puff),night),rim*.88);
+  /* espesor del muro: sombra suave junto al borde */
+  col*=1.-.42*exp(sd_*42./op)*smoothstep(0.,.25,G);
   col=mix(bg,col,al);
   }
   /* bruma detrás de los textos de cada sección */
@@ -200,29 +204,29 @@ void main(){
   const gl = canvas.getContext("webgl", { antialias: false, alpha: true, preserveDrawingBuffer: true });
   let draw = () => {}, quality = 1, ready = false;
   let shown = +slider.value;   // hora dibujada: sigue al control poco a poco
-  const view = { size: 1, x: 0.5, y: 0.5, open: 0, fog: 0, hour: null };
+  const view = { size: 1, x: 0.5, y: 0.5, open: 0, fog: 0, arch: 1, hour: null };
 
   /* Recorrido de cámara según el scroll. Cada parada dice dónde ocurre (en px de
-     scroll), qué se ve de la imagen (x, y, tamaño), cuánto se abren las nubes,
+     scroll), qué se ve de la imagen (x, y, tamaño), cuánto se abre el arco,
      cuánta bruma hay detrás del texto y qué hora es (null = la del control). */
   let stops = [];
   function route() {
     const w = canvas.clientWidth, h = canvas.clientHeight;
     const top = (id) => document.getElementById(id).getBoundingClientRect().top + scrollY;
     const end = (id) => top(id) + document.getElementById(id).offsetHeight;
-    const whole = Math.min(w * 1.02, (h - 112) * 0.75);        // imagen completa, sobre el control
-    const full = Math.max(w * 1.14, h * 0.75 * 1.2);           // llena la pantalla
+    const whole = Math.min(w * 0.88, (h - 130) * 0.75);        // imagen completa, sobre el control
+    const full = Math.max(w * 1.03, h * 0.75 * 1.04);           // llena la pantalla
     const lake = still.matches ? whole : full * 1.12;
     const near = still.matches ? whole : full;
     // No deja ver los bordes cuando la imagen llena la pantalla
     const hold = (v, half) => half > 0.5 ? 0.5 : Math.min(1 - half, Math.max(half, v));
     const stop = (y, size, x, v, open, fog, hour = null) => size <= whole
-      ? { y, size, x: 0.5, v: 0.5 + 48 / (size * 4 / 3), open, fog, hour }
-      : { y, size, x: hold(x, (w / 2 + h * 0.13) / size), v: hold(v, (h / 2 + h * 0.13) / (size * 4 / 3)), open, fog, hour };
+      ? { y, size, x: 0.5, v: 0.5 + 48 / (size * 4 / 3), open, fog, arch: 1, hour }
+      : { y, size, x: hold(x, (w / 2 + h * 0.012) / size), v: hold(v, (h / 2 + h * 0.012) / (size * 4 / 3)), open, fog, arch: 0, hour };
     const p = top("proyectos"), pe = end("proyectos"), e = top("estudio"), ee = end("estudio"), c = top("contacto");
     stops = [
-      stop(0, whole * 0.95, 0.5, 0.5, 0, 0),
-      stop(h * 0.5, whole * 0.95, 0.5, 0.5, 0, 0),
+      stop(0, whole, 0.5, 0.5, 0, 0),
+      stop(h * 0.55, whole, 0.5, 0.5, 0, 0),
       stop(h * 1.3, whole, 0.5, 0.5, 1, 0),
       stop(h * 1.85, whole, 0.5, 0.5, 1, 0),
       stop(h * 2.65, near, 0.32, 0.22, 1, 0),
@@ -247,7 +251,7 @@ void main(){
     t = t * t * (3 - 2 * t);
     const mix = (m, n) => m + (n - m) * t;
     const base = +slider.value;
-    return { size: a.size * Math.pow(b.size / a.size, t), x: mix(a.x, b.x), y: mix(a.v, b.v), open: mix(a.open, b.open), fog: mix(a.fog, b.fog), hour: mix(a.hour ?? base, b.hour ?? base) };
+    return { size: a.size * Math.pow(b.size / a.size, t), x: mix(a.x, b.x), y: mix(a.v, b.v), open: mix(a.open, b.open), fog: mix(a.fog, b.fog), arch: mix(a.arch, b.arch), hour: mix(a.hour ?? base, b.hour ?? base) };
   }
   const still = matchMedia("(prefers-reduced-motion: reduce)");
   const pointer = { x: 0, y: 0, tx: 0, ty: 0 };
@@ -269,7 +273,7 @@ void main(){
     const loc = gl.getAttribLocation(program, "p");
     gl.enableVertexAttribArray(loc);
     gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-    const U = Object.fromEntries(["R", "M", "V", "T", "A", "H", "O", "F", "I", "K", "N"].map((n) => [n, gl.getUniformLocation(program, n)]));
+    const U = Object.fromEntries(["R", "M", "V", "T", "A", "H", "O", "F", "G", "I", "K", "N"].map((n) => [n, gl.getUniformLocation(program, n)]));
     images.forEach((image, i) => {
       gl.activeTexture(gl.TEXTURE0 + i);
       gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
@@ -292,8 +296,9 @@ void main(){
       const k = Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(1.8e6 / (w * h))) * quality * (view.fog > 0.7 ? 0.7 : 1);
       const cw = Math.round(w * k), ch = Math.round(h * k);
       if (canvas.width !== cw || canvas.height !== ch) { canvas.width = cw; canvas.height = ch; }
-      const iw = view.size, ih = iw * 4 / 3;
-      const x = w / 2 - view.x * iw, y = h / 2 - view.y * ih;
+      const far = 0.05 + 0.95 * view.open;                    // el arco llega desde lejos, apoyado en su base
+      const iw = view.size * far, ih = iw * 4 / 3;
+      const x = w / 2 - view.x * iw, y = h / 2 + (1 - view.y) * view.size * 4 / 3 - ih;
       gl.viewport(0, 0, cw, ch);
       gl.uniform2f(U.R, cw, ch);
       gl.uniform2f(U.M, pointer.x, pointer.y);
@@ -303,6 +308,7 @@ void main(){
       gl.uniform1f(U.H, shown);
       gl.uniform1f(U.O, view.open);
       gl.uniform1f(U.F, view.fog);
+      gl.uniform1f(U.G, view.arch);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
       document.documentElement.classList.add("live");
     };
@@ -334,7 +340,7 @@ void main(){
       report(+slider.value);
     }
     const goal = follow(), ease = Math.min(1, gap / 140);
-    for (const key of ["size", "x", "y", "open", "fog"]) {
+    for (const key of ["size", "x", "y", "open", "fog", "arch"]) {
       const step = goal[key] - view[key];
       if (Math.abs(step) > (key === "size" ? 0.3 : 0.0004)) { view[key] += step * ease; dirty = true; }
       else view[key] = goal[key];
