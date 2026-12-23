@@ -219,6 +219,35 @@ const PROJECTS = [
     ]
   },
   {
+    // Oculto hasta que exista la portada; al agregar los renders, quitar progress
+    id: "salon-comunal",
+    progress: true,
+    context: { es: "Proyecto académico, diseño participativo, Universidad Católica de Colombia", en: "Academic project, participatory design, Universidad Católica de Colombia" },
+    year: "2022",
+    title: { es: "Salón Comunal VR Producciones", en: "VR Producciones Community Hall" },
+    type: { es: "Equipamiento comunitario", en: "Community facility" },
+    place: { es: "Barrio San Luis, Chapinero, Bogotá", en: "San Luis, Chapinero, Bogotá" },
+    role: { es: "Diseño participativo, diseño arquitectónico, estructura en madera y presupuesto", en: "Participatory design, architectural design, timber structure and cost estimate" },
+    team: { es: "Laura Camargo, arquitecta Luisa Toca, Suzanne Sanchez, Juan Camilo Riaño, Sofia Cortés y Sebastian Urrea", en: "Laura Camargo, architect Luisa Toca, Suzanne Sanchez, Juan Camilo Riaño, Sofia Cortés and Sebastian Urrea" },
+    summary: {
+      es: "Un salón para bailes, asambleas, teatro y música, diseñado con la comunidad del barrio San Luis, en la vía a La Calera.",
+      en: "A hall for dance, assemblies, theatre and music, designed with the San Luis community on the road to La Calera."
+    },
+    text: {
+      es: ["VR Producciones trabaja con niños, jóvenes y adultos del barrio, pero se reunía en la misma casa donde viven sus integrantes. El proyecto parte de una visita al lugar y de una encuesta a la comunidad.", "El edificio aprovecha el desnivel del lote: abajo quedan la cocina, los baños y la bodega, y arriba el salón con tarima. La estructura es de madera sobre dados de concreto, con cubierta inclinada, y el trabajo incluyó un presupuesto detallado de obra."],
+      en: ["VR Producciones works with local children, young people and adults, yet had been meeting in its members’ own home. The project grew out of a site visit and a community survey.", "The building exploits the change in level across the site: kitchen, washrooms and storage sit below, with the hall and its stage above. A timber frame rests on concrete footings beneath a monopitch roof, and the work included a detailed construction cost estimate."]
+    },
+    tools: ["ArchiCAD"],
+    images: [
+      ["salon-comunal-portada.jpg", 1600, 900, "Vista exterior del salón", "Exterior view of the hall"],
+      ["salon-comunal-estructura.jpg", 680, 465, "Estructura de madera sobre dados de concreto", "Timber frame on concrete footings"],
+      ["salon-comunal-planta-alta.jpg", 547, 672, "Planta del salón, nivel +2,50 m", "Hall floor plan, level +2.50 m"],
+      ["salon-comunal-planta-baja.jpg", 509, 494, "Planta de servicios, nivel 0,00 m", "Service floor plan, level 0.00 m"],
+      ["salon-comunal-corte-largo.jpg", 820, 276, "Corte longitudinal, con el invernadero", "Longitudinal section, with the greenhouse"],
+      ["salon-comunal-corte-transversal.jpg", 720, 350, "Corte transversal", "Cross section"]
+    ]
+  },
+  {
     id: "pedrosillo",
     context: { es: "Proyecto académico, prácticas en LNG Arquitectos", en: "Academic project, internship at LNG Arquitectos" },
     year: "2022",
