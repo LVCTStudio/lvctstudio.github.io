@@ -182,7 +182,7 @@ const PROJECTS = [
     images: [
       ["maratu-plaza-render.jpg", 1344, 756, "Render de la plaza y la fachada principal", "Exterior render: public plaza and principal façade"],
       ["maratu-esquina-render.jpg", 1280, 767, "Render desde la esquina, con la celosía vertical", "Exterior render: corner view with vertical screen façade", true],
-      ["maratu-interior-cuadros.jpg", 2200, 1232, "Render interior: vacío central, luz cenital, mural inspirado en la chaquira Kichwa y cuadros alusivos al pueblo muisca", "Interior render: central void, overhead daylighting, a mural inspired by Kichwa beadwork and artworks evoking the Muisca people"],
+      ["maratu-interior-galeria.jpg", 2200, 1232, "Render interior: vacío central, luz cenital, mural inspirado en la chaquira Kichwa y cuadros alusivos al pueblo muisca", "Interior render: central void, overhead daylighting, a mural inspired by Kichwa beadwork and artworks evoking the Muisca people"],
       ["maratu-axonometria-chaquira.jpg", 2286, 1660, "Axonometría del conjunto y su barrio, con la cubierta inspirada en los tejidos de chaquira Kichwa", "Axonometric view of the scheme and its neighbourhood, with a roof pattern inspired by Kichwa beadwork"],
       ["maratu-planta.jpg", 1464, 896, "Planta del primer nivel", "Ground floor plan"]
     ]
