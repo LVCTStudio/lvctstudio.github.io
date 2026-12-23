@@ -407,42 +407,42 @@ const PROJECTS = [
     ]
   },
   {
-    id: "edificio-chapinero",
-    context: { es: "Proyecto académico, sexto semestre, Universidad Católica de Colombia", en: "Academic project, sixth semester, Universidad Católica de Colombia" },
+    id: "centro-acogida",
+    context: { es: "Proyecto académico individual, sexto semestre, Universidad Católica de Colombia", en: "Individual academic project, sixth semester, Universidad Católica de Colombia" },
     year: "2021",
-    title: { es: "Edificio de vivienda en Chapinero", en: "Residential Building in Chapinero" },
-    type: { es: "Vivienda con espacios compartidos", en: "Housing with shared amenities" },
+    title: { es: "Centro de Acogida en Chapinero", en: "Chapinero Refuge and Community Centre" },
+    type: { es: "Acogida y encuentro comunitario", en: "Refuge and community facility" },
     place: { es: "Bogotá, Colombia", en: "Bogotá, Colombia" },
     role: { es: "Diseño arquitectónico, detalle constructivo y redes", en: "Architectural design, construction detailing and building services" },
     summary: {
-      es: "Cinco niveles y una terraza donde la vivienda comparte piso con espacios de trabajo, juego y encuentro.",
-      en: "Five storeys and a roof terrace where homes share each floor with places to work, play and gather."
+      es: "Un lugar de acogida para mujeres, niñas y niños afectados por la violencia de género, abierto también a la comunidad.",
+      en: "A place of refuge for women and children affected by gender-based violence, also open to the community."
     },
     text: {
-      es: ["El primer nivel se abre a la calle con una cafetería, la recepción y una zona de estudio entre dos franjas de jardín. Arriba, los apartamentos se organizan alrededor de una sala común.", "El cuarto nivel suma un gimnasio; el quinto, coworking, salón de juegos y un gran balcón. La cubierta es una terraza con cocina, mesas y jardín.", "La estructura es metálica, con entrepisos aligerados, muro cortina de vidrio y un sótano de parqueaderos sobre pilotes."],
-      en: ["The ground floor opens to the street with a café, reception and study area set between two garden strips. Above, the apartments are arranged around a shared lounge.", "The fourth level adds a gym; the fifth, a co-working space, games room and large balcony. The roof is a terrace with a kitchen, tables and planting.", "The structure is steel-framed, with lightweight floor slabs, a glazed curtain wall and a basement car park on piled foundations."]
+      es: ["El centro recibe a personas cuyos derechos han sido vulnerados. Aquí pueden pedir refugio, vivir con sus hijas e hijos y participar en actividades con la comunidad.", "El primer nivel es el más público: cafetería, recepción y zona de estudio entre dos franjas de jardín. En los pisos superiores, los apartamentos se organizan alrededor de salas comunes. El cuarto nivel suma un gimnasio y el quinto, coworking, salón de juegos y un gran balcón.", "La cubierta es una terraza con cocina, mesas y jardín, pensada para el juego y el encuentro.", "La estructura es metálica, con entrepisos aligerados, muro cortina de vidrio y un sótano de parqueaderos sobre pilotes."],
+      en: ["The centre receives people whose rights have been violated. Here they can seek refuge, live with their children and take part in activities with the community.", "The ground floor is the most public level, with a café, reception and study area set between two garden strips. On the upper floors, apartments are arranged around shared lounges. The fourth level adds a gym; the fifth, a co-working space, games room and large balcony.", "The roof is a terrace with a kitchen, tables and planting, designed for play and gathering.", "The structure is steel-framed, with lightweight floor slabs, a glazed curtain wall and a basement car park on piled foundations."]
     },
     tools: ["ArchiCAD", "Twinmotion", "Illustrator"],
     images: [
-      ["edificio-chapinero-exterior.jpg", 1900, 1069, "El edificio visto desde el parque", "The building seen from the park"],
+      ["centro-acogida-exterior.jpg", 1900, 1069, "El centro visto desde el parque", "The centre seen from the park"],
       "analysis",
-      ["edificio-chapinero-llenos-vacios.jpg", 1096, 1257, "Llenos y vacíos del sector, entre la avenida Calle 45 y la Diagonal 40A", "Figure-ground plan of the area between Avenida Calle 45 and Diagonal 40A"],
+      ["centro-acogida-llenos-vacios.jpg", 1096, 1257, "Llenos y vacíos del sector, entre la avenida Calle 45 y la Diagonal 40A", "Figure-ground plan of the area between Avenida Calle 45 and Diagonal 40A"],
       "drawings",
-      ["edificio-chapinero-planta-1.jpg", 1500, 1848, "Primer nivel: cafetería, recepción y zona de estudio", "Ground floor: café, reception and study area", "small"],
-      ["edificio-chapinero-planta-5.jpg", 1500, 1848, "Quinto nivel: apartamento, coworking, salón de juegos y balcón", "Fifth level: apartment, co-working space, games room and balcony", "small", "end"],
-      ["edificio-chapinero-fachada-occidental.jpg", 1900, 1575, "Fachada occidental", "West elevation", "small"],
-      ["edificio-chapinero-fachada-oriental.jpg", 1900, 1420, "Fachada oriental", "East elevation", "small", "end"],
-      ["edificio-chapinero-corte-a.jpg", 1900, 1861, "Corte A-A’, con niveles en metros", "Section A-A’, levels in metres", "small"],
-      ["edificio-chapinero-corte-d.jpg", 1900, 1928, "Corte D-D’ por el ascensor", "Section D-D’ through the lift", "small", "end"],
-      ["edificio-chapinero-hidraulica.jpg", 1500, 1575, "Red hidráulica del cuarto nivel", "Water supply layout, fourth level", "small"],
-      ["edificio-chapinero-electrica.jpg", 1500, 1575, "Red eléctrica del cuarto nivel", "Electrical layout, fourth level", "small", "end"],
-      ["edificio-chapinero-corte-fachada.jpg", 1500, 2238, "Cortes de fachada: entrepisos, muro cortina y cimentación", "Façade sections: floor slabs, curtain wall and foundations"],
+      ["centro-acogida-planta-1.jpg", 1500, 1848, "Primer nivel: cafetería, recepción y zona de estudio", "Ground floor: café, reception and study area", "small"],
+      ["centro-acogida-planta-5.jpg", 1500, 1848, "Quinto nivel: apartamento, coworking, salón de juegos y balcón", "Fifth level: apartment, co-working space, games room and balcony", "small", "end"],
+      ["centro-acogida-fachada-occidental.jpg", 1900, 1575, "Fachada occidental", "West elevation", "small"],
+      ["centro-acogida-fachada-oriental.jpg", 1900, 1420, "Fachada oriental", "East elevation", "small", "end"],
+      ["centro-acogida-corte-a.jpg", 1900, 1861, "Corte A-A’, con niveles en metros", "Section A-A’, levels in metres", "small"],
+      ["centro-acogida-corte-d.jpg", 1900, 1928, "Corte D-D’ por el ascensor", "Section D-D’ through the lift", "small", "end"],
+      ["centro-acogida-hidraulica.jpg", 1500, 1575, "Red hidráulica del cuarto nivel", "Water supply layout, fourth level", "small"],
+      ["centro-acogida-electrica.jpg", 1500, 1575, "Red eléctrica del cuarto nivel", "Electrical layout, fourth level", "small", "end"],
+      ["centro-acogida-corte-fachada.jpg", 1500, 2238, "Cortes de fachada: entrepisos, muro cortina y cimentación", "Façade sections: floor slabs, curtain wall and foundations"],
       "renders",
-      ["edificio-chapinero-conjunto.jpg", 1900, 1069, "El edificio y el parque", "The building and the park"],
-      ["edificio-chapinero-terrazas.jpg", 1900, 1069, "Balcón del quinto nivel y terraza", "Fifth-level balcony and roof terrace"],
-      ["edificio-chapinero-cubierta.jpg", 1900, 1069, "Terraza con jardín", "Roof terrace and garden"],
-      ["edificio-chapinero-parque.jpg", 1900, 1069, "Plazoleta del parque", "Park plaza"],
-      ["edificio-chapinero-interior.jpg", 1900, 1069, "Interior de un apartamento", "Apartment interior"]
+      ["centro-acogida-conjunto.jpg", 1900, 1069, "El centro y el parque", "The centre and the park"],
+      ["centro-acogida-terrazas.jpg", 1900, 1069, "Balcón del quinto nivel y terraza", "Fifth-level balcony and roof terrace"],
+      ["centro-acogida-cubierta.jpg", 1900, 1069, "Terraza con jardín", "Roof terrace and garden"],
+      ["centro-acogida-parque.jpg", 1900, 1069, "Plazoleta del parque", "Park plaza"],
+      ["centro-acogida-interior.jpg", 1900, 1069, "Interior de un apartamento", "Apartment interior"]
     ]
   },
   {
