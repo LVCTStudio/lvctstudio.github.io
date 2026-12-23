@@ -598,12 +598,14 @@ const PROJECTS = [
     images: [
       ["cubo-del-vino-portada.jpg", 1280, 720, "La sala, abierta al patio de la piscina", "The living room, opening onto the pool courtyard"],
       "drawings",
-      ["cubo-del-vino-planta-general.jpg", 1954, 2825, "Planta general, redibujada a partir del modelo 3D", "Floor plan, redrawn from the 3D model", true],
+      ["cubo-del-vino-planta-general-2.jpg", 1954, 2825, "Planta general, redibujada a partir del modelo 3D", "Floor plan, redrawn from the 3D model", true],
       ["cubo-del-vino-planta.jpg", 775, 990, "Planta en 3D: patio de la piscina, zona social en el centro y alcobas a ambos lados", "3D plan: pool courtyard, central living area and bedrooms on either side", "pair"],
       "renders",
       { video: ["cubo-del-vino-recorrido.mp4", 1280, 720, "Recorrido por una alcoba, un baño y la sala. Video sin sonido", "Walkthrough of a bedroom, a bathroom and the living room. Silent video", "cubo-del-vino-recorrido.jpg"] },
-      ["cubo-del-vino-sala.jpg", 1920, 1080, "Modelo 3D: sala, comedor y cocina en isla", "3D model: living room, dining area and island kitchen", "small"],
-      ["cubo-del-vino-cocina.jpg", 1920, 1080, "Modelo 3D: la zona social desde la cocina", "3D model: the living area seen from the kitchen", "small", "end"],
+      ["cubo-del-vino-sala-2.jpg", 1344, 756, "Sala, comedor y cocina en isla en un solo espacio", "Living room, dining area and island kitchen in a single space", true],
+      ["cubo-del-vino-alcoba-principal.jpg", 1344, 758, "Alcoba principal, frente a la piscina", "Main bedroom, overlooking the pool", true],
+      ["cubo-del-vino-bano-principal.jpg", 1317, 736, "Baño principal, con bañera exenta y mueble de madera", "Main bathroom, with a freestanding bath and timber joinery", true],
+      ["cubo-del-vino-cocina.jpg", 1920, 1080, "Modelo 3D: la zona social desde la cocina", "3D model: the living area seen from the kitchen", "small"],
       ["cubo-del-vino-alcoba.jpg", 1920, 1080, "Modelo 3D: alcoba con salida al jardín", "3D model: bedroom opening onto the garden", "small"],
       ["cubo-del-vino-acceso.jpg", 600, 337, "Modelo 3D: patio de acceso", "3D model: entrance courtyard", "small", "end"]
     ]
