@@ -184,6 +184,8 @@ const PROJECTS = [
       ["maratu-esquina-render.jpg", 1280, 767, "Render desde la esquina, con la celosía vertical", "Exterior render: corner view with vertical screen façade", true],
       ["maratu-interior-murales.jpg", 2200, 1232, "Render interior: vacío central, luz cenital, mural inspirado en la chaquira Kichwa y mural de formas geométricas", "Interior render: central void, overhead daylighting, a mural inspired by Kichwa beadwork and a geometric mural"],
       ["maratu-axonometria-chaquira.jpg", 2286, 1660, "Axonometría del conjunto y su barrio, con la cubierta inspirada en los tejidos de chaquira Kichwa", "Axonometric view of the scheme and its neighbourhood, with a roof pattern inspired by Kichwa beadwork"],
+      ["maratu-analisis-asoleacion.jpg", 1462, 1104, "Análisis de asoleación y vientos", "Solar path and wind analysis"],
+      ["maratu-analisis-usos.jpg", 1462, 1104, "Análisis de usos del suelo en el barrio", "Neighbourhood land-use analysis"],
       ["maratu-volumetria-explotada.jpg", 1462, 1104, "Volumetría explotada: los edificios y el espacio público que los une", "Exploded massing: the buildings and the public realm that connects them"],
       ["maratu-volumetria-final.jpg", 1462, 1104, "Proyecto final implantado en el barrio", "Final scheme within its neighbourhood"],
       ["maratu-planta.jpg", 1464, 896, "Planta del primer nivel", "Ground floor plan", true]
