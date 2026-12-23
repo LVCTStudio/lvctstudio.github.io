@@ -87,9 +87,9 @@ const TEXT = {
       failed: "No se pudo enviar. Tu texto sigue aquí: inténtalo de nuevo o escribe a",
       subject: "Consulta de proyecto"
     },
-    sheet: { close: "Cerrar", context: "Contexto", place: "Lugar", year: "Año", type: "Tipo", role: "Mi trabajo", team: "Equipo", tools: "Herramientas", analysis: "Análisis del sector", drawings: "Planimetría", renders: "Renders", swot: "Matriz FODA", swotCols: ["Debilidades", "Fortalezas", "Oportunidades", "Amenazas"], prev: "Anterior", next: "Siguiente" },
+    sheet: { close: "Cerrar", context: "Contexto", place: "Lugar", year: "Año", type: "Tipo", role: "Mi trabajo", team: "Equipo", author: "Autoría del proyecto", tools: "Herramientas", analysis: "Análisis del sector", drawings: "Planimetría", renders: "Renders", swot: "Matriz FODA", swotCols: ["Debilidades", "Fortalezas", "Oportunidades", "Amenazas"], prev: "Anterior", next: "Siguiente" },
     creditTitle: "Uso de IA en los renders",
-    credit: "Los proyectos están diseñados y modelados en 3D por mí o con mi equipo. Tres los desarrollé en equipo: Vivienda San Cristóbal I y II, con la arquitecta Luisa Toca; el Centro de Aprendizaje Kurandza, con las arquitectas Luisa Toca y Suzanne Sanchez; y el Salón Comunal VR Producciones, con los arquitectos Luisa Toca, Suzanne Sanchez, Juan Camilo Riaño, Sofia Cortés y Sebastian Urrea. Las imágenes originales salen de esos modelos. La inteligencia artificial se usó solo como herramienta final, para mejorar las texturas, los materiales y el entorno, y dar más realismo.",
+    credit: "Los proyectos académicos están diseñados y modelados en 3D por mí o con mi equipo. Tres los desarrollé en equipo: Vivienda San Cristóbal I y II, con la arquitecta Luisa Toca; el Centro de Aprendizaje Kurandza, con las arquitectas Luisa Toca y Suzanne Sanchez; y el Salón Comunal VR Producciones, con los arquitectos Luisa Toca, Suzanne Sanchez, Juan Camilo Riaño, Sofia Cortés y Sebastian Urrea. Los proyectos de Pedrosillo y Ledesma pertenecen a LNG Arquitectos: durante mis prácticas hice el modelo BIM y parte de la redistribución. Las imágenes originales salen de esos modelos. La inteligencia artificial se usó solo como herramienta final, para mejorar las texturas, los materiales y el entorno, y dar más realismo.",
     privacy: "Política de privacidad",
     top: "Volver arriba"
   },
@@ -148,9 +148,9 @@ const TEXT = {
       failed: "Your enquiry could not be sent. Your text has been kept, so please try again or write to",
       subject: "Project enquiry"
     },
-    sheet: { close: "Close", context: "Context", place: "Location", year: "Year", type: "Typology", role: "Scope of work", team: "Project team", tools: "Software", analysis: "Site analysis", drawings: "Drawings", renders: "Visualisations", swot: "SWOT analysis", swotCols: ["Weaknesses", "Strengths", "Opportunities", "Threats"], prev: "Previous", next: "Next" },
+    sheet: { close: "Close", context: "Context", place: "Location", year: "Year", type: "Typology", role: "Scope of work", team: "Project team", author: "Project by", tools: "Software", analysis: "Site analysis", drawings: "Drawings", renders: "Visualisations", swot: "SWOT analysis", swotCols: ["Weaknesses", "Strengths", "Opportunities", "Threats"], prev: "Previous", next: "Next" },
     creditTitle: "Use of AI in the renders",
-    credit: "The projects were designed and 3D modelled by me or with my team. Three were developed as a team: San Cristóbal Housing I & II, with architect Luisa Toca; the Kurandza Learning Centre, with architects Luisa Toca and Suzanne Sanchez; and the VR Producciones Community Hall, with architects Luisa Toca, Suzanne Sanchez, Juan Camilo Riaño, Sofia Cortés and Sebastian Urrea. The original images come from those models. Artificial intelligence was used only as a finishing tool, to refine textures, materials and surroundings and to heighten realism.",
+    credit: "The academic projects were designed and 3D modelled by me or with my team. Three were developed as a team: San Cristóbal Housing I & II, with architect Luisa Toca; the Kurandza Learning Centre, with architects Luisa Toca and Suzanne Sanchez; and the VR Producciones Community Hall, with architects Luisa Toca, Suzanne Sanchez, Juan Camilo Riaño, Sofia Cortés and Sebastian Urrea. The Pedrosillo and Ledesma projects belong to LNG Arquitectos: during my internship I produced the BIM model and part of the spatial replanning. The original images come from those models. Artificial intelligence was used only as a finishing tool, to refine textures, materials and surroundings and to heighten realism.",
     privacy: "Privacy policy",
     top: "Back to top"
   }
@@ -305,19 +305,20 @@ const PROJECTS = [
   },
   {
     id: "pedrosillo",
-    context: { es: "Proyecto académico, prácticas en LNG Arquitectos", en: "Academic project, internship at LNG Arquitectos" },
+    context: { es: "Prácticas en LNG Arquitectos", en: "Internship at LNG Arquitectos" },
     year: "2022",
     title: { es: "Diseño Interior Pedrosillo", en: "Pedrosillo House Refurbishment" },
     type: { es: "Reforma de vivienda", en: "Residential refurbishment" },
     place: { es: "Salamanca, España", en: "Salamanca, Spain" },
-    role: { es: "Levantamiento, modelo BIM, diseño interior y visualización", en: "Measured survey, BIM modelling, interior design and visualisation" },
+    author: { es: "LNG Arquitectos", en: "LNG Arquitectos" },
+    role: { es: "Modelo BIM, modelado 3D y parte de la redistribución de espacios", en: "BIM model, 3D modelling and part of the spatial replanning" },
     summary: {
       es: "Una casa de dos plantas, rígida y poco eficiente, se vuelve clara y continua sin perder su estructura.",
       en: "The refurbishment of a compartmentalised two-storey house into a legible, free-flowing home, with its original structure retained."
     },
     text: {
-      es: ["La distribución original obligaba a cruzar zonas de servicio para llegar a los espacios comunes. La cocina y el comedor se reubican para ganar luz, ventilación y relación con el exterior, y los pasillos se reducen. Arriba, dormitorios y baño se redistribuyen en estancias más equilibradas.", "La fachada pasa de verde a blanco. El color claro refleja más radiación solar y reduce la ganancia térmica."],
-      en: ["The existing layout required occupants to pass through service areas to reach the communal rooms. The kitchen and dining area were relocated to improve daylight, natural ventilation and the connection with the outdoors, while circulation space was reduced. On the upper floor, the bedrooms and bathroom were reconfigured into better-proportioned rooms.", "The façade was changed from green to white: the lighter finish has a higher solar reflectance and therefore reduces heat gain through the envelope."]
+      es: ["La distribución original obligaba a cruzar zonas de servicio para llegar a los espacios comunes. La cocina y el comedor se reubican para ganar luz, ventilación y relación con el exterior, y los pasillos se reducen. Arriba, dormitorios y baño se redistribuyen en estancias más equilibradas.", "La fachada pasa de verde a blanco. El color claro refleja más radiación solar y reduce la ganancia térmica.", "El proyecto pertenece a LNG Arquitectos. Durante mis prácticas hice el modelo BIM y parte de la redistribución de espacios; mi trabajo llegó hasta el diseño y el modelado 3D."],
+      en: ["The existing layout required occupants to pass through service areas to reach the communal rooms. The kitchen and dining area were relocated to improve daylight, natural ventilation and the connection with the outdoors, while circulation space was reduced. On the upper floor, the bedrooms and bathroom were reconfigured into better-proportioned rooms.", "The façade was changed from green to white: the lighter finish has a higher solar reflectance and therefore reduces heat gain through the envelope.", "The project belongs to LNG Arquitectos. During my internship I produced the BIM model and part of the spatial replanning; my involvement was limited to design and 3D modelling."]
     },
     tools: ["ArchiCAD", "Twinmotion"],
     images: [
@@ -327,6 +328,30 @@ const PROJECTS = [
       ["pedrosillo-sur-despues.jpg", 999, 540, "Después: fachada sur", "Proposed: south elevation"],
       ["pedrosillo-planta-antes.jpg", 509, 530, "Antes: planta baja", "Existing: ground floor plan"],
       ["pedrosillo-planta-despues.jpg", 515, 550, "Después: planta baja", "Proposed: ground floor plan"]
+    ]
+  },
+  {
+    id: "ledesma",
+    context: { es: "Prácticas en LNG Arquitectos", en: "Internship at LNG Arquitectos" },
+    year: "2022",
+    title: { es: "Vivienda en Ledesma", en: "House in Ledesma" },
+    type: { es: "Reforma de vivienda", en: "Residential refurbishment" },
+    place: { es: "Ledesma, Salamanca, España", en: "Ledesma, Salamanca, Spain" },
+    author: { es: "LNG Arquitectos", en: "LNG Arquitectos" },
+    role: { es: "Modelo BIM, modelado 3D y parte de la redistribución de espacios", en: "BIM model, 3D modelling and part of the spatial replanning" },
+    summary: {
+      es: "Una nueva distribución para una casa de muros gruesos: la vida diaria se abre al jardín y las alcobas se agrupan arriba.",
+      en: "A new layout for a thick-walled house: daily life opens onto the garden, with most of the bedrooms gathered upstairs."
+    },
+    text: {
+      es: ["En la planta baja, la cocina con isla, el comedor y la sala comparten un solo espacio con salida al jardín. Hacia la calle quedan el acceso, la escalera y una alcoba con baño.", "Arriba, dos alcobas miran al jardín y comparten un baño. La tercera, de dos camas, da a la calle y tiene baño propio.", "El proyecto pertenece a LNG Arquitectos. Durante mis prácticas hice el modelo BIM y parte de la redistribución de espacios; mi trabajo llegó hasta el diseño y el modelado 3D."],
+      en: ["On the ground floor, an island kitchen, dining area and living room share a single space that opens onto the garden. The entrance, staircase and an en-suite bedroom sit on the street side.", "Upstairs, two bedrooms overlook the garden and share a bathroom. The third, a twin room facing the street, has its own.", "The project belongs to LNG Arquitectos. During my internship I produced the BIM model and part of the spatial replanning; my involvement was limited to design and 3D modelling."]
+    },
+    tools: ["ArchiCAD"],
+    images: [
+      ["ledesma-planta-baja.jpg", 2200, 1287, "Planta baja: zona social abierta al jardín", "Ground floor plan: living areas opening onto the garden"],
+      "drawings",
+      ["ledesma-planta-alta.jpg", 2200, 1287, "Planta de alcobas", "Bedroom floor plan"]
     ]
   },
   {

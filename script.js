@@ -88,7 +88,7 @@
     const p = list[i], s = t().sheet;
     const prev = list[(i - 1 + list.length) % list.length];
     const next = list[(i + 1) % list.length];
-    const facts = [[s.type, p.type[lang]], [s.context, p.context[lang]], [s.place, p.place[lang]], [s.year, p.year], [s.role, p.role[lang]], [s.team, p.team?.[lang]], [s.tools, p.tools.join(", ")]].filter(([, v]) => v);
+    const facts = [[s.type, p.type[lang]], [s.context, p.context[lang]], [s.place, p.place[lang]], [s.year, p.year], [s.role, p.role[lang]], [s.author, p.author?.[lang]], [s.team, p.team?.[lang]], [s.tools, p.tools.join(", ")]].filter(([, v]) => v);
     const [cover, ...rest] = p.images;
     // Análisis, planimetría y renders: cada texto suelto en images abre una parte
     const groups = [];
