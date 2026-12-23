@@ -166,7 +166,7 @@ const TEXT = {
 const PROJECTS = [
   {
     id: "maratu",
-    context: { es: "Proyecto académico, décimo semestre, Universidad Católica de Colombia", en: "Academic project, tenth semester, Universidad Católica de Colombia" },
+    context: { es: "Proyecto académico de grado, décimo semestre, Universidad Católica de Colombia", en: "Academic graduation project, tenth semester, Universidad Católica de Colombia" },
     year: "2023",
     title: { es: "Centro de Artes Digitales Maratú", en: "Maratú Digital Arts Centre" },
     type: { es: "Equipamiento cultural", en: "Cultural facility" },
@@ -177,8 +177,8 @@ const PROJECTS = [
       en: "A centre for art and technology in a residential district of Engativá. Voids carved through its three storeys draw daylight deep into the plan, while a public plaza anchors the building in its neighbourhood."
     },
     text: {
-      es: ["El volumen parte de un prisma que se perfora en el primer nivel, se dilata en el segundo y se abre con vacíos verticales.", "La orientación solar y los vientos definieron la implantación: el estudio de asoleación guía la eficiencia energética y el confort de los espacios. El conjunto enlaza equipamientos y lotes de oportunidad del sector.", "El centro se orienta también a comunidades indígenas como la Kichwa, que tiene su cabildo de Bogotá en Engativá. La cubierta y el mural interior retoman los rombos y los colores de sus tejidos de chaquira. Un segundo mural, con soles, espirales y formas escalonadas, acompaña el pasillo."],
-      en: ["The massing originates in a simple prism, carved away at ground level, extended on the floor above and punctuated by vertical voids.", "Solar orientation and prevailing winds determined the siting, with solar analysis informing both energy performance and occupant comfort. At the urban scale, the scheme connects existing community facilities with underused plots.", "The centre also welcomes Indigenous communities such as the Kichwa, whose Bogotá council is based in Engativá. The roof and the interior mural reinterpret the diamonds and colours of their beadwork. A second mural of suns, spirals and stepped forms runs along the corridor."]
+      es: ["El volumen parte de un prisma que se perfora en el primer nivel, se dilata en el segundo y se abre con vacíos verticales.", "La orientación solar y los vientos definieron la implantación: el estudio de asoleación guía la eficiencia energética y el confort de los espacios. El conjunto enlaza equipamientos y lotes de oportunidad del sector.", "El centro une el arte digital con los saberes ancestrales de comunidades indígenas como la Kichwa, que tiene su cabildo de Bogotá en Engativá. La repetición de volúmenes en planta y fachada sigue los patrones de sus tejidos, y la cubierta y el mural interior retoman los rombos y los colores de la chaquira. Un segundo mural, con soles, espirales y formas escalonadas, acompaña el pasillo."],
+      en: ["The massing originates in a simple prism, carved away at ground level, extended on the floor above and punctuated by vertical voids.", "Solar orientation and prevailing winds determined the siting, with solar analysis informing both energy performance and occupant comfort. At the urban scale, the scheme connects existing community facilities with underused plots.", "The centre brings digital art together with the ancestral knowledge of Indigenous communities such as the Kichwa, whose Bogotá council is based in Engativá. The repetition of volumes in plan and façade follows the patterns of their weaving, while the roof and the interior mural reinterpret the diamonds and colours of their beadwork. A second mural of suns, spirals and stepped forms runs along the corridor."]
     },
     tools: ["ArchiCAD", "Twinmotion"],
     images: [
@@ -187,6 +187,13 @@ const PROJECTS = [
       ["maratu-ubicacion-bogota.jpg", 900, 900, "Bogotá, localidad de Engativá", "Bogotá, Engativá district", "small"],
       ["maratu-ubicacion-engativa.jpg", 900, 900, "Engativá, sector de Boyacá Real", "Engativá, Boyacá Real area", "small"],
       ["maratu-ubicacion-barrio.jpg", 900, 900, "El barrio y el lote del proyecto", "The neighbourhood and the project site", "small"],
+      { full: true, note: {
+        es: ["Las visitas y las encuestas a residentes mostraron falta de espacios culturales y educativos, equipamientos deteriorados, y parques con poca iluminación y sensación de inseguridad.", "El proyecto responde con salas de exposición y talleres abiertos a artistas emergentes y comunidades indígenas, y con un espacio público para el juego, el ejercicio y el encuentro de todas las edades."],
+        en: ["Site visits and residents’ surveys revealed a shortage of cultural and educational spaces, ageing facilities, and parks that are poorly lit and feel unsafe.", "The project responds with exhibition rooms and workshops open to emerging artists and Indigenous communities, and with a public realm for play, exercise and gathering at every age."]
+      } },
+      ["maratu-vias.jpg", 900, 900, "Vías principales y lote del proyecto", "Main roads and project site", "small"],
+      ["maratu-llenos.jpg", 900, 900, "Llenos y vacíos", "Figure-ground plan", "small"],
+      ["maratu-equipamientos.jpg", 900, 900, "Equipamientos, parques y lote del proyecto", "Community facilities, parks and project site", "small"],
       ["maratu-analisis-asoleacion.jpg", 1462, 1104, "Análisis de asoleación y vientos", "Solar path and wind analysis"],
       ["maratu-analisis-usos.jpg", 1462, 1104, "Análisis de usos del suelo en el barrio", "Neighbourhood land-use analysis"],
       "drawings",
