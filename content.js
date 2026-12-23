@@ -436,7 +436,7 @@ const PROJECTS = [
       ["centro-acogida-corte-d.jpg", 1900, 1928, "Corte D-D’ por el ascensor", "Section D-D’ through the lift", "small", "end"],
       ["centro-acogida-hidraulica.jpg", 1500, 1575, "Red hidráulica del cuarto nivel", "Water supply layout, fourth level", "small"],
       ["centro-acogida-electrica.jpg", 1500, 1575, "Red eléctrica del cuarto nivel", "Electrical layout, fourth level", "small", "end"],
-      ["centro-acogida-corte-fachada.jpg", 1500, 2238, "Cortes de fachada: entrepisos, muro cortina y cimentación", "Façade sections: floor slabs, curtain wall and foundations"],
+      ["centro-acogida-corte-fachada-2.jpg", 1900, 2835, "Cortes de fachada: entrepisos, muro cortina, materas de los balcones y cimentación", "Façade sections: floor slabs, curtain wall, balcony planters and foundations"],
       "renders",
       ["centro-acogida-conjunto.jpg", 1900, 1069, "El centro y el parque", "The centre and the park"],
       ["centro-acogida-terrazas-3.jpg", 1344, 756, "Balcón del quinto nivel y terraza", "Fifth-level balcony and roof terrace", true],
