@@ -324,10 +324,14 @@ const PROJECTS = [
     images: [
       ["pedrosillo-fachada.jpg", 1536, 1024, "Visualización de la fachada reformada", "Visualisation of the refurbished exterior"],
       "drawings",
-      ["pedrosillo-sur-antes.jpg", 1008, 560, "Antes: fachada sur", "Existing: south elevation"],
-      ["pedrosillo-sur-despues.jpg", 999, 540, "Después: fachada sur", "Proposed: south elevation"],
+      ["pedrosillo-sur-inicial.jpg", 1901, 1049, "Antes: fachada sur", "Existing: south elevation", "pair"],
+      ["pedrosillo-sur-propuesta.jpg", 1901, 1049, "Después: fachada sur", "Proposed: south elevation", "pair"],
       ["pedrosillo-planta-antes.jpg", 509, 530, "Antes: planta baja", "Existing: ground floor plan"],
-      ["pedrosillo-planta-despues.jpg", 515, 550, "Después: planta baja", "Proposed: ground floor plan"]
+      ["pedrosillo-planta-baja.jpg", 1701, 1701, "Después: planta baja", "Proposed: ground floor plan", "pair"],
+      ["pedrosillo-primera-planta.jpg", 1701, 1701, "Primera planta propuesta, con medidas en metros", "Proposed first floor plan, dimensions in metres"],
+      ["pedrosillo-corte.jpg", 1901, 1025, "Sección transversal", "Cross section"],
+      "renders",
+      ["pedrosillo-modelo.jpg", 1900, 1140, "Modelo 3D de la casa y el jardín", "3D model of the house and garden"]
     ]
   },
   {

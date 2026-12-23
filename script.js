@@ -103,7 +103,7 @@
       if (x.note) return `<div class="note${x.full ? " full" : ""}">${x.note[lang].map((n) => `<p>${n}</p>`).join("")}</div>`;
       if (x.key) return `<ul class="key">${x.key.map(([color, es, en]) => `<li><i style="background:${color}"></i>${lang === "es" ? es : en}</li>`).join("")}</ul>`;
       if (x.swot) return `<div class="swot"><h4>${s.swot}</h4>${x.swot[lang].map(([name, ...cells]) => `<section><h5>${name}</h5><dl>${cells.map((c, k) => `<div><dt>${s.swotCols[k]}</dt><dd>${c}</dd></div>`).join("")}</dl></section>`).join("")}</div>`;
-      const size = x[5] === "small" ? "small" : x[1] >= 1500 || x[5] ? "wide-shot" : "";
+      const size = x[5] === "small" ? "small" : x[5] === "pair" ? "" : x[1] >= 1500 || x[5] ? "wide-shot" : "";
       return `<figure class="${size}" style="--r:${(x[1] / x[2]).toFixed(3)};--w:${Math.round(x[1] * 1.5)}px">${img(x)}${caption(x)}</figure>`;
     };
     // Las imágenes "small" seguidas comparten una fila propia
