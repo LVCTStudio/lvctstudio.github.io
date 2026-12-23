@@ -9,10 +9,9 @@ Abre `index.html` con doble clic para verlo. No necesita instalación. La portad
 | Textos, proyectos, fechas, enlaces, política | `content.js` |
 | Colores y tamaños | `styles.css` |
 | Imágenes | carpeta `assets/` |
-| Render de la portada | `assets/escena-*.jpg` (luz ambiente, 12 posiciones del sol y noche; `-s` es la versión para celular) y `nubes.jpg` |
-| Colores del cielo según la hora | la lista `KEYS` en `light.js` |
-| Nombre de cada grada e imágenes visibles de un proyecto | `short` y `show` en `content.js` |
-| Comportamiento | `script.js` y `light.js` (no hace falta tocarlos) |
+| Portada | `assets/casa.jpg` (casa de Pedrosillo recortada), `nubes.jpg`, `esferas.jpg`; `portada-fija.jpg` se ve si no hay animación |
+| Hoja de vida | `assets/Laura-Camargo-CV-es.pdf` y `-en.pdf` |
+| Comportamiento | `script.js` y `portada.js` (no hace falta tocarlos) |
 
 ## Antes de publicar
 
@@ -43,7 +42,7 @@ Copia un bloque de `PROJECTS` en `content.js`. Cada imagen se escribe así:
 
     ["archivo.jpg", ancho, alto, "pie en español", "pie en inglés"]
 
-La primera es la portada. `show` elige cuáles se ven en la página: la primera grande y las demás de apoyo. Los cuatro primeros proyectos aparecen en las gradas de la portada. Con `progress: true` el proyecto aparece en «En desarrollo».
+La primera es la portada. El orden de la lista es el orden en la página. Con `progress: true` el proyecto aparece en «En desarrollo».
 Usa JPG de unos 1600 px de ancho.
 
 ## Fuentes

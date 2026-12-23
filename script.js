@@ -4,7 +4,6 @@
   const sheet = $("sheet"), policy = $("policy"), form = $("form");
   let lang = startLanguage();
   let current = null;      // proyecto abierto
-  let room = null;         // último dato de la sala de luz
   let lastStatus = null;   // último aviso del formulario
 
   function startLanguage() {
@@ -45,17 +44,10 @@
   }
 
   /* ---------- Página ---------- */
-  // Los planos, cortes y axonometrías se muestran completos; los renders llenan su marco
-  const DRAWING = /planta|seccion|axonometria|detalle/;
-  const say = (p) => `<div class="say"><h3><button type="button" data-open="${p.id}">${p.title[lang]}</button></h3>
-      <p class="meta">${p.type[lang]}. ${[p.place[lang], p.year].filter(Boolean).join(", ")}<br>${p.context[lang].split(",")[0]}</p>
-      <p>${p.summary[lang]}</p><span class="more" aria-hidden="true">${t().open}</span></div>`;
-  function row(p, i) {
-    const [main, ...extra] = (p.show || [0]).map((n) => p.images[n]);
-    return `<article class="card row ${i ? "" : "lead"}"><figure class="main">${img(main, i > 0)}</figure>${say(p)}
-      <div class="extra">${extra.map((x) => `<figure class="${DRAWING.test(x[0]) ? "draw" : ""}">${img(x)}</figure>`).join("")}</div></article>`;
-  }
-  const small = (p) => `<li class="card"><figure class="main">${img(p.images[0])}</figure>${say(p)}</li>`;
+  // Una imagen grande y lo justo de texto; el resto está en la ficha
+  const card = (p, tag = "article") => `<${tag} class="card"><figure>${img(p.images[0])}</figure>
+      <div><h3><button type="button" data-open="${p.id}">${p.title[lang]}</button></h3>
+      <p>${p.type[lang]}. ${[p.place[lang], p.year].filter(Boolean).join(", ")}</p><p>${p.context[lang].split(",")[0]}</p></div></${tag}>`;
 
   function render() {
     document.documentElement.lang = lang;
@@ -68,20 +60,14 @@
     $("room").setAttribute("aria-label", t().roomAlt);
 
     const shown = listed().filter((p) => !p.progress);
-    $("projects").innerHTML = shown.map(row).join("");
-    $("treads").innerHTML = shown.slice(0, 4).map((p) => `<li><button type="button" data-open="${p.id}"><b>${(p.short || p.title)[lang]}</b><small>${p.type[lang]}</small></button></li>`).join("");
-    document.dispatchEvent(new Event("projects:shown"));
+    $("projects").innerHTML = shown.map((p) => card(p)).join("");
+    $("cv").href = `assets/Laura-Camargo-CV-${lang}.pdf`;
     const ongoing = listed().filter((p) => p.progress);
     $("ongoing").hidden = $("ongoing-title").hidden = !ongoing.length;
-    $("ongoing").innerHTML = ongoing.map(small).join("");
+    $("ongoing").innerHTML = ongoing.map((p) => card(p, "li")).join("");
 
     $("bio").innerHTML = t().bio.map((x) => `<p>${x}</p>`).join("");
     $("services").innerHTML = SERVICES.map((s) => `<div><dt>${s[lang][0]}</dt><dd>${s[lang][1]}</dd></div>`).join("");
-    const rows = (list) => list.map((r) => `<li><span>${r[lang][0]}</span><div><strong>${r[lang][1]}</strong><span>${r[lang][2]}</span></div></li>`).join("");
-    $("experience").innerHTML = rows(EXPERIENCE);
-    $("education").innerHTML = rows(EDUCATION);
-    $("tools").innerHTML = TOOLS.map((g) => `<div><dt>${g[lang]}</dt><dd>${g.list}</dd></div>`).join("");
-
     const chosen = Math.max(0, $("f-type").selectedIndex);
     $("f-type").innerHTML = t().form.types.map((x) => `<option>${x}</option>`).join("");
     $("f-type").selectedIndex = chosen;
@@ -92,18 +78,9 @@
     $("hours").innerHTML = STUDIO.hours.map((h) => `<div><dt>${h[lang][0]}</dt><dd>${h[lang][1]}</dd></div>`).join("");
     $("open").textContent = `${isOpen() ? t().openNow : t().closedNow} ${t().hoursNote}`;
     $("links").innerHTML = links.map(([name, url]) => `<a href="${url}" rel="noopener">${name}</a>`).join("");
-    showRoom();
     if (form.dataset.checked) validate();
     if (lastStatus) showStatus(lastStatus);
   }
-
-  function showRoom() {
-    if (!room) return;
-    const text = t().roomState(room.time, room.alt, room.hour);
-    $("hourState").textContent = text;
-    $("hour").setAttribute("aria-valuetext", text);
-  }
-  document.addEventListener("room:hour", (e) => { room = e.detail; showRoom(); });
 
   /* ---------- Ficha de proyecto ---------- */
   function fillSheet(id) {

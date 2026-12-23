@@ -39,18 +39,15 @@ const TEXT = {
     nav: { work: "Proyectos", studio: "Estudio", contact: "Contacto" },
     langButton: "English",
     langLabel: "Switch to English",
-    heroTitle: "Arquitectura de la atmósfera, donde la <em>luz</em> se vuelve espacio",
-    heroLead: "Soy Laura Camargo, arquitecta e interiorista en Bogotá. Diseño espacios y mobiliario a medida, y los desarrollo en BIM hasta el detalle constructivo.",
+    heroTitle: "Arquitectura de la <em>atmósfera</em>",
+    heroLead: "Donde la luz se vuelve espacio. Soy Laura Camargo, arquitecta e interiorista en Bogotá.",
     heroWork: "Ver proyectos",
-    heroContact: "Escribirme",
-    roomLabel: "Hora del día",
-    roomAlt: "Un podio de cuatro gradas de piedra clara sobre el agua, un arco y una escalera que sube hacia una nube. La luz sigue el sol de Bogotá, de la mañana a la noche, según la hora elegida.",
-    roomPlay: "Ver pasar el día",
-    roomState: (time, alt, hour) => `${time}, hora solar. ${alt > 0 ? `Sol a ${alt}° de altura` : hour < 12 ? "El sol aún no sale" : "El sol ya se ocultó"}`,
+    roomAlt: "La casa del proyecto Pedrosillo, blanca, con cubierta de teja y escalera negra, sale del agua dentro de un arco de cielo. Una nube cruza la cubierta.",
     workTitle: "Proyectos",
     open: "Ver proyecto",
     ongoingTitle: "En desarrollo",
     pending: "Render en preparación",
+    cv: "Hoja de vida (PDF)",
     studioTitle: "Estudio",
     bio: [
       "Soy arquitecta e interiorista especializada en metodología BIM, coordinación técnica y diseño de mobiliario a medida. Trabajo desde la planimetría ejecutiva hasta el render y el recorrido virtual, para que la idea llegue a obra sin perder precisión.",
@@ -101,18 +98,15 @@ const TEXT = {
     nav: { work: "Projects", studio: "Studio", contact: "Contact" },
     langButton: "Español",
     langLabel: "Cambiar a español",
-    heroTitle: "Architecture of atmosphere, where <em>light</em> becomes space",
-    heroLead: "I am Laura Camargo, an architect and interior designer based in Bogotá. I design spaces and bespoke furniture, developing each project in BIM from concept through to construction detailing.",
+    heroTitle: "Architecture of <em>atmosphere</em>",
+    heroLead: "Where light becomes space. I am Laura Camargo, an architect and interior designer based in Bogotá.",
     heroWork: "View projects",
-    heroContact: "Get in touch",
-    roomLabel: "Time of day",
-    roomAlt: "A stepped podium of four pale stone tiers rising from still water, crowned by an arch and a stair that ascends into a cloud. The light follows the sun over Bogotá, from morning to night, with the selected time.",
-    roomPlay: "Watch the day unfold",
-    roomState: (time, alt, hour) => `${time} solar time. ${alt > 0 ? `Sun ${alt}° above the horizon` : hour < 12 ? "Before sunrise" : "After sunset"}`,
+    roomAlt: "The white house from the Pedrosillo project, with its clay-tile roof and black stair, rises from still water within an arch of sky as a cloud drifts across the roof.",
     workTitle: "Projects",
     open: "View project",
     ongoingTitle: "In progress",
     pending: "Render forthcoming",
+    cv: "Curriculum vitae (PDF)",
     studioTitle: "Studio",
     bio: [
       "I am an architect and interior designer specialising in BIM methodology, technical coordination and bespoke furniture. My work spans construction documentation, photorealistic rendering and virtual walkthroughs, ensuring that design intent is carried through to site with precision.",
@@ -166,8 +160,6 @@ const TEXT = {
 const PROJECTS = [
   {
     id: "maratu",
-    short: { es: "Maratú", en: "Maratú" },   // nombre en la grada de la portada
-    show: [0, 2, 4],   // imágenes en la página: principal y apoyos (0 = la primera)
     context: { es: "Proyecto académico, Universidad Católica de Colombia", en: "Academic project, Universidad Católica de Colombia" },
     year: "2023",
     title: { es: "Centro de Artes Digitales Maratú", en: "Maratú Digital Arts Centre" },
@@ -192,36 +184,7 @@ const PROJECTS = [
     ]
   },
   {
-    id: "pedrosillo",
-    short: { es: "Pedrosillo", en: "Pedrosillo" },   // nombre en la grada de la portada
-    show: [0, 4],   // imágenes en la página: principal y apoyos (0 = la primera)
-    context: { es: "Proyecto académico, prácticas en LNG Arquitectos", en: "Academic project, internship at LNG Arquitectos" },
-    year: "2022",
-    title: { es: "Diseño Interior Pedrosillo", en: "Pedrosillo House Refurbishment" },
-    type: { es: "Reforma de vivienda", en: "Residential refurbishment" },
-    place: { es: "Salamanca, España", en: "Salamanca, Spain" },
-    role: { es: "Levantamiento, modelo BIM, diseño interior y visualización", en: "Measured survey, BIM modelling, interior design and visualisation" },
-    summary: {
-      es: "Una casa de dos plantas, rígida y poco eficiente, se vuelve clara y continua sin perder su estructura.",
-      en: "The refurbishment of a compartmentalised two-storey house into a legible, free-flowing home, with its original structure retained."
-    },
-    text: {
-      es: ["La distribución original obligaba a cruzar zonas de servicio para llegar a los espacios comunes. La cocina y el comedor se reubican para ganar luz, ventilación y relación con el exterior, y los pasillos se reducen. Arriba, dormitorios y baño se redistribuyen en estancias más equilibradas.", "La fachada pasa de verde a blanco. El color claro refleja más radiación solar y reduce la ganancia térmica."],
-      en: ["The existing layout required occupants to pass through service areas to reach the communal rooms. The kitchen and dining area were relocated to improve daylight, natural ventilation and the connection with the outdoors, while circulation space was reduced. On the upper floor, the bedrooms and bathroom were reconfigured into better-proportioned rooms.", "The façade was changed from green to white: the lighter finish has a higher solar reflectance and therefore reduces heat gain through the envelope."]
-    },
-    tools: ["AutoCAD", "ArchiCAD", "Twinmotion"],
-    images: [
-      ["pedrosillo-fachada.jpg", 1536, 1024, "Visualización de la fachada reformada", "Visualisation of the refurbished exterior"],
-      ["pedrosillo-sur-antes.jpg", 1008, 560, "Antes: fachada sur", "Existing: south elevation"],
-      ["pedrosillo-sur-despues.jpg", 999, 540, "Después: fachada sur", "Proposed: south elevation"],
-      ["pedrosillo-planta-antes.jpg", 509, 530, "Antes: planta baja", "Existing: ground floor plan"],
-      ["pedrosillo-planta-despues.jpg", 515, 550, "Después: planta baja", "Proposed: ground floor plan"]
-    ]
-  },
-  {
     id: "kurandza",
-    short: { es: "Kurandza", en: "Kurandza" },   // nombre en la grada de la portada
-    show: [0, 1],   // imágenes en la página: principal y apoyos (0 = la primera)
     context: { es: "Proyecto académico, octavo semestre, Universidad Católica de Colombia", en: "Academic project, eighth semester, Universidad Católica de Colombia" },
     year: "2022",
     title: { es: "Centro de Aprendizaje Kurandza", en: "Kurandza Learning Centre" },
@@ -246,9 +209,32 @@ const PROJECTS = [
     ]
   },
   {
+    id: "pedrosillo",
+    context: { es: "Proyecto académico, prácticas en LNG Arquitectos", en: "Academic project, internship at LNG Arquitectos" },
+    year: "2022",
+    title: { es: "Diseño Interior Pedrosillo", en: "Pedrosillo House Refurbishment" },
+    type: { es: "Reforma de vivienda", en: "Residential refurbishment" },
+    place: { es: "Salamanca, España", en: "Salamanca, Spain" },
+    role: { es: "Levantamiento, modelo BIM, diseño interior y visualización", en: "Measured survey, BIM modelling, interior design and visualisation" },
+    summary: {
+      es: "Una casa de dos plantas, rígida y poco eficiente, se vuelve clara y continua sin perder su estructura.",
+      en: "The refurbishment of a compartmentalised two-storey house into a legible, free-flowing home, with its original structure retained."
+    },
+    text: {
+      es: ["La distribución original obligaba a cruzar zonas de servicio para llegar a los espacios comunes. La cocina y el comedor se reubican para ganar luz, ventilación y relación con el exterior, y los pasillos se reducen. Arriba, dormitorios y baño se redistribuyen en estancias más equilibradas.", "La fachada pasa de verde a blanco. El color claro refleja más radiación solar y reduce la ganancia térmica."],
+      en: ["The existing layout required occupants to pass through service areas to reach the communal rooms. The kitchen and dining area were relocated to improve daylight, natural ventilation and the connection with the outdoors, while circulation space was reduced. On the upper floor, the bedrooms and bathroom were reconfigured into better-proportioned rooms.", "The façade was changed from green to white: the lighter finish has a higher solar reflectance and therefore reduces heat gain through the envelope."]
+    },
+    tools: ["AutoCAD", "ArchiCAD", "Twinmotion"],
+    images: [
+      ["pedrosillo-fachada.jpg", 1536, 1024, "Visualización de la fachada reformada", "Visualisation of the refurbished exterior"],
+      ["pedrosillo-sur-antes.jpg", 1008, 560, "Antes: fachada sur", "Existing: south elevation"],
+      ["pedrosillo-sur-despues.jpg", 999, 540, "Después: fachada sur", "Proposed: south elevation"],
+      ["pedrosillo-planta-antes.jpg", 509, 530, "Antes: planta baja", "Existing: ground floor plan"],
+      ["pedrosillo-planta-despues.jpg", 515, 550, "Después: planta baja", "Proposed: ground floor plan"]
+    ]
+  },
+  {
     id: "san-cristobal",
-    short: { es: "San Cristóbal", en: "San Cristóbal" },   // nombre en la grada de la portada
-    show: [0, 3],   // imágenes en la página: principal y apoyos (0 = la primera)
     context: { es: "Proyecto académico, Universidad Católica de Colombia", en: "Academic project, Universidad Católica de Colombia" },
     year: "2021",
     title: { es: "Vivienda San Cristóbal I y II", en: "San Cristóbal Housing I & II" },
