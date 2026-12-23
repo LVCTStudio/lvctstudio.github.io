@@ -410,7 +410,7 @@ const PROJECTS = [
     },
     tools: ["ArchiCAD", "Twinmotion"],
     images: [
-      ["pedrosillo-fachada.jpg", 1536, 1024, "Visualización de la fachada reformada", "Visualisation of the refurbished exterior"],
+      ["pedrosillo-calle.jpg", 1344, 756, "La casa reformada vista desde la esquina", "The refurbished house seen from the corner"],
       "drawings",
       ["pedrosillo-sur-inicial.jpg", 1901, 1049, "Antes: fachada sur", "Existing: south elevation", "pair"],
       ["pedrosillo-sur-propuesta-crema.jpg", 1901, 1049, "Después: fachada sur", "Proposed: south elevation", "pair"],
@@ -423,7 +423,8 @@ const PROJECTS = [
       ["pedrosillo-primera-planta.jpg", 1701, 1701, "Primera planta propuesta, con medidas en metros", "Proposed first floor plan, dimensions in metres"],
       ["pedrosillo-corte.jpg", 1901, 1025, "Sección transversal", "Cross section"],
       "renders",
-      ["pedrosillo-modelo-crema.jpg", 1900, 1140, "Modelo 3D de la casa y el jardín", "3D model of the house and garden"]
+      ["pedrosillo-aerea.jpg", 1344, 756, "Vista aérea de la casa, el jardín y el cerramiento de ladrillo", "Aerial view of the house, garden and brick boundary wall", true],
+      ["pedrosillo-fachada.jpg", 1536, 1024, "La fachada desde el jardín", "The façade seen from the garden"]
     ]
   },
   {
