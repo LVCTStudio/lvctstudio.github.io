@@ -439,7 +439,7 @@ const PROJECTS = [
       ["centro-acogida-corte-fachada.jpg", 1500, 2238, "Cortes de fachada: entrepisos, muro cortina y cimentación", "Façade sections: floor slabs, curtain wall and foundations"],
       "renders",
       ["centro-acogida-conjunto.jpg", 1900, 1069, "El centro y el parque", "The centre and the park"],
-      ["centro-acogida-terrazas.jpg", 1900, 1069, "Balcón del quinto nivel y terraza", "Fifth-level balcony and roof terrace"],
+      ["centro-acogida-terrazas-2.jpg", 1344, 756, "Balcón del quinto nivel y terraza", "Fifth-level balcony and roof terrace", true],
       ["centro-acogida-cubierta.jpg", 1900, 1069, "Terraza con jardín", "Roof terrace and garden"],
       ["centro-acogida-parque.jpg", 1900, 1069, "Plazoleta del parque", "Park plaza"],
       ["centro-acogida-interior.jpg", 1900, 1069, "Interior de un apartamento", "Apartment interior"]
