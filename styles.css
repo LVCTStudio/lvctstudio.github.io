@@ -155,7 +155,8 @@ figcaption{margin-top:10px;font-size:.98rem;color:var(--soft)}
 .sheet-body>section h3{font-size:clamp(1.9rem,3vw,2.5rem)}
 .gallery figure{flex:var(--r) 1 calc(var(--r)*250px);max-width:var(--w)}
 .gallery .wide-shot{flex-basis:100%}
-.gallery .small{flex-basis:calc(var(--r)*190px)}
+.row{flex:1 1 100%;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:28px}
+.gallery .small{max-width:none}
 .note{flex:1 1 320px;max-width:64ch}
 .note.full{flex-basis:100%}
 .note p+p{margin-top:1em}
@@ -206,7 +207,7 @@ figcaption{margin-top:10px;font-size:.98rem;color:var(--soft)}
   .services,.ongoing,form,.facts{grid-template-columns:1fr}
   .gallery figure{flex-basis:100%}
   .gallery{gap:30px 18px}
-  .gallery .small{flex-basis:40%}
+  .row{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 18px}
   .swot dl{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}dialog[open]{animation:none}.card img,.room canvas{transition:none}}

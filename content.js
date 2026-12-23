@@ -166,7 +166,7 @@ const TEXT = {
 const PROJECTS = [
   {
     id: "maratu",
-    context: { es: "Proyecto académico, Universidad Católica de Colombia", en: "Academic project, Universidad Católica de Colombia" },
+    context: { es: "Proyecto académico, décimo semestre, Universidad Católica de Colombia", en: "Academic project, tenth semester, Universidad Católica de Colombia" },
     year: "2023",
     title: { es: "Centro de Artes Digitales Maratú", en: "Maratú Digital Arts Centre" },
     type: { es: "Equipamiento cultural", en: "Cultural facility" },
@@ -184,15 +184,31 @@ const PROJECTS = [
     images: [
       ["maratu-plaza-render.jpg", 1344, 756, "Render de la plaza y la fachada principal", "Exterior render: public plaza and principal façade"],
       "analysis",
+      ["maratu-ubicacion-bogota.jpg", 900, 900, "Bogotá, localidad de Engativá", "Bogotá, Engativá district", "small"],
+      ["maratu-ubicacion-engativa.jpg", 900, 900, "Engativá, sector de Boyacá Real", "Engativá, Boyacá Real area", "small"],
+      ["maratu-ubicacion-barrio.jpg", 900, 900, "El barrio y el lote del proyecto", "The neighbourhood and the project site", "small"],
       ["maratu-analisis-asoleacion.jpg", 1462, 1104, "Análisis de asoleación y vientos", "Solar path and wind analysis"],
       ["maratu-analisis-usos.jpg", 1462, 1104, "Análisis de usos del suelo en el barrio", "Neighbourhood land-use analysis"],
       "drawings",
+      ["maratu-volumen-1.jpg", 900, 720, "1. Volumen inicial", "1. Initial volume", "small"],
+      ["maratu-volumen-2.jpg", 900, 720, "2. Perforación del primer nivel", "2. Ground floor carved away", "small"],
+      ["maratu-volumen-3.jpg", 900, 720, "3. Perforación y dilatación del segundo nivel", "3. First floor carved and extended", "small"],
+      ["maratu-volumen-4.jpg", 900, 720, "4. Vacíos verticales y volumen final", "4. Vertical voids and final volume", "small"],
       ["maratu-volumetria-explotada.jpg", 1462, 1104, "Volumetría explotada: los edificios y el espacio público que los une", "Exploded massing: the buildings and the public realm that connects them"],
       ["maratu-volumetria-final.jpg", 1462, 1104, "Proyecto final implantado en el barrio", "Final scheme within its neighbourhood"],
       ["maratu-planta.jpg", 1464, 896, "Planta del primer nivel", "Ground floor plan", true],
+      { full: true, note: {
+        es: ["En el primer nivel están las salas de exposición audiovisual, los talleres de creación y aprendizaje, la cafetería, los cuartos técnicos y los servicios. En el segundo y el tercero se suman las salas de exposición temporal, los auditorios, el restaurante comunitario y las oficinas."],
+        en: ["The ground floor houses audiovisual exhibition rooms, creative and learning workshops, the café, plant rooms and washrooms. The two upper floors add temporary exhibition rooms, auditoria, a community restaurant and offices."]
+      } },
       ["maratu-nivel-1.jpg", 1190, 900, "Axonometría del primer nivel, con los usos y los recorridos", "Axonometric view of the ground floor, showing uses and circulation", true],
       ["maratu-nivel-2.jpg", 1190, 900, "Axonometría del segundo nivel, con los usos y los recorridos", "Axonometric view of the first floor, showing uses and circulation", true],
-      ["maratu-nivel-3.jpg", 1190, 900, "Axonometría del tercer nivel, con los usos y los recorridos", "Axonometric view of the second floor, showing uses and circulation", true],
+      ["maratu-nivel-3-panel.jpg", 1600, 1210, "Axonometría del tercer nivel, con los usos y los recorridos", "Axonometric view of the second floor, showing uses and circulation"],
+      { full: true, note: {
+        es: ["La estructura combina pórticos de concreto, muros estructurales y zapatas con pilotes. La fachada es una celosía de madera con vidrio que permite la ventilación cruzada."],
+        en: ["The structure combines concrete frames, load-bearing walls and piled footings. The façade pairs a timber screen with glazing to allow cross-ventilation."]
+      } },
+      ["maratu-fachada-detalle.jpg", 1500, 2050, "Corte de fachada con sus detalles: refuerzo de columna, uniones de madera, anclaje de la celosía, baranda de vidrio, viga, placa y muro", "Façade section and details: column reinforcement, timber joints, screen fixing, glass balustrade, beam, slab and wall"],
       "renders",
       ["maratu-esquina-render.jpg", 1280, 767, "Render desde la esquina, con la celosía vertical", "Exterior render: corner view with vertical screen façade", true],
       ["maratu-interior-murales.jpg", 2200, 1232, "Render interior: vacío central, luz cenital, mural inspirado en la chaquira Kichwa y mural de formas geométricas", "Interior render: central void, overhead daylighting, a mural inspired by Kichwa beadwork and a geometric mural"],

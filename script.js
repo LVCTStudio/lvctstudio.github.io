@@ -104,6 +104,18 @@
       const size = x[5] === "small" ? "small" : x[1] >= 1500 || x[5] ? "wide-shot" : "";
       return `<figure class="${size}" style="--r:${(x[1] / x[2]).toFixed(3)};--w:${Math.round(x[1] * 1.5)}px">${img(x)}${caption(x)}</figure>`;
     };
+    // Las imágenes "small" seguidas comparten una fila propia
+    const pieces = (items) => {
+      let html = "";
+      for (let k = 0; k < items.length; k++) {
+        let end = k;
+        while (items[end]?.[5] === "small") end++;
+        if (end === k) { html += piece(items[k]); continue; }
+        html += `<div class="row" style="--n:${end - k}">${items.slice(k, end).map(piece).join("")}</div>`;
+        k = end - 1;
+      }
+      return html;
+    };
     sheet.innerHTML = `
       <div class="sheet-top"><button class="close" type="button" data-close>${s.close}</button></div>
       <div class="sheet-body">
@@ -112,7 +124,7 @@
         ${cover ? `<figure>${img(cover, false)}${caption(cover)}</figure>` : ""}
         <dl class="facts">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>
         <div class="prose">${p.text[lang].map((x) => `<p>${x}</p>`).join("")}</div>
-        ${groups.map((g) => `<section>${g.name ? `<h3>${s[g.name]}</h3>` : ""}<div class="gallery">${g.items.map(piece).join("")}</div></section>`).join("")}
+        ${groups.map((g) => `<section>${g.name ? `<h3>${s[g.name]}</h3>` : ""}<div class="gallery">${pieces(g.items)}</div></section>`).join("")}
         <div class="steps">
           <button class="step" type="button" data-open="${prev.id}"><small>${s.prev}</small>${prev.title[lang]}</button>
           <button class="step" type="button" data-open="${next.id}"><small>${s.next}</small>${next.title[lang]}</button>
