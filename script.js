@@ -4,6 +4,7 @@
   const sheet = $("sheet"), policy = $("policy"), form = $("form");
   let lang = startLanguage();
   let current = null;      // proyecto abierto
+  let group = null;        // grupo de proyectos a la vista
   let lastStatus = null;   // último aviso del formulario
 
   function startLanguage() {
@@ -19,6 +20,8 @@
   // desarrollo entran solo cuando su portada ya existe en assets/.
   const ready = new Set();
   const listed = () => PROJECTS.filter((p) => !p.hidden && (!p.progress || STUDIO.showPending || ready.has(p.id)));
+  const groups = () => GROUPS.filter((g) => listed().some((p) => p.group === g.key));
+  const inGroup = (key) => listed().filter((p) => p.group === key);
   const pick = (path) => path.split(".").reduce((o, k) => o?.[k], t());
   const img = ([file, w, h, es, en], lazy = true) =>
     `<img src="assets/${file}" width="${w}" height="${h}" alt="${lang === "es" ? es : en}"${lazy ? ' loading="lazy"' : ""}>`;
@@ -49,6 +52,26 @@
       <div><h3><button type="button" data-open="${p.id}">${p.title[lang]}</button></h3>
       <p>${p.type[lang]}. ${[p.place[lang], p.year].filter(Boolean).join(", ")}</p><p>${p.context[lang].split(",")[0]}</p></div></${tag}>`;
 
+  // Un grupo a la vez: así nadie recorre toda la carrera para llegar a lo demás
+  function renderGroups() {
+    const all = groups();
+    if (!all.some((g) => g.key === group)) group = all[0].key;
+    const now = all.find((g) => g.key === group);
+    $("groups").setAttribute("aria-label", t().groupsLabel);
+    $("groups").innerHTML = all.map((g) => `<button type="button" data-group="${g.key}" aria-pressed="${g.key === group}">${g[lang][0]} <small>${inGroup(g.key).length}</small></button>`).join("");
+    $("group-note").textContent = now[lang][1];
+    $("projects").innerHTML = inGroup(group).map((p) => card(p)).join("");
+    const rest = all.filter((g) => g.key !== group);
+    $("group-more").innerHTML = rest.map((g) => `<button class="go" type="button" data-group="${g.key}" data-jump>${g[lang][0]}</button>`).join("");
+  }
+  function openGroup(key, jump) {
+    group = key;
+    renderGroups();
+    history.replaceState(null, "", `#${GROUPS.find((g) => g.key === key).id}`);
+    if (jump) $("proyectos").scrollIntoView();
+    document.querySelector(`#groups [data-group="${key}"]`).focus({ preventScroll: true });
+  }
+
   function render() {
     document.documentElement.lang = lang;
     document.title = t().title;
@@ -59,13 +82,8 @@
     $("lang").setAttribute("aria-label", t().langLabel);
     $("room").setAttribute("aria-label", t().roomAlt);
 
-    const shown = listed().filter((p) => !p.progress);
-    $("projects").innerHTML = shown.map((p) => card(p)).join("");
+    renderGroups();
     $("cv").href = `assets/Laura-Camargo-CV-${lang}.pdf`;
-    const ongoing = listed().filter((p) => p.progress);
-    $("ongoing").hidden = $("ongoing-title").hidden = !ongoing.length;
-    $("ongoing").innerHTML = ongoing.map((p) => card(p, "li")).join("");
-
     $("bio").innerHTML = t().bio.map((x) => `<p>${x}</p>`).join("");
     $("services").innerHTML = SERVICES.map((s) => `<div><dt>${s[lang][0]}</dt><dd>${s[lang][1]}</dd></div>`).join("");
     const chosen = Math.max(0, $("f-type").selectedIndex);
@@ -84,7 +102,7 @@
 
   /* ---------- Ficha de proyecto ---------- */
   function fillSheet(id) {
-    const list = listed(), i = list.findIndex((p) => p.id === id);
+    const list = inGroup(listed().find((p) => p.id === id).group), i = list.findIndex((p) => p.id === id);
     const p = list[i], s = t().sheet;
     const prev = list[(i - 1 + list.length) % list.length];
     const next = list[(i + 1) % list.length];
@@ -127,15 +145,17 @@
         <dl class="facts">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>
         <div class="prose">${p.text[lang].map((x) => `<p>${x}</p>`).join("")}</div>
         ${groups.map((g) => `<section>${g.name ? `<h3>${s[g.name]}</h3>` : ""}<div class="gallery">${pieces(g.items)}</div></section>`).join("")}
-        <div class="steps">
+        ${list.length > 1 ? `<div class="steps">
           <button class="step" type="button" data-open="${prev.id}"><small>${s.prev}</small>${prev.title[lang]}</button>
           <button class="step" type="button" data-open="${next.id}"><small>${s.next}</small>${next.title[lang]}</button>
-        </div>
+        </div>` : ""}
       </div>`;
   }
   function openProject(id) {
-    if (!listed().some((p) => p.id === id)) return;
+    const p = listed().find((x) => x.id === id);
+    if (!p) return;
     current = id;
+    if (p.group !== group) { group = p.group; renderGroups(); }
     fillSheet(id);
     if (!sheet.open) sheet.showModal();
     sheet.scrollTop = 0;
@@ -145,12 +165,12 @@
   sheet.addEventListener("close", () => {
     const id = current;
     current = null;
-    history.replaceState(null, "", "#proyectos");
+    history.replaceState(null, "", `#${GROUPS.find((g) => g.key === group).id}`);
     document.querySelector(`main [data-open="${id}"]`)?.focus({ preventScroll: true });
   });
   sheet.addEventListener("keydown", (e) => {
     const step = { ArrowLeft: 0, ArrowRight: 1 }[e.key];
-    if (step !== undefined) sheet.querySelectorAll(".step")[step].click();
+    if (step !== undefined) sheet.querySelectorAll(".step")[step]?.click();
   });
 
   // Ventana de textos cortos: política de privacidad y aclaración sobre los renders
@@ -166,14 +186,19 @@
 
   document.addEventListener("click", (e) => {
     const open = e.target.closest("[data-open]");
+    const tab = e.target.closest("[data-group]");
     if (open) openProject(open.dataset.open);
+    else if (tab) openGroup(tab.dataset.group, "jump" in tab.dataset);
     else if (e.target.closest("[data-privacy]")) openPolicy();
     else if (e.target.closest("[data-credit]")) openCredit();
     else if (e.target.closest("[data-close]") || e.target === sheet || e.target === policy) e.target.closest("dialog").close();
   });
 
-  // Cada proyecto tiene enlace propio, por ejemplo tudominio.com/#maratu
-  const fromHash = () => openProject(location.hash.slice(1));
+  // Cada proyecto y cada grupo tienen enlace propio: tudominio.com/#maratu, tudominio.com/#carrera
+  const fromHash = () => {
+    const id = location.hash.slice(1), g = groups().find((x) => x.id === id);
+    if (g) { openGroup(g.key, true); } else openProject(id);
+  };
   window.addEventListener("hashchange", fromHash);
 
   /* ---------- Idioma ---------- */

@@ -45,7 +45,7 @@ const TEXT = {
     roomAlt: "La casa del proyecto Pedrosillo, de tono claro, con cubierta de teja y escalera negra, sale del agua dentro de un arco de cielo. Una nube cruza la cubierta.",
     workTitle: "Proyectos",
     open: "Ver proyecto",
-    ongoingTitle: "En desarrollo",
+    groupsLabel: "Tipos de proyecto",
     pending: "Render en preparación",
     cv: "Hoja de vida (PDF)",
     studioTitle: "Estudio",
@@ -89,7 +89,7 @@ const TEXT = {
     },
     sheet: { close: "Cerrar", context: "Contexto", place: "Lugar", year: "Año", type: "Tipo", role: "Mi trabajo", team: "Equipo", author: "Autoría del proyecto", tools: "Herramientas", analysis: "Análisis del sector", drawings: "Planimetría", renders: "Renders", swot: "Matriz FODA", swotCols: ["Debilidades", "Fortalezas", "Oportunidades", "Amenazas"], prev: "Anterior", next: "Siguiente" },
     creditTitle: "Uso de IA en los renders",
-    credit: "Los proyectos académicos están diseñados y modelados en 3D por mí o con mi equipo. Los que desarrollé en equipo son: Vivienda San Cristóbal I y II, con la arquitecta Luisa Toca; el Centro de Aprendizaje Kurandza, con las arquitectas Luisa Toca y Suzanne Sanchez; y el Salón Comunal VR Producciones, con los arquitectos Luisa Toca, Suzanne Sanchez, Juan Camilo Riaño, Sofia Cortés y Sebastian Urrea. Los proyectos de Pedrosillo y Aldeadávila pertenecen a LNG Arquitectos: durante mis prácticas hice el modelo BIM y parte de la redistribución. Las imágenes originales salen de esos modelos. La inteligencia artificial se usó solo como herramienta final, para mejorar las texturas, los materiales y el entorno, y dar más realismo.",
+    credit: "Los proyectos académicos están diseñados y modelados en 3D por mí o con mi equipo. Los que desarrollé en equipo son: Vivienda San Cristóbal I y II, con la arquitecta Luisa Toca; el Centro de Aprendizaje Kurandza, con las arquitectas Luisa Toca y Suzanne Sanchez; y el Salón Comunal VR Producciones, con los arquitectos Luisa Toca, Suzanne Sanchez, Juan Camilo Riaño, Sofia Cortés y Sebastian Urrea. La Rehabilitación de un baserri la desarrollé en equipo durante el máster. Los proyectos de Pedrosillo y Aldeadávila pertenecen a LNG Arquitectos: durante mis prácticas hice el modelo BIM y parte de la redistribución. Las imágenes originales salen de esos modelos. La inteligencia artificial se usó solo como herramienta final, para mejorar las texturas, los materiales y el entorno, y dar más realismo.",
     privacy: "Política de privacidad",
     top: "Volver arriba"
   },
@@ -106,7 +106,7 @@ const TEXT = {
     roomAlt: "The pale house from the Pedrosillo project, with its clay-tile roof and black stair, rises from still water within an arch of sky as a cloud drifts across the roof.",
     workTitle: "Projects",
     open: "View project",
-    ongoingTitle: "In progress",
+    groupsLabel: "Project groups",
     pending: "Render forthcoming",
     cv: "Curriculum vitae (PDF)",
     studioTitle: "Studio",
@@ -150,7 +150,7 @@ const TEXT = {
     },
     sheet: { close: "Close", context: "Context", place: "Location", year: "Year", type: "Typology", role: "Scope of work", team: "Project team", author: "Project by", tools: "Software", analysis: "Site analysis", drawings: "Drawings", renders: "Visualisations", swot: "SWOT analysis", swotCols: ["Weaknesses", "Strengths", "Opportunities", "Threats"], prev: "Previous", next: "Next" },
     creditTitle: "Use of AI in the renders",
-    credit: "The academic projects were designed and 3D modelled by me or with my team. Those developed as a team are: San Cristóbal Housing I & II, with architect Luisa Toca; the Kurandza Learning Centre, with architects Luisa Toca and Suzanne Sanchez; and the VR Producciones Community Hall, with architects Luisa Toca, Suzanne Sanchez, Juan Camilo Riaño, Sofia Cortés and Sebastian Urrea. The Pedrosillo and Aldeadávila projects belong to LNG Arquitectos: during my internship I produced the BIM model and part of the spatial replanning. The original images come from those models. Artificial intelligence was used only as a finishing tool, to refine textures, materials and surroundings and to heighten realism.",
+    credit: "The academic projects were designed and 3D modelled by me or with my team. Those developed as a team are: San Cristóbal Housing I & II, with architect Luisa Toca; the Kurandza Learning Centre, with architects Luisa Toca and Suzanne Sanchez; and the VR Producciones Community Hall, with architects Luisa Toca, Suzanne Sanchez, Juan Camilo Riaño, Sofia Cortés and Sebastian Urrea. The Retrofit of a Basque Farmhouse was developed by a team during my master’s degree. The Pedrosillo and Aldeadávila projects belong to LNG Arquitectos: during my internship I produced the BIM model and part of the spatial replanning. The original images come from those models. Artificial intelligence was used only as a finishing tool, to refine textures, materials and surroundings and to heighten realism.",
     privacy: "Privacy policy",
     top: "Back to top"
   }
@@ -158,14 +158,55 @@ const TEXT = {
 
 /* PROYECTOS. El orden de la lista es el orden en la página.
    images: [archivo, ancho, alto, pie en español, pie en inglés]. La primera es la portada.
-   Con progress: true aparece en "En desarrollo". Ahí cada imagen es un espacio
-   reservado: guarda tu render en assets/ con ese nombre exacto y aparece solo.
+   Con progress: true el proyecto queda oculto hasta que exista su portada:
+   guarda tu render en assets/ con ese nombre exacto y aparece solo en su grupo.
    Orden de images en todos los proyectos: primero la portada; después, los
    títulos "analysis", "drawings" y "renders", cada uno seguido de sus imágenes.
    Cuando el proyecto esté terminado, borra la línea progress: true. */
+/* GRUPOS de la sección Proyectos, en el orden en que se muestran. Cada proyecto
+   lleva group: "own", "practice", "master" o "degree". Un grupo sin proyectos
+   visibles no aparece. El id sirve de enlace directo: tudominio.com/#carrera */
+const GROUPS = [
+  { key: "own", id: "disenos-propios", es: ["Diseños propios", "Casas, interiores y mobiliario que diseño por mi cuenta."], en: ["Own designs", "Houses, interiors and furniture designed independently."] },
+  { key: "practice", id: "practicas", es: ["Prácticas en LNG Arquitectos", "Proyectos de LNG Arquitectos en Salamanca, España. Durante mis prácticas hice el modelo BIM y parte de la redistribución."], en: ["Internship at LNG Arquitectos", "Projects by LNG Arquitectos in Salamanca, Spain. As an intern I produced the BIM model and part of the spatial replanning."] },
+  { key: "master", id: "master", es: ["Máster", "Máster en Representación y Diseño en Ingeniería y Arquitectura, universidades de Almería, Málaga y Córdoba."], en: ["Master’s degree", "Master’s in Representation and Design in Engineering and Architecture, universities of Almería, Málaga and Córdoba."] },
+  { key: "degree", id: "carrera", es: ["Carrera universitaria", "Arquitectura en la Universidad Católica de Colombia, de quinto a décimo semestre."], en: ["Architecture degree", "Universidad Católica de Colombia, from fifth to tenth semester."] }
+];
+
 const PROJECTS = [
   {
+    id: "baserri",
+    group: "master",
+    context: { es: "Proyecto de máster en equipo, Máster en Representación y Diseño en Ingeniería y Arquitectura", en: "Master’s team project, Representation and Design in Engineering and Architecture" },
+    year: "2026",
+    title: { es: "Rehabilitación de un baserri", en: "Retrofit of a Basque Farmhouse" },
+    type: { es: "Rehabilitación energética de patrimonio", en: "Energy retrofit of a heritage building" },
+    place: { es: "Norte de España", en: "Northern Spain" },
+    role: { es: "Modelo BIM, axonometrías y sistema modular interior", en: "BIM model, axonometric drawings and modular interior system" },
+    summary: {
+      es: "Una caja dentro de otra: el caserío conserva su piedra por fuera y recibe por dentro una casa modular de madera.",
+      en: "A box within a box: the farmhouse keeps its stone shell and receives a modular timber house inside."
+    },
+    text: {
+      es: ["El baserri es el caserío tradicional vasco. La propuesta restaura su fachada y mejora su envolvente según el estándar EnerPHit, la versión de Passivhaus para edificios existentes.", "Adentro se inserta un volumen independiente ordenado por el ken, la medida japonesa de unos 1,80 m. Los tatamis definen el suelo; los paneles correderos shoji, translúcidos, y fusuma, opacos, dividen los espacios.", "Los materiales japoneses se cambian por equivalentes españoles: corcho y esparto en los tatamis, papel de lino o cáñamo en los shoji y castaño o roble en la estructura. Las uniones de madera, sin herrajes, permiten desmontar el sistema.", "El estudio estima un ahorro del 75 al 80 % en el consumo total de energía."],
+      en: ["The baserri is the traditional Basque farmhouse. The proposal restores its façade and upgrades its envelope to EnerPHit, the Passivhaus standard for existing buildings.", "Inside, an independent volume is set out on the ken, a Japanese measure of about 1.80 m. Tatami mats define the floor, while sliding panels divide the rooms: translucent shoji and opaque fusuma.", "Japanese materials are replaced by Spanish equivalents: cork and esparto grass in the tatami, linen or hemp paper in the shoji, and chestnut or oak in the frame. Timber joints without metal fixings allow the system to be dismantled.", "The study estimates a 75 to 80% reduction in total energy use."]
+    },
+    tools: ["Revit"],
+    images: [
+      ["baserri-axonometria.jpg", 1900, 1068, "El baserri restaurado por fuera", "The restored exterior of the farmhouse"],
+      "drawings",
+      ["baserri-caja.jpg", 1900, 1122, "Caja dentro de la caja: en negro, los muros existentes; en rojo, la intervención", "Box within a box: existing walls in black, the intervention in red"],
+      ["baserri-existente.jpg", 1300, 1800, "Estado existente", "Existing building", "small"],
+      ["baserri-intervencion.jpg", 1300, 1795, "Con la intervención interior", "With the interior intervention", "small", "end"],
+      ["baserri-corte.jpg", 1900, 661, "Corte transversal, con niveles en metros", "Cross section, levels in metres"],
+      ["baserri-shoji.jpg", 1700, 907, "Panel shoji, translúcido, y sus capas. Medidas en milímetros", "Translucent shoji panel and its layers. Dimensions in millimetres", "small"],
+      ["baserri-fusuma.jpg", 1700, 919, "Panel fusuma, opaco, y sus capas. Medidas en milímetros", "Opaque fusuma panel and its layers. Dimensions in millimetres", "small", "end"],
+      ["baserri-tatami.jpg", 957, 675, "Tatami con materiales españoles: esparto, corcho y bastidor de castaño o roble", "Tatami in Spanish materials: esparto, cork and a chestnut or oak frame", true]
+    ]
+  },
+  {
     id: "maratu",
+    group: "degree",
     context: { es: "Proyecto académico de grado, décimo semestre, Universidad Católica de Colombia", en: "Academic graduation project, tenth semester, Universidad Católica de Colombia" },
     year: "2023",
     title: { es: "Centro de Artes Digitales Maratú", en: "Maratú Digital Arts Centre" },
@@ -227,6 +268,7 @@ const PROJECTS = [
   },
   {
     id: "mercado-el-cacique",
+    group: "degree",
     context: { es: "Proyecto académico, noveno semestre, Universidad Católica de Colombia", en: "Academic project, ninth semester, Universidad Católica de Colombia" },
     year: "2023",
     title: { es: "Plaza de Mercado El Cacique", en: "El Cacique Market Hall" },
@@ -270,6 +312,7 @@ const PROJECTS = [
   },
   {
     id: "kurandza",
+    group: "degree",
     context: { es: "Proyecto académico, octavo semestre, Universidad Católica de Colombia", en: "Academic project, eighth semester, Universidad Católica de Colombia" },
     year: "2022",
     title: { es: "Centro de Aprendizaje Kurandza", en: "Kurandza Learning Centre" },
@@ -309,6 +352,7 @@ const PROJECTS = [
   },
   {
     id: "salon-comunal",
+    group: "degree",
     context: { es: "Proyecto académico sin construir, Universidad Católica de Colombia", en: "Unbuilt academic project, Universidad Católica de Colombia" },
     year: "2022",
     title: { es: "Salón Comunal VR Producciones", en: "VR Producciones Community Hall" },
@@ -348,6 +392,7 @@ const PROJECTS = [
   },
   {
     id: "pedrosillo",
+    group: "practice",
     context: { es: "Prácticas en LNG Arquitectos", en: "Internship at LNG Arquitectos" },
     year: "2022",
     title: { es: "Diseño Interior Pedrosillo", en: "Pedrosillo House Refurbishment" },
@@ -383,6 +428,7 @@ const PROJECTS = [
   },
   {
     id: "ledesma",
+    group: "practice",
     hidden: true, // guardado, no se muestra: borra esta línea para publicarlo
     context: { es: "Prácticas en LNG Arquitectos", en: "Internship at LNG Arquitectos" },
     year: "2022",
@@ -408,6 +454,7 @@ const PROJECTS = [
   },
   {
     id: "centro-acogida",
+    group: "degree",
     context: { es: "Proyecto académico individual, sexto semestre, Universidad Católica de Colombia", en: "Individual academic project, sixth semester, Universidad Católica de Colombia" },
     year: "2021",
     title: { es: "Centro de Acogida en Chapinero", en: "Chapinero Refuge and Community Centre" },
@@ -451,6 +498,7 @@ const PROJECTS = [
   },
   {
     id: "san-cristobal",
+    group: "degree",
     context: { es: "Proyecto académico, quinto semestre, Universidad Católica de Colombia", en: "Academic project, fifth semester, Universidad Católica de Colombia" },
     year: "2021",
     title: { es: "Vivienda San Cristóbal I y II", en: "San Cristóbal Housing I & II" },
@@ -528,6 +576,7 @@ const PROJECTS = [
   },
   {
     id: "aldeadavila",
+    group: "practice",
     context: { es: "Prácticas en LNG Arquitectos", en: "Internship at LNG Arquitectos" },
     year: "2022",
     title: { es: "Vivienda en Aldeadávila", en: "House in Aldeadávila" },
@@ -559,6 +608,7 @@ const PROJECTS = [
   },
   {
     id: "casa-eclectica",
+    group: "own",
     progress: true,
     context: { es: "Proyecto propio", en: "Independent project" },
     year: "2026",
@@ -583,6 +633,7 @@ const PROJECTS = [
   },
   {
     id: "mobiliario",
+    group: "own",
     progress: true,
     context: { es: "Proyecto propio", en: "Independent project" },
     year: "2026",
@@ -607,6 +658,7 @@ const PROJECTS = [
   },
   {
     id: "cafeteria",
+    group: "own",
     progress: true,
     context: { es: "Proyecto propio", en: "Independent project" },
     year: "2026",
@@ -631,6 +683,7 @@ const PROJECTS = [
   },
   {
     id: "torre",
+    group: "own",
     progress: true,
     context: { es: "Proyecto propio", en: "Independent project" },
     year: "2026",
@@ -655,6 +708,7 @@ const PROJECTS = [
   },
   {
     id: "valquiria",
+    group: "own",
     progress: true,
     context: { es: "Proyecto propio", en: "Independent project" },
     year: "2026",
@@ -679,6 +733,7 @@ const PROJECTS = [
   },
   {
     id: "museo-colonial",
+    group: "master",
     progress: true,
     context: { es: "Proyecto académico, máster MIRDIA", en: "Academic project, MIRDIA master’s" },
     year: "2026–2027",

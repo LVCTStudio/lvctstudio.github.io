@@ -68,7 +68,15 @@ h1 em{display:block;position:relative;white-space:nowrap;font:400 1.28em/.9 var(
 
 /* Proyectos: una imagen grande cada uno y mucho aire */
 .work{padding-block:clamp(88px,11vw,180px)}
-.work>h2{margin-bottom:clamp(40px,5vw,80px)}
+.work>h2{margin-bottom:clamp(28px,3.4vw,52px)}
+.groups{display:flex;flex-wrap:wrap;gap:6px clamp(22px,3vw,48px);border-bottom:1px solid var(--line)}
+.groups button{background:none;border:0;border-bottom:3px solid transparent;margin-bottom:-1px;padding:10px 0 14px;font:500 clamp(1.35rem,2vw,1.85rem)/1.15 var(--display);color:var(--soft);text-align:left}
+.groups button:hover{color:var(--burgundy)}
+.groups [aria-pressed=true]{color:var(--burgundy);border-color:var(--burgundy)}
+.groups small{font:400 .95rem/1 var(--text);color:var(--soft);margin-left:.15em}
+.group-note{max-width:64ch;margin:22px 0 clamp(40px,4.4vw,68px);color:var(--soft)}
+.group-more{display:flex;flex-wrap:wrap;gap:4px 40px;margin-top:clamp(64px,7vw,112px);padding-top:20px;border-top:1px solid var(--line)}
+.group-more button{background:none;border:0;padding:0}
 #projects{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(88px,12vw,200px) var(--gap)}
 .card{position:relative;grid-column:1/-1}
 .card figure{margin:0;overflow:hidden;background:var(--lilac-1)}
@@ -85,8 +93,6 @@ h1 em{display:block;position:relative;white-space:nowrap;font:400 1.28em/.9 var(
 #projects .card:nth-child(3) img{aspect-ratio:3/2}
 #projects .card:nth-child(3){grid-column:1/span 9}
 #projects .card:nth-child(4){grid-column:3/span 10}
-.ongoing{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:72px var(--gap)}
-.ongoing .card{grid-column:auto}
 .card .pending{aspect-ratio:16/9;display:grid;place-items:center}
 
 /* Estudio */
@@ -202,12 +208,15 @@ figcaption{margin-top:10px;font-size:.98rem;color:var(--soft)}
   .bar nav{order:3;width:100%;justify-content:space-between}
   .btn{padding-inline:21px}
   #projects{display:block}
+  .groups{display:grid;gap:0;border:0}
+  .groups button{border:0;border-bottom:1px solid var(--line);margin:0;padding:13px 0;display:flex;justify-content:space-between;align-items:baseline}
+  .groups [aria-pressed=true]{border-bottom:2px solid var(--burgundy)}
   #projects .card+.card{margin-top:72px}
   .card>div{grid-template-columns:1fr;margin-top:14px}
   .card h3{grid-row:auto}
   .card p{text-align:left}
   #projects .card:nth-child(n) img{aspect-ratio:4/3}
-  .services,.ongoing,form,.facts{grid-template-columns:1fr}
+  .services,form,.facts{grid-template-columns:1fr}
   .gallery figure{flex-basis:100%}
   .gallery{gap:30px 18px}
   .row{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 18px}
