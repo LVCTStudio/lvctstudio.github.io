@@ -185,7 +185,7 @@ dd{margin:8px 0 0}
 .fauna{position:absolute;pointer-events:none;z-index:1;overflow:visible}
 .colibri{width:3.4%;left:23%;top:64%;animation:hover 9s ease-in-out infinite}
 .colibri .w{transform-box:fill-box;transform-origin:50% 100%;animation:wing .09s linear infinite alternate}
-.morpho{width:2.7%;left:20.5%;top:66%;animation:flit 17s ease-in-out infinite}
+.morpho{width:2.7%;left:24%;top:70%;animation:flit 17s ease-in-out infinite}
 .morpho .l,.morpho .r{transform-box:fill-box;animation:flap .55s ease-in-out infinite alternate}
 .morpho .l{transform-origin:100% 50%}
 .morpho .r{transform-origin:0 50%}
@@ -285,8 +285,21 @@ figcaption{margin-top:10px;font-size:.98rem;color:var(--soft)}
 .policy .sheet-body h2{margin-bottom:18px}
 
 @media(max-width:1240px){.hour output{min-width:0}.draw{display:none}}
+@media(min-width:860px) and (max-width:1180px){
+  .rows li{grid-template-columns:96px 1fr}
+  .rows dl{grid-column:2}
+}
+@media(min-width:860px) and (max-width:999px){
+  .say{top:9.5%;font-size:.9rem;line-height:1.45}
+  .say h3{font-size:1.7rem}
+  .meta{margin:8px 0}
+  .acts{margin-top:4px;gap:0 18px}
+  .acts button{min-height:32px}
+  #estudio h2{font-size:2.3rem}
+  .bio{font-size:1.02rem;margin:10px 0 14px}
+}
 /* Celular y tableta: el proyecto arriba, el texto sobre el concreto */
-@media(max-width:999px){
+@media not ((min-width:1000px) or ((min-width:860px) and (min-aspect-ratio:6/5))){
   .contact .wrap{grid-template-columns:1fr}
   .index{--water:90.15;grid-template-columns:1fr;gap:36px;padding:56px 18% 64px 5%}
   .rows li{grid-template-columns:clamp(84px,24vw,200px) 1fr}

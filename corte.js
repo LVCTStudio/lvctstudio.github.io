@@ -3,7 +3,7 @@
    enciende al llegar. Sin WebGL quedan los renders fijos. */
 (() => {
   const levels = [...document.querySelectorAll(".level")], strips = [...document.querySelectorAll("canvas.fall")];
-  const wide = matchMedia("(min-width:1000px)"), still = matchMedia("(prefers-reduced-motion: reduce)");
+  const wide = matchMedia("(min-width:1000px), (min-width:860px) and (min-aspect-ratio:6/5)"), still = matchMedia("(prefers-reduced-motion: reduce)");
   // Encuadre de los renders: entrada y salida del agua, medio ancho, piso y horizonte
   const VIEW = {
     d: { x: 0.1408, half: 0.0509, land: 0.072, lip: 0.054, back: 0.0922, far: 0.24, horizon: 0.46 },

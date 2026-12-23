@@ -240,7 +240,7 @@ void main(){
       gl.uniform2f(u.R, cw, ch);
       gl.uniform2f(u.C, f.cx, f.cy);
       gl.uniform1f(u.Z, f.z);
-      const wide = matchMedia("(min-width:1000px)").matches;
+      const wide = matchMedia("(min-width:1000px), (min-width:860px) and (min-aspect-ratio:6/5)").matches;
       gl.uniform4f(u.F, LAKE / f.h, wide ? 0.3592 : 0.9015, wide ? 0.0509 : 0.0503, 0);
       gl.uniform1f(u.T, time);
       gl.uniform1f(u.H, shown);
