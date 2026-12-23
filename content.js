@@ -42,7 +42,7 @@ const TEXT = {
     heroTitle: "Arquitectura de la <em>atmósfera</em>",
     heroLead: "Donde la luz se vuelve espacio. Soy Laura Camargo, arquitecta e interiorista en Bogotá.",
     heroWork: "Ver proyectos",
-    roomAlt: "La casa del proyecto Pedrosillo, blanca, con cubierta de teja y escalera negra, sale del agua dentro de un arco de cielo. Una nube cruza la cubierta.",
+    roomAlt: "La casa del proyecto Pedrosillo, de tono claro, con cubierta de teja y escalera negra, sale del agua dentro de un arco de cielo. Una nube cruza la cubierta.",
     workTitle: "Proyectos",
     open: "Ver proyecto",
     ongoingTitle: "En desarrollo",
@@ -103,7 +103,7 @@ const TEXT = {
     heroTitle: "Architecture of <em>atmosphere</em>",
     heroLead: "Where light becomes space. I am Laura Camargo, an architect and interior designer based in Bogotá.",
     heroWork: "View projects",
-    roomAlt: "The white house from the Pedrosillo project, with its clay-tile roof and black stair, rises from still water within an arch of sky as a cloud drifts across the roof.",
+    roomAlt: "The pale house from the Pedrosillo project, with its clay-tile roof and black stair, rises from still water within an arch of sky as a cloud drifts across the roof.",
     workTitle: "Projects",
     open: "View project",
     ongoingTitle: "In progress",
@@ -317,25 +317,25 @@ const PROJECTS = [
       en: "The refurbishment of a compartmentalised two-storey house into a legible, free-flowing home, with its original structure retained."
     },
     text: {
-      es: ["La distribución original obligaba a cruzar zonas de servicio para llegar a los espacios comunes. La cocina y el comedor se reubican para ganar luz, ventilación y relación con el exterior, y los pasillos se reducen. Arriba, dormitorios y baño se redistribuyen en estancias más equilibradas.", "La fachada pasa de verde a blanco. El color claro refleja más radiación solar y reduce la ganancia térmica.", "El proyecto pertenece a LNG Arquitectos. Durante mis prácticas hice el modelo BIM y parte de la redistribución de espacios; mi trabajo llegó hasta el diseño y el modelado 3D."],
-      en: ["The existing layout required occupants to pass through service areas to reach the communal rooms. The kitchen and dining area were relocated to improve daylight, natural ventilation and the connection with the outdoors, while circulation space was reduced. On the upper floor, the bedrooms and bathroom were reconfigured into better-proportioned rooms.", "The façade was changed from green to white: the lighter finish has a higher solar reflectance and therefore reduces heat gain through the envelope.", "The project belongs to LNG Arquitectos. During my internship I produced the BIM model and part of the spatial replanning; my involvement was limited to design and 3D modelling."]
+      es: ["La distribución original obligaba a cruzar zonas de servicio para llegar a los espacios comunes. La cocina y el comedor se reubican para ganar luz, ventilación y relación con el exterior, y los pasillos se reducen. Arriba, dormitorios y baño se redistribuyen en estancias más equilibradas.", "La fachada pasa de verde a crema. El color claro refleja más radiación solar y reduce la ganancia térmica.", "El proyecto pertenece a LNG Arquitectos. Durante mis prácticas hice el modelo BIM y parte de la redistribución de espacios; mi trabajo llegó hasta el diseño y el modelado 3D."],
+      en: ["The existing layout required occupants to pass through service areas to reach the communal rooms. The kitchen and dining area were relocated to improve daylight, natural ventilation and the connection with the outdoors, while circulation space was reduced. On the upper floor, the bedrooms and bathroom were reconfigured into better-proportioned rooms.", "The façade was changed from green to cream: the lighter finish has a higher solar reflectance and therefore reduces heat gain through the envelope.", "The project belongs to LNG Arquitectos. During my internship I produced the BIM model and part of the spatial replanning; my involvement was limited to design and 3D modelling."]
     },
     tools: ["ArchiCAD", "Twinmotion"],
     images: [
       ["pedrosillo-fachada.jpg", 1536, 1024, "Visualización de la fachada reformada", "Visualisation of the refurbished exterior"],
       "drawings",
       ["pedrosillo-sur-inicial.jpg", 1901, 1049, "Antes: fachada sur", "Existing: south elevation", "pair"],
-      ["pedrosillo-sur-propuesta.jpg", 1901, 1049, "Después: fachada sur", "Proposed: south elevation", "pair"],
+      ["pedrosillo-sur-propuesta-crema.jpg", 1901, 1049, "Después: fachada sur", "Proposed: south elevation", "pair"],
       ["pedrosillo-este-inicial.jpg", 1000, 514, "Antes: fachada este", "Existing: east elevation"],
-      ["pedrosillo-este-propuesta.jpg", 1000, 514, "Después: fachada este", "Proposed: east elevation"],
+      ["pedrosillo-este-propuesta-crema.jpg", 1000, 514, "Después: fachada este", "Proposed: east elevation"],
       ["pedrosillo-oeste-inicial.jpg", 1000, 514, "Antes: fachada oeste", "Existing: west elevation"],
-      ["pedrosillo-oeste-propuesta.jpg", 1000, 514, "Después: fachada oeste", "Proposed: west elevation"],
+      ["pedrosillo-oeste-propuesta-crema.jpg", 1000, 514, "Después: fachada oeste", "Proposed: west elevation"],
       ["pedrosillo-planta-antes.jpg", 509, 530, "Antes: planta baja", "Existing: ground floor plan"],
       ["pedrosillo-planta-baja.jpg", 1701, 1701, "Después: planta baja", "Proposed: ground floor plan", "pair"],
       ["pedrosillo-primera-planta.jpg", 1701, 1701, "Primera planta propuesta, con medidas en metros", "Proposed first floor plan, dimensions in metres"],
       ["pedrosillo-corte.jpg", 1901, 1025, "Sección transversal", "Cross section"],
       "renders",
-      ["pedrosillo-modelo.jpg", 1900, 1140, "Modelo 3D de la casa y el jardín", "3D model of the house and garden"]
+      ["pedrosillo-modelo-crema.jpg", 1900, 1140, "Modelo 3D de la casa y el jardín", "3D model of the house and garden"]
     ]
   },
   {
