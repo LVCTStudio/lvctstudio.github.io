@@ -116,11 +116,15 @@
     });
     const caption = (x) => `<figcaption>${lang === "es" ? x[3] : x[4]}</figcaption>`;
     // Una parte admite imágenes, un texto { note }, convenciones de color { key }
-    // o una matriz FODA { swot }
+    // una matriz FODA { swot } o un video { video: [archivo, ancho, alto, es, en, portada] }
     const piece = (x) => {
       if (x.note) return `<div class="note${x.full ? " full" : ""}">${x.note[lang].map((n) => `<p>${n}</p>`).join("")}</div>`;
       if (x.key) return `<ul class="key">${x.key.map(([color, es, en]) => `<li><i style="background:${color}"></i>${lang === "es" ? es : en}</li>`).join("")}</ul>`;
       if (x.swot) return `<div class="swot"><h4>${s.swot}</h4>${x.swot[lang].map(([name, ...cells]) => `<section><h5>${name}</h5><dl>${cells.map((c, k) => `<div><dt>${s.swotCols[k]}</dt><dd>${c}</dd></div>`).join("")}</dl></section>`).join("")}</div>`;
+      if (x.video) {
+        const [file, w, h, es, en, poster] = x.video;
+        return `<figure class="wide-shot" style="--w:${Math.round(w * 1.5)}px"><video src="assets/${file}" width="${w}" height="${h}" poster="assets/${poster}" controls muted playsinline preload="none" aria-label="${lang === "es" ? es : en}"></video><figcaption>${lang === "es" ? es : en}</figcaption></figure>`;
+      }
       const size = x[5] === "small" ? "small" : x[5] === "pair" ? "" : x[1] >= 1500 || x[5] ? "wide-shot" : "";
       return `<figure class="${size}" style="--r:${(x[1] / x[2]).toFixed(3)};--w:${Math.round(x[1] * 1.5)}px">${img(x)}${caption(x)}</figure>`;
     };
@@ -163,6 +167,7 @@
     if (location.hash !== `#${id}`) history.replaceState(null, "", `#${id}`);
   }
   sheet.addEventListener("close", () => {
+    sheet.querySelectorAll("video").forEach((v) => v.pause());
     const id = current;
     current = null;
     history.replaceState(null, "", `#${GROUPS.find((g) => g.key === group).id}`);

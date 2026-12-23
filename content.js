@@ -89,7 +89,7 @@ const TEXT = {
     },
     sheet: { close: "Cerrar", context: "Contexto", place: "Lugar", year: "Año", type: "Tipo", role: "Mi trabajo", team: "Equipo", author: "Autoría del proyecto", tools: "Herramientas", analysis: "Análisis del sector", drawings: "Planimetría", renders: "Renders", swot: "Matriz FODA", swotCols: ["Debilidades", "Fortalezas", "Oportunidades", "Amenazas"], prev: "Anterior", next: "Siguiente" },
     creditTitle: "Uso de IA en los renders",
-    credit: "Los proyectos académicos están diseñados y modelados en 3D por mí o con mi equipo. Los que desarrollé en equipo son: Vivienda San Cristóbal I y II, con la arquitecta Luisa Toca; el Centro de Aprendizaje Kurandza, con las arquitectas Luisa Toca y Suzanne Sanchez; y el Salón Comunal VR Producciones, con los arquitectos Luisa Toca, Suzanne Sanchez, Juan Camilo Riaño, Sofia Cortés y Sebastian Urrea. La Rehabilitación de un baserri la desarrollé en equipo durante el máster. Los proyectos de Pedrosillo y Aldeadávila pertenecen a LNG Arquitectos: durante mis prácticas hice el modelo BIM y parte de la redistribución. Las imágenes originales salen de esos modelos. La inteligencia artificial se usó solo como herramienta final, para mejorar las texturas, los materiales y el entorno, y dar más realismo.",
+    credit: "Los proyectos académicos están diseñados y modelados en 3D por mí o con mi equipo. Los que desarrollé en equipo son: Vivienda San Cristóbal I y II, con la arquitecta Luisa Toca; el Centro de Aprendizaje Kurandza, con las arquitectas Luisa Toca y Suzanne Sanchez; y el Salón Comunal VR Producciones, con los arquitectos Luisa Toca, Suzanne Sanchez, Juan Camilo Riaño, Sofia Cortés y Sebastian Urrea. La Rehabilitación de un baserri la desarrollé en equipo durante el máster. Los proyectos de Pedrosillo y Cubo de Tierra del Vino pertenecen a LNG Arquitectos: durante mis prácticas hice el modelo BIM y parte de la redistribución. Las imágenes originales salen de esos modelos. La inteligencia artificial se usó solo como herramienta final, para mejorar las texturas, los materiales y el entorno, y dar más realismo.",
     privacy: "Política de privacidad",
     top: "Volver arriba"
   },
@@ -150,7 +150,7 @@ const TEXT = {
     },
     sheet: { close: "Close", context: "Context", place: "Location", year: "Year", type: "Typology", role: "Scope of work", team: "Project team", author: "Project by", tools: "Software", analysis: "Site analysis", drawings: "Drawings", renders: "Visualisations", swot: "SWOT analysis", swotCols: ["Weaknesses", "Strengths", "Opportunities", "Threats"], prev: "Previous", next: "Next" },
     creditTitle: "Use of AI in the renders",
-    credit: "The academic projects were designed and 3D modelled by me or with my team. Those developed as a team are: San Cristóbal Housing I & II, with architect Luisa Toca; the Kurandza Learning Centre, with architects Luisa Toca and Suzanne Sanchez; and the VR Producciones Community Hall, with architects Luisa Toca, Suzanne Sanchez, Juan Camilo Riaño, Sofia Cortés and Sebastian Urrea. The Retrofit of a Basque Farmhouse was developed by a team during my master’s degree. The Pedrosillo and Aldeadávila projects belong to LNG Arquitectos: during my internship I produced the BIM model and part of the spatial replanning. The original images come from those models. Artificial intelligence was used only as a finishing tool, to refine textures, materials and surroundings and to heighten realism.",
+    credit: "The academic projects were designed and 3D modelled by me or with my team. Those developed as a team are: San Cristóbal Housing I & II, with architect Luisa Toca; the Kurandza Learning Centre, with architects Luisa Toca and Suzanne Sanchez; and the VR Producciones Community Hall, with architects Luisa Toca, Suzanne Sanchez, Juan Camilo Riaño, Sofia Cortés and Sebastian Urrea. The Retrofit of a Basque Farmhouse was developed by a team during my master’s degree. The Pedrosillo and Cubo de Tierra del Vino projects belong to LNG Arquitectos: during my internship I produced the BIM model and part of the spatial replanning. The original images come from those models. Artificial intelligence was used only as a finishing tool, to refine textures, materials and surroundings and to heighten realism.",
     privacy: "Privacy policy",
     top: "Back to top"
   }
@@ -168,7 +168,7 @@ const TEXT = {
    visibles no aparece. El id sirve de enlace directo: tudominio.com/#carrera */
 const GROUPS = [
   { key: "own", id: "disenos-propios", es: ["Diseños propios", "Casas, interiores y mobiliario que diseño por mi cuenta."], en: ["Own designs", "Houses, interiors and furniture designed independently."] },
-  { key: "practice", id: "practicas", es: ["Prácticas en LNG Arquitectos", "Proyectos de LNG Arquitectos en Salamanca, España. Durante mis prácticas hice el modelo BIM y parte de la redistribución."], en: ["Internship at LNG Arquitectos", "Projects by LNG Arquitectos in Salamanca, Spain. As an intern I produced the BIM model and part of the spatial replanning."] },
+  { key: "practice", id: "practicas", es: ["Prácticas en LNG Arquitectos", "Proyectos de LNG Arquitectos, estudio de Salamanca, España. Durante mis prácticas hice el modelo BIM y parte de la redistribución."], en: ["Internship at LNG Arquitectos", "Projects by LNG Arquitectos, a practice based in Salamanca, Spain. As an intern I produced the BIM model and part of the spatial replanning."] },
   { key: "master", id: "master", es: ["Máster", "Máster en Representación y Diseño en Ingeniería y Arquitectura, universidades de Almería, Málaga y Córdoba."], en: ["Master’s degree", "Master’s in Representation and Design in Engineering and Architecture, universities of Almería, Málaga and Córdoba."] },
   { key: "degree", id: "carrera", es: ["Carrera universitaria", "Arquitectura en la Universidad Católica de Colombia, de quinto a décimo semestre."], en: ["Architecture degree", "Universidad Católica de Colombia, from fifth to tenth semester."] }
 ];
@@ -575,7 +575,39 @@ const PROJECTS = [
     ]
   },
   {
+    id: "cubo-del-vino",
+    group: "practice",
+    context: { es: "Prácticas en LNG Arquitectos", en: "Internship at LNG Arquitectos" },
+    year: "2022",
+    title: { es: "Vivienda en Cubo de Tierra del Vino", en: "House in Cubo de Tierra del Vino" },
+    type: { es: "Ampliación y reforma de vivienda", en: "House extension and refurbishment" },
+    place: { es: "El Cubo de Tierra del Vino, Zamora, España", en: "El Cubo de Tierra del Vino, Zamora, Spain" },
+    author: { es: "LNG Arquitectos", en: "LNG Arquitectos" },
+    role: { es: "Modelo BIM, modelado 3D, recorrido virtual y parte de la redistribución de espacios", en: "BIM model, 3D modelling, virtual walkthrough and part of the spatial replanning" },
+    summary: {
+      es: "Una casa de un solo nivel crece hasta el límite del lote y reúne sala, comedor y cocina frente a la piscina.",
+      en: "A single-storey house is extended to the plot boundary, bringing living, dining and kitchen together beside the pool."
+    },
+    text: {
+      es: ["La ampliación lleva parte de la fachada principal hasta el límite del lote. Se entra por un patio con jardín, y un corredor exterior conduce hasta la zona social.", "La sala y el comedor se rehabilitan como un solo espacio con cocina en isla, abierto con ventanales al patio de la piscina. Las cuatro alcobas se reparten a ambos lados.", "El proyecto pertenece a LNG Arquitectos. Durante mis prácticas hice el modelo BIM, el recorrido virtual y parte de la redistribución de espacios; mi trabajo llegó hasta el diseño y el modelado 3D."],
+      en: ["The extension brings part of the main façade out to the plot boundary. The entrance is through a planted courtyard, where an outdoor path leads to the living areas.", "The living and dining rooms are refurbished as a single space with an island kitchen, fully glazed towards the pool courtyard. The four bedrooms are arranged on either side.", "The project belongs to LNG Arquitectos. During my internship I produced the BIM model, the virtual walkthrough and part of the spatial replanning; my involvement was limited to design and 3D modelling."]
+    },
+    tools: ["ArchiCAD", "Twinmotion"],
+    images: [
+      ["cubo-del-vino-portada.jpg", 1280, 720, "La sala, abierta al patio de la piscina", "The living room, opening onto the pool courtyard"],
+      "drawings",
+      ["cubo-del-vino-planta.jpg", 775, 990, "Planta en 3D: patio de la piscina, zona social en el centro y alcobas a ambos lados", "3D plan: pool courtyard, central living area and bedrooms on either side", "pair"],
+      "renders",
+      { video: ["cubo-del-vino-recorrido.mp4", 1280, 720, "Recorrido por una alcoba, un baño y la sala. Video sin sonido", "Walkthrough of a bedroom, a bathroom and the living room. Silent video", "cubo-del-vino-recorrido.jpg"] },
+      ["cubo-del-vino-sala.jpg", 1920, 1080, "Modelo 3D: sala, comedor y cocina en isla", "3D model: living room, dining area and island kitchen", "small"],
+      ["cubo-del-vino-cocina.jpg", 1920, 1080, "Modelo 3D: la zona social desde la cocina", "3D model: the living area seen from the kitchen", "small", "end"],
+      ["cubo-del-vino-alcoba.jpg", 1920, 1080, "Modelo 3D: alcoba con salida al jardín", "3D model: bedroom opening onto the garden", "small"],
+      ["cubo-del-vino-acceso.jpg", 600, 337, "Modelo 3D: patio de acceso", "3D model: entrance courtyard", "small", "end"]
+    ]
+  },
+  {
     id: "aldeadavila",
+    hidden: true, // guardado, no se muestra: borra esta línea para publicarlo
     group: "practice",
     context: { es: "Prácticas en LNG Arquitectos", en: "Internship at LNG Arquitectos" },
     year: "2022",
