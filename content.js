@@ -87,7 +87,7 @@ const TEXT = {
       failed: "No se pudo enviar. Tu texto sigue aquí: inténtalo de nuevo o escribe a",
       subject: "Consulta de proyecto"
     },
-    sheet: { close: "Cerrar", context: "Contexto", place: "Lugar", year: "Año", type: "Tipo", role: "Mi trabajo", team: "Equipo", tools: "Herramientas", analysis: "Análisis del sector", drawings: "Planimetría", renders: "Renders", prev: "Anterior", next: "Siguiente" },
+    sheet: { close: "Cerrar", context: "Contexto", place: "Lugar", year: "Año", type: "Tipo", role: "Mi trabajo", team: "Equipo", tools: "Herramientas", analysis: "Análisis del sector", drawings: "Planimetría", renders: "Renders", swot: "Matriz FODA", swotCols: ["Debilidades", "Fortalezas", "Oportunidades", "Amenazas"], prev: "Anterior", next: "Siguiente" },
     creditTitle: "Uso de IA en los renders",
     credit: "Los proyectos están diseñados y modelados en 3D por mí o con mi equipo. Tres los desarrollé en equipo: Vivienda San Cristóbal I y II, con la arquitecta Luisa Toca; el Centro de Aprendizaje Kurandza, con las arquitectas Luisa Toca y Suzanne Sanchez; y el Salón Comunal VR Producciones, con los arquitectos Luisa Toca, Suzanne Sanchez, Juan Camilo Riaño, Sofia Cortés y Sebastian Urrea. Las imágenes originales salen de esos modelos. La inteligencia artificial se usó solo como herramienta final, para mejorar las texturas, los materiales y el entorno, y dar más realismo.",
     privacy: "Política de privacidad",
@@ -148,7 +148,7 @@ const TEXT = {
       failed: "Your enquiry could not be sent. Your text has been kept, so please try again or write to",
       subject: "Project enquiry"
     },
-    sheet: { close: "Close", context: "Context", place: "Location", year: "Year", type: "Typology", role: "Scope of work", team: "Project team", tools: "Software", analysis: "Site analysis", drawings: "Drawings", renders: "Visualisations", prev: "Previous", next: "Next" },
+    sheet: { close: "Close", context: "Context", place: "Location", year: "Year", type: "Typology", role: "Scope of work", team: "Project team", tools: "Software", analysis: "Site analysis", drawings: "Drawings", renders: "Visualisations", swot: "SWOT analysis", swotCols: ["Weaknesses", "Strengths", "Opportunities", "Threats"], prev: "Previous", next: "Next" },
     creditTitle: "Use of AI in the renders",
     credit: "The projects were designed and 3D modelled by me or with my team. Three were developed as a team: San Cristóbal Housing I & II, with architect Luisa Toca; the Kurandza Learning Centre, with architects Luisa Toca and Suzanne Sanchez; and the VR Producciones Community Hall, with architects Luisa Toca, Suzanne Sanchez, Juan Camilo Riaño, Sofia Cortés and Sebastian Urrea. The original images come from those models. Artificial intelligence was used only as a finishing tool, to refine textures, materials and surroundings and to heighten realism.",
     privacy: "Privacy policy",
@@ -216,6 +216,12 @@ const PROJECTS = [
     tools: ["AutoCAD", "Twinmotion"],
     images: [
       ["kurandza-pabellones.jpg", 2200, 1239, "Pabellones de tierra con columnas inclinadas de madera", "Earthen pavilions with raking timber columns"],
+      "analysis",
+      ["kurandza-concepto.jpg", 1200, 900, "Concepto: un espacio central y, alrededor, los usos repartidos en pabellones", "Concept: a central space with the programme distributed around it in pavilions"],
+      { note: {
+        es: ["El predio está en Chivonguene, en la provincia de Gaza, Mozambique. El análisis topográfico muestra un terreno sin pendientes significativas ni irregularidades que dificulten la intervención.", "El proyecto parte de un espacio central desde el que se reparten los usos. Esa fragmentación crea pequeños aislamientos que separan lo común de lo privado."],
+        en: ["The site is in Chivonguene, in Mozambique’s Gaza Province. Topographic analysis shows level ground, with no significant slopes or irregularities to hinder construction.", "The project grows from a central space around which the programme is distributed. This fragmentation creates small buffers between communal and private areas."]
+      } },
       "drawings",
       ["kurandza-corte-m.jpg", 2312, 1215, "Corte constructivo: cubierta de paja, columnas inclinadas, muros de tierra calados y cimentación", "Construction section: thatched roof, raking columns, perforated earth walls and foundations"],
       ["kurandza-torre-esquema.png", 471, 370, "Esquema de la torre: recolección de lluvia y niebla, filtrado y llave de agua potable", "Tower diagram: rain and fog collection, filtration and drinking-water tap"],
@@ -249,6 +255,13 @@ const PROJECTS = [
     tools: ["ArchiCAD"],
     images: [
       ["salon-comunal-portada.jpg", 1152, 864, "Render exterior: el salón, el patio y el invernadero", "Exterior render: the hall, yard and greenhouse"],
+      "analysis",
+      { full: true, note: {
+        es: ["San Luis lleva más de 40 años sin que sus predios sean legalizados. No tiene alcantarillado, sus calles no están pavimentadas y el transporte público es escaso.", "La comunidad no contaba con un lugar propio de reunión y sus espacios estaban deteriorados, pero sí tenía un lote para construirlo."],
+        en: ["San Luis has gone more than 40 years without legal recognition of its plots. It has no sewerage system, its streets are unpaved and public transport is scarce.", "The community had no meeting place of its own and its existing spaces were in poor condition, but it did have a plot on which to build."]
+      } },
+      ["salon-comunal-sector.jpg", 1400, 834, "Sector de intervención, en la vía a La Calera. Base cartográfica: Google Maps", "Intervention area on the road to La Calera. Base map: Google Maps"],
+      ["salon-comunal-barrios.jpg", 1376, 1032, "Barrios del sector. Base cartográfica: Google Maps", "Neighbourhoods in the area. Base map: Google Maps"],
       "drawings",
       ["salon-comunal-planta-baja.jpg", 509, 494, "Planta de servicios, nivel 0,00 m", "Service floor plan, level 0.00 m"],
       ["salon-comunal-planta-alta.jpg", 547, 672, "Planta del salón, nivel +2,50 m", "Hall floor plan, level +2.50 m"],
@@ -307,6 +320,27 @@ const PROJECTS = [
     tools: ["AutoCAD", "Twinmotion"],
     images: [
       ["san-cristobal-conjunto.jpg", 2200, 1228, "Vista general del conjunto, con cubiertas y balcones verdes", "General view of the scheme, with planted roofs and balconies"],
+      "analysis",
+      ["san-cristobal-ocupacion.jpg", 555, 498, "Área de ocupación: 6.200 m²", "Site area: 6,200 m²", "small"],
+      ["san-cristobal-alturas.jpg", 555, 498, "Alturas, de 1 a 4 pisos", "Building heights, 1 to 4 storeys", "small"],
+      ["san-cristobal-estratos.jpg", 552, 519, "Estratos 2 y 3", "Socioeconomic strata 2 and 3", "small"],
+      ["san-cristobal-niveles.jpg", 579, 519, "Curvas de nivel, 2604 a 2607 m", "Contour lines, 2,604 to 2,607 m", "small"],
+      { swot: { es: [
+        ["Ambiental", "Contaminación del río Fucha, pendiente pronunciada y nivel freático elevado.", "Cercanía a los cerros orientales y luz solar durante todo el año.", "Conexión con el río Fucha y vista a los cerros.", "Épocas de lluvia y sequía, y amenaza sísmica."],
+        ["Movilidad", "Tráfico vehicular alto, y contaminación auditiva y visual.", "Vías principales amplias y transporte masivo cercano.", "Recorridos peatonales hacia los cerros y uso de la bicicleta.", "Vías con pendiente pronunciada y huecos."],
+        ["Función y servicios", "Calles angostas, suciedad y falta de mobiliario urbano.", "Comercio variado, flujo constante de personas y lugares históricos cercanos.", "Aprovechar el comercio y la mezcla de usos para integrar a la comunidad.", "Deterioro del espacio público e inseguridad."],
+        ["Patrimonio", "Ausencia de entidades de control del distrito.", "Monumentos fundacionales y conexión con centros culturales y universidades.", "Revitalizar con conservación y participación, y mejorar la vivienda multifamiliar.", "Deterioro de la arquitectura patrimonial y pérdida de la memoria del lugar."]
+      ], en: [
+        ["Environment", "Pollution of the Fucha River, a steep gradient and a high water table.", "Proximity to the Eastern Hills and sunlight throughout the year.", "Connection with the Fucha River and views of the hills.", "Rainy and dry seasons, and seismic risk."],
+        ["Mobility", "Heavy traffic, with noise and visual pollution.", "Wide main roads and nearby mass transit.", "Pedestrian routes towards the hills and greater use of bicycles.", "Steep gradients and potholed roads."],
+        ["Use and services", "Narrow streets, litter and a lack of street furniture.", "Varied retail, constant footfall and historic sites nearby.", "Building on existing retail and mixed uses to bring the community together.", "Deteriorating public space and lack of safety."],
+        ["Heritage", "Limited oversight by city authorities.", "Founding-era monuments and links with cultural centres and universities.", "Renewal through conservation and participation, and better multi-family housing.", "Decay of heritage architecture and loss of local memory."]
+      ] } },
+      ["san-cristobal-espacio-publico.jpg", 900, 900, "Idea del espacio público: una trama de zonas duras y blandas", "Public realm concept: an interplay of hard and soft landscaping"],
+      { note: {
+        es: ["La manzana queda en la localidad de San Cristóbal, al suroriente de Bogotá, frente a la ronda del río Fucha.", "La inclinación del terreno, el uso del suelo y la falta de vegetación definieron la propuesta: vivienda y espacio público se plantean como una sola idea."],
+        en: ["The block is in San Cristóbal, in south-east Bogotá, facing the Fucha River corridor.", "The sloping ground, existing land use and lack of vegetation shaped the proposal, in which housing and public space are conceived as one."]
+      } },
       "drawings",
       ["san-cristobal-axonometria.jpg", 777, 530, "Axonometría general", "General axonometric view"],
       ["san-cristobal-detalle.jpg", 513, 715, "Axonometría constructiva", "Axonometric construction detail"],

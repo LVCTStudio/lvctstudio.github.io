@@ -97,6 +97,13 @@
       else { if (!groups.length) groups.push({ items: [] }); groups.at(-1).items.push(x); }
     });
     const caption = (x) => `<figcaption>${lang === "es" ? x[3] : x[4]}</figcaption>`;
+    // Una parte admite imágenes, un texto { note } o una matriz FODA { swot }
+    const piece = (x) => {
+      if (x.note) return `<div class="note${x.full ? " full" : ""}">${x.note[lang].map((n) => `<p>${n}</p>`).join("")}</div>`;
+      if (x.swot) return `<div class="swot"><h4>${s.swot}</h4>${x.swot[lang].map(([name, ...cells]) => `<section><h5>${name}</h5><dl>${cells.map((c, k) => `<div><dt>${s.swotCols[k]}</dt><dd>${c}</dd></div>`).join("")}</dl></section>`).join("")}</div>`;
+      const size = x[5] === "small" ? "small" : x[1] >= 1500 || x[5] ? "wide-shot" : "";
+      return `<figure class="${size}" style="--r:${(x[1] / x[2]).toFixed(3)};--w:${Math.round(x[1] * 1.5)}px">${img(x)}${caption(x)}</figure>`;
+    };
     sheet.innerHTML = `
       <div class="sheet-top"><button class="close" type="button" data-close>${s.close}</button></div>
       <div class="sheet-body">
@@ -105,7 +112,7 @@
         ${cover ? `<figure>${img(cover, false)}${caption(cover)}</figure>` : ""}
         <dl class="facts">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>
         <div class="prose">${p.text[lang].map((x) => `<p>${x}</p>`).join("")}</div>
-        ${groups.map((g) => `<section>${g.name ? `<h3>${s[g.name]}</h3>` : ""}<div class="gallery">${g.items.map((x) => `<figure${x[1] >= 1500 || x[5] ? ' class="wide-shot"' : ""} style="--r:${(x[1] / x[2]).toFixed(3)};--w:${Math.round(x[1] * 1.5)}px">${img(x)}${caption(x)}</figure>`).join("")}</div></section>`).join("")}
+        ${groups.map((g) => `<section>${g.name ? `<h3>${s[g.name]}</h3>` : ""}<div class="gallery">${g.items.map(piece).join("")}</div></section>`).join("")}
         <div class="steps">
           <button class="step" type="button" data-open="${prev.id}"><small>${s.prev}</small>${prev.title[lang]}</button>
           <button class="step" type="button" data-open="${next.id}"><small>${s.next}</small>${next.title[lang]}</button>
