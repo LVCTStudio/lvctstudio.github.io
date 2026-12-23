@@ -88,7 +88,8 @@ const TEXT = {
       subject: "Consulta de proyecto"
     },
     sheet: { close: "Cerrar", context: "Contexto", place: "Lugar", year: "Año", type: "Tipo", role: "Mi trabajo", tools: "Herramientas", prev: "Anterior", next: "Siguiente" },
-    credit: "Sobre los renders: todos los proyectos están diseñados y modelados en 3D completamente por mí, y las imágenes originales salen de esos modelos. La inteligencia artificial se usó solo como herramienta final, para mejorar las texturas y dar más realismo.",
+    creditTitle: "Uso de IA en los renders",
+    credit: "Todos los proyectos están diseñados y modelados en 3D completamente por mí, y las imágenes originales salen de esos modelos. La inteligencia artificial se usó solo como herramienta final, para mejorar las texturas y dar más realismo.",
     privacy: "Política de privacidad",
     top: "Volver arriba"
   },
@@ -148,7 +149,8 @@ const TEXT = {
       subject: "Project enquiry"
     },
     sheet: { close: "Close", context: "Context", place: "Location", year: "Year", type: "Typology", role: "Scope of work", tools: "Software", prev: "Previous", next: "Next" },
-    credit: "About the renders: every project was designed and 3D modelled entirely by me, and the original images come from those models. Artificial intelligence was used only as a finishing tool, to refine textures and heighten realism.",
+    creditTitle: "Use of AI in the renders",
+    credit: "Every project was designed and 3D modelled entirely by me, and the original images come from those models. Artificial intelligence was used only as a finishing tool, to refine textures and heighten realism.",
     privacy: "Privacy policy",
     top: "Back to top"
   }

@@ -127,7 +127,6 @@ textarea{resize:vertical}
 footer{background:var(--burgundy);color:var(--cream)}
 footer .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 32px;padding-block:26px}
 footer p{margin-right:auto}
-footer .credit{flex:0 0 100%;margin:14px 0 18px;padding-right:max(0px,calc(100% - 78ch))}
 footer a,footer button{min-height:44px;display:flex;align-items:center}
 footer :focus-visible{outline-color:var(--cream)}
 
@@ -163,6 +162,9 @@ figcaption{margin-top:10px;font-size:.98rem;color:var(--soft)}
 .policy p,.policy li{max-width:66ch}
 .policy p+p{margin-top:.8em}
 .policy ul{padding-left:1.2em}
+.policy.note{height:fit-content;margin:auto;width:min(600px,calc(100% - 32px))}
+.policy.note .sheet-body{padding-bottom:44px}
+.policy.note h2{font-size:2.5rem}
 .policy .sheet-body h2{margin-bottom:18px}
 
 @media(max-width:960px){

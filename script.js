@@ -126,17 +126,22 @@
     if (step !== undefined) sheet.querySelectorAll(".step")[step].click();
   });
 
-  function openPolicy() {
-    policy.setAttribute("aria-label", t().privacy);
-    policy.innerHTML = `<div class="sheet-top"><button class="close" type="button" data-close>${t().sheet.close}</button></div><div class="sheet-body">${PRIVACY[lang](STUDIO)}</div>`;
+  // Ventana de textos cortos: política de privacidad y aclaración sobre los renders
+  function openText(title, body, note) {
+    policy.classList.toggle("note", note);
+    policy.setAttribute("aria-label", title);
+    policy.innerHTML = `<div class="sheet-top"><button class="close" type="button" data-close>${t().sheet.close}</button></div><div class="sheet-body">${body}</div>`;
     policy.showModal();
     policy.scrollTop = 0;
   }
+  const openPolicy = () => openText(t().privacy, PRIVACY[lang](STUDIO), false);
+  const openCredit = () => openText(t().creditTitle, `<h2>${t().creditTitle}</h2><p>${t().credit}</p>`, true);
 
   document.addEventListener("click", (e) => {
     const open = e.target.closest("[data-open]");
     if (open) openProject(open.dataset.open);
     else if (e.target.closest("[data-privacy]")) openPolicy();
+    else if (e.target.closest("[data-credit]")) openCredit();
     else if (e.target.closest("[data-close]") || e.target === sheet || e.target === policy) e.target.closest("dialog").close();
   });
 
