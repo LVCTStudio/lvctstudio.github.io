@@ -174,7 +174,7 @@ const PROJECTS = [
       es: ["El volumen parte de un prisma que se perfora en el primer nivel, se dilata en el segundo y se abre con vacíos verticales.", "La orientación solar y los vientos definieron la implantación: el estudio de asoleación guía la eficiencia energética y el confort de los espacios. El conjunto enlaza equipamientos y lotes de oportunidad del sector."],
       en: ["The massing originates in a simple prism, carved away at ground level, extended on the floor above and punctuated by vertical voids.", "Solar orientation and prevailing winds determined the siting, with solar analysis informing both energy performance and occupant comfort. At the urban scale, the scheme connects existing community facilities with underused plots."]
     },
-    tools: [],
+    tools: ["AutoCAD", "Twinmotion"],
     images: [
       ["maratu-plaza.jpg", 1600, 900, "Render de la plaza y la fachada principal", "Exterior render: public plaza and principal façade"],
       ["maratu-esquina.jpg", 1600, 900, "Render desde la esquina, con la celosía vertical", "Exterior render: corner view with vertical screen façade"],
@@ -199,7 +199,7 @@ const PROJECTS = [
       es: ["El centro atiende sobre todo a niñas de 6 a 19 años y también recibe a sus hijos pequeños. Los usos se reparten en pabellones alrededor de un espacio central, con límites claros entre lo común y lo privado.", "Cubierta ligera de estructura de madera, muros calados con patrones y sistemas de bajo consumo: recolección de agua lluvia, torre de agua y baños de compostaje."],
       en: ["The centre primarily serves girls aged 6 to 19 and also provides care for students’ young children. The programme is distributed across a series of pavilions set around a central open space, establishing clear thresholds between communal and private areas.", "A lightweight timber roof structure and patterned, perforated walls are combined with low-impact systems, including rainwater harvesting, a water tower and composting toilets."]
     },
-    tools: [],
+    tools: ["AutoCAD", "Twinmotion"],
     images: [
       ["kurandza-patio.jpg", 1280, 720, "Render del patio central", "Exterior render: central courtyard"],
       ["kurandza-seccion.jpg", 922, 570, "Corte constructivo en perspectiva", "Perspective section showing the construction build-up"],
@@ -249,7 +249,7 @@ const PROJECTS = [
       es: ["El proyecto responde a la pendiente del terreno y a la falta de vegetación del sector. Un zócalo de comercio y zonas sociales libera la cubierta para áreas verdes, y el espacio público se compone como una trama de zonas duras y blandas.", "Las tipologías van del apartamento para una persona al de familia, algunas en dos niveles."],
       en: ["The project responds to a sloping site and a marked lack of vegetation in the area. A podium accommodates retail units and communal amenities, the rooftops are given over to planted terraces, and the public realm is composed as an interplay of hard and soft landscaping.", "Dwellings range from single-occupancy units to family apartments, including a number of duplexes."]
     },
-    tools: [],
+    tools: ["AutoCAD", "Twinmotion"],
     images: [
       ["san-cristobal-aerea.jpg", 1268, 678, "Render aéreo del conjunto", "Aerial render of the scheme"],
       ["san-cristobal-calle.jpg", 770, 442, "Render desde la calle", "Exterior render: street view"],
