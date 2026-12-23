@@ -180,8 +180,8 @@ const PROJECTS = [
     },
     tools: ["AutoCAD", "Twinmotion"],
     images: [
-      ["maratu-plaza.jpg", 1600, 900, "Render de la plaza y la fachada principal", "Exterior render: public plaza and principal façade"],
-      ["maratu-esquina.jpg", 1600, 900, "Render desde la esquina, con la celosía vertical", "Exterior render: corner view with vertical screen façade"],
+      ["maratu-plaza-render.jpg", 1344, 756, "Render de la plaza y la fachada principal", "Exterior render: public plaza and principal façade"],
+      ["maratu-esquina-render.jpg", 1280, 767, "Render desde la esquina, con la celosía vertical", "Exterior render: corner view with vertical screen façade", true],
       ["maratu-interior.jpg", 1152, 648, "Render interior: vacío central y luz cenital", "Interior render: central void with overhead daylighting"],
       ["maratu-axonometria.jpg", 1396, 717, "Axonometría del conjunto", "Axonometric view of the scheme"],
       ["maratu-planta.jpg", 1464, 896, "Planta del primer nivel", "Ground floor plan"]
