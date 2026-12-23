@@ -410,21 +410,20 @@ const PROJECTS = [
     },
     tools: ["ArchiCAD", "Twinmotion"],
     images: [
-      ["pedrosillo-calle.jpg", 1344, 756, "La casa reformada vista desde la esquina", "The refurbished house seen from the corner"],
+      ["pedrosillo-calle-2.jpg", 1344, 756, "La casa reformada vista desde la esquina", "The refurbished house seen from the corner"],
       "drawings",
       ["pedrosillo-sur-inicial.jpg", 1901, 1049, "Antes: fachada sur", "Existing: south elevation", "pair"],
-      ["pedrosillo-sur-propuesta-crema.jpg", 1901, 1049, "Después: fachada sur", "Proposed: south elevation", "pair"],
+      ["pedrosillo-sur-propuesta-2.jpg", 1901, 1049, "Después: fachada sur", "Proposed: south elevation", "pair"],
       ["pedrosillo-este-inicial.jpg", 1000, 514, "Antes: fachada este", "Existing: east elevation"],
-      ["pedrosillo-este-propuesta-crema.jpg", 1000, 514, "Después: fachada este", "Proposed: east elevation"],
+      ["pedrosillo-este-propuesta-2.jpg", 2000, 1028, "Después: fachada este", "Proposed: east elevation", "pair"],
       ["pedrosillo-oeste-inicial.jpg", 1000, 514, "Antes: fachada oeste", "Existing: west elevation"],
-      ["pedrosillo-oeste-propuesta-crema.jpg", 1000, 514, "Después: fachada oeste", "Proposed: west elevation"],
+      ["pedrosillo-oeste-propuesta-2.jpg", 2000, 1028, "Después: fachada oeste", "Proposed: west elevation", "pair"],
       ["pedrosillo-planta-antes.jpg", 509, 530, "Antes: planta baja", "Existing: ground floor plan"],
       ["pedrosillo-planta-baja.jpg", 1701, 1701, "Después: planta baja", "Proposed: ground floor plan", "pair"],
       ["pedrosillo-primera-planta.jpg", 1701, 1701, "Primera planta propuesta, con medidas en metros", "Proposed first floor plan, dimensions in metres"],
       ["pedrosillo-corte.jpg", 1901, 1025, "Sección transversal", "Cross section"],
       "renders",
-      ["pedrosillo-aerea.jpg", 1344, 756, "Vista aérea de la casa, el jardín y el cerramiento de ladrillo", "Aerial view of the house, garden and brick boundary wall", true],
-      ["pedrosillo-fachada.jpg", 1536, 1024, "La fachada desde el jardín", "The façade seen from the garden"]
+      ["pedrosillo-aerea-2.jpg", 1344, 756, "Vista aérea de la casa, el jardín y el cerramiento de ladrillo", "Aerial view of the house, garden and brick boundary wall", true]
     ]
   },
   {
