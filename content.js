@@ -419,8 +419,8 @@ const PROJECTS = [
       en: "A place of refuge for women and children affected by gender-based violence, also open to the community."
     },
     text: {
-      es: ["El centro recibe a personas cuyos derechos han sido vulnerados. Aquí pueden pedir refugio, vivir con sus hijas e hijos y participar en actividades con la comunidad.", "El primer nivel es el más público: cafetería, recepción y zona de estudio entre dos franjas de jardín. En los pisos superiores, los apartamentos se organizan alrededor de salas comunes. El cuarto nivel suma un gimnasio y el quinto, coworking, salón de juegos y un gran balcón.", "La cubierta es una terraza con cocina, mesas y jardín, pensada para el juego y el encuentro.", "La estructura es metálica, con entrepisos aligerados, muro cortina de vidrio y un sótano de parqueaderos sobre pilotes."],
-      en: ["The centre receives people whose rights have been violated. Here they can seek refuge, live with their children and take part in activities with the community.", "The ground floor is the most public level, with a café, reception and study area set between two garden strips. On the upper floors, apartments are arranged around shared lounges. The fourth level adds a gym; the fifth, a co-working space, games room and large balcony.", "The roof is a terrace with a kitchen, tables and planting, designed for play and gathering.", "The structure is steel-framed, with lightweight floor slabs, a glazed curtain wall and a basement car park on piled foundations."]
+      es: ["El centro recibe a personas cuyos derechos han sido vulnerados. Aquí pueden pedir refugio, vivir con sus hijas e hijos y participar en actividades con la comunidad.", "El primer nivel es el más público: cafetería, recepción y zona de estudio entre dos franjas de jardín. En los pisos superiores, los apartamentos se conectan por un recibidor común que sirve de sala de visitas. El cuarto nivel suma un gimnasio y el quinto, coworking, salón de juegos y un gran balcón.", "La cubierta es una terraza con cocina, mesas y jardín, pensada para el juego y el encuentro.", "La estructura es metálica, con entrepisos aligerados, muro cortina de vidrio y un sótano de parqueaderos sobre pilotes."],
+      en: ["The centre receives people whose rights have been violated. Here they can seek refuge, live with their children and take part in activities with the community.", "The ground floor is the most public level, with a café, reception and study area set between two garden strips. On the upper floors, apartments are linked by a shared entrance hall that doubles as a visitors’ lounge. The fourth level adds a gym; the fifth, a co-working space, games room and large balcony.", "The roof is a terrace with a kitchen, tables and planting, designed for play and gathering.", "The structure is steel-framed, with lightweight floor slabs, a glazed curtain wall and a basement car park on piled foundations."]
     },
     tools: ["ArchiCAD", "Twinmotion", "Illustrator"],
     images: [
@@ -441,7 +441,9 @@ const PROJECTS = [
       ["centro-acogida-terrazas-4.jpg", 1344, 756, "Balcón del quinto nivel y terraza", "Fifth-level balcony and roof terrace", true],
       ["centro-acogida-cubierta-5.jpg", 1900, 1254, "Terraza con jardín", "Roof terrace and garden"],
       ["centro-acogida-parque-5.jpg", 1344, 756, "Plazoleta del parque, con cancha de caucho para los niños", "Park plaza with a rubber-surfaced play court", true],
-      ["centro-acogida-interior-3.jpg", 1344, 756, "Interior de un apartamento", "Apartment interior", true]
+      ["centro-acogida-sala-visitas.jpg", 1900, 1060, "Sala de visitas y recibidor que conecta los apartamentos, con salida al balcón", "Visitors’ lounge and entrance hall linking the apartments, opening onto the balcony"],
+      ["centro-acogida-interior-3.jpg", 1344, 756, "Sala de un apartamento", "Living area of an apartment", true],
+      ["centro-acogida-comedor.jpg", 1315, 736, "Comedor y sala de un apartamento", "Dining and living area of an apartment", true]
     ]
   },
   {
