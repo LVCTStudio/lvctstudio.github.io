@@ -20,8 +20,11 @@
   // desarrollo entran solo cuando su portada ya existe en assets/.
   const ready = new Set();
   const listed = () => PROJECTS.filter((p) => !p.hidden && (!p.progress || STUDIO.showPending || ready.has(p.id)));
-  const groups = () => GROUPS.filter((g) => listed().some((p) => p.group === g.key));
-  const inGroup = (key) => listed().filter((p) => p.group === key);
+  const inGroup = (key) => {
+    const ids = GROUPS.find((g) => g.key === key).projects;
+    return ids ? ids.map((id) => listed().find((p) => p.id === id)).filter(Boolean) : listed().filter((p) => p.group === key);
+  };
+  const groups = () => GROUPS.filter((g) => inGroup(g.key).length);
   const pick = (path) => path.split(".").reduce((o, k) => o?.[k], t());
   const img = ([file, w, h, es, en], lazy = true) =>
     `<img src="assets/${file}" width="${w}" height="${h}" alt="${lang === "es" ? es : en}"${lazy ? ' loading="lazy"' : ""}>`;
@@ -102,7 +105,7 @@
 
   /* ---------- Ficha de proyecto ---------- */
   function fillSheet(id) {
-    const list = inGroup(listed().find((p) => p.id === id).group), i = list.findIndex((p) => p.id === id);
+    const list = inGroup(group), i = list.findIndex((p) => p.id === id);
     const p = list[i], s = t().sheet;
     const prev = list[(i - 1 + list.length) % list.length];
     const next = list[(i + 1) % list.length];
@@ -159,7 +162,7 @@
     const p = listed().find((x) => x.id === id);
     if (!p) return;
     current = id;
-    if (p.group !== group) { group = p.group; renderGroups(); }
+    if (!inGroup(group).includes(p)) { group = p.group; renderGroups(); }
     fillSheet(id);
     if (!sheet.open) sheet.showModal();
     sheet.scrollTop = 0;
