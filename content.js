@@ -424,7 +424,7 @@ const PROJECTS = [
     },
     tools: ["ArchiCAD", "Twinmotion", "Illustrator"],
     images: [
-      ["centro-acogida-exterior-2.jpg", 1344, 757, "El centro visto desde el parque", "The centre seen from the park"],
+      ["centro-acogida-exterior-3.jpg", 1344, 757, "El centro visto desde el parque", "The centre seen from the park"],
       "analysis",
       ["centro-acogida-llenos-vacios.jpg", 1096, 1257, "Llenos y vacíos del sector, entre la avenida Calle 45 y la Diagonal 40A", "Figure-ground plan of the area between Avenida Calle 45 and Diagonal 40A"],
       "drawings",
@@ -439,7 +439,7 @@ const PROJECTS = [
       ["centro-acogida-corte-fachada.jpg", 1500, 2238, "Cortes de fachada: entrepisos, muro cortina y cimentación", "Façade sections: floor slabs, curtain wall and foundations"],
       "renders",
       ["centro-acogida-conjunto.jpg", 1900, 1069, "El centro y el parque", "The centre and the park"],
-      ["centro-acogida-terrazas-2.jpg", 1344, 756, "Balcón del quinto nivel y terraza", "Fifth-level balcony and roof terrace", true],
+      ["centro-acogida-terrazas-3.jpg", 1344, 756, "Balcón del quinto nivel y terraza", "Fifth-level balcony and roof terrace", true],
       ["centro-acogida-cubierta.jpg", 1900, 1069, "Terraza con jardín", "Roof terrace and garden"],
       ["centro-acogida-parque.jpg", 1900, 1069, "Plazoleta del parque", "Park plaza"],
       ["centro-acogida-interior-2.jpg", 1344, 756, "Interior de un apartamento", "Apartment interior", true]
