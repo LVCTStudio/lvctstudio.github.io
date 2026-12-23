@@ -424,7 +424,7 @@ const PROJECTS = [
     },
     tools: ["ArchiCAD", "Twinmotion", "Illustrator"],
     images: [
-      ["centro-acogida-exterior.jpg", 1900, 1069, "El centro visto desde el parque", "The centre seen from the park"],
+      ["centro-acogida-exterior-2.jpg", 1344, 757, "El centro visto desde el parque", "The centre seen from the park"],
       "analysis",
       ["centro-acogida-llenos-vacios.jpg", 1096, 1257, "Llenos y vacíos del sector, entre la avenida Calle 45 y la Diagonal 40A", "Figure-ground plan of the area between Avenida Calle 45 and Diagonal 40A"],
       "drawings",
