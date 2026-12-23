@@ -180,7 +180,7 @@ const PROJECTS = [
       es: ["El volumen parte de un prisma que se perfora en el primer nivel, se dilata en el segundo y se abre con vacíos verticales.", "La orientación solar y los vientos definieron la implantación: el estudio de asoleación guía la eficiencia energética y el confort de los espacios. El conjunto enlaza equipamientos y lotes de oportunidad del sector.", "El centro se orienta también a comunidades indígenas como la Kichwa, que tiene su cabildo de Bogotá en Engativá. La cubierta y el mural interior retoman los rombos y los colores de sus tejidos de chaquira. Un segundo mural, con soles, espirales y formas escalonadas, acompaña el pasillo."],
       en: ["The massing originates in a simple prism, carved away at ground level, extended on the floor above and punctuated by vertical voids.", "Solar orientation and prevailing winds determined the siting, with solar analysis informing both energy performance and occupant comfort. At the urban scale, the scheme connects existing community facilities with underused plots.", "The centre also welcomes Indigenous communities such as the Kichwa, whose Bogotá council is based in Engativá. The roof and the interior mural reinterpret the diamonds and colours of their beadwork. A second mural of suns, spirals and stepped forms runs along the corridor."]
     },
-    tools: ["AutoCAD", "Twinmotion"],
+    tools: ["ArchiCAD", "Twinmotion"],
     images: [
       ["maratu-plaza-render.jpg", 1344, 756, "Render de la plaza y la fachada principal", "Exterior render: public plaza and principal façade"],
       "analysis",
@@ -232,7 +232,7 @@ const PROJECTS = [
       es: ["El centro atiende sobre todo a niñas de 6 a 19 años y también recibe a sus hijos pequeños. Los usos se reparten en pabellones alrededor de un espacio central, con límites claros entre lo común y lo privado.", "Cubierta ligera de estructura de madera, muros calados con patrones y sistemas de bajo consumo: recolección de agua lluvia, torre de agua y baños de compostaje."],
       en: ["The centre primarily serves girls aged 6 to 19 and also provides care for students’ young children. The programme is distributed across a series of pavilions set around a central open space, establishing clear thresholds between communal and private areas.", "A lightweight timber roof structure and patterned, perforated walls are combined with low-impact systems, including rainwater harvesting, a water tower and composting toilets."]
     },
-    tools: ["AutoCAD", "Twinmotion"],
+    tools: ["ArchiCAD", "Twinmotion"],
     images: [
       ["kurandza-pabellones.jpg", 2200, 1239, "Pabellones de tierra con columnas inclinadas de madera", "Earthen pavilions with raking timber columns"],
       "analysis",
@@ -309,7 +309,7 @@ const PROJECTS = [
       es: ["La distribución original obligaba a cruzar zonas de servicio para llegar a los espacios comunes. La cocina y el comedor se reubican para ganar luz, ventilación y relación con el exterior, y los pasillos se reducen. Arriba, dormitorios y baño se redistribuyen en estancias más equilibradas.", "La fachada pasa de verde a blanco. El color claro refleja más radiación solar y reduce la ganancia térmica."],
       en: ["The existing layout required occupants to pass through service areas to reach the communal rooms. The kitchen and dining area were relocated to improve daylight, natural ventilation and the connection with the outdoors, while circulation space was reduced. On the upper floor, the bedrooms and bathroom were reconfigured into better-proportioned rooms.", "The façade was changed from green to white: the lighter finish has a higher solar reflectance and therefore reduces heat gain through the envelope."]
     },
-    tools: ["AutoCAD", "ArchiCAD", "Twinmotion"],
+    tools: ["ArchiCAD", "Twinmotion"],
     images: [
       ["pedrosillo-fachada.jpg", 1536, 1024, "Visualización de la fachada reformada", "Visualisation of the refurbished exterior"],
       "drawings",
@@ -336,7 +336,7 @@ const PROJECTS = [
       es: ["El proyecto responde a la pendiente del terreno y a la falta de vegetación del sector. Un zócalo de comercio y zonas sociales libera la cubierta para áreas verdes, y el espacio público se compone como una trama de zonas duras y blandas.", "Las tipologías van del apartamento para una persona al de familia, algunas en dos niveles."],
       en: ["The project responds to a sloping site and a marked lack of vegetation in the area. A podium accommodates retail units and communal amenities, the rooftops are given over to planted terraces, and the public realm is composed as an interplay of hard and soft landscaping.", "Dwellings range from single-occupancy units to family apartments, including a number of duplexes."]
     },
-    tools: ["AutoCAD", "Twinmotion"],
+    tools: ["ArchiCAD", "Twinmotion"],
     images: [
       ["san-cristobal-conjunto.jpg", 2200, 1228, "Vista general del conjunto, con cubiertas y balcones verdes", "General view of the scheme, with planted roofs and balconies"],
       "analysis",
