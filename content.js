@@ -87,9 +87,9 @@ const TEXT = {
       failed: "No se pudo enviar. Tu texto sigue aquí: inténtalo de nuevo o escribe a",
       subject: "Consulta de proyecto"
     },
-    sheet: { close: "Cerrar", context: "Contexto", place: "Lugar", year: "Año", type: "Tipo", role: "Mi trabajo", tools: "Herramientas", prev: "Anterior", next: "Siguiente" },
+    sheet: { close: "Cerrar", context: "Contexto", place: "Lugar", year: "Año", type: "Tipo", role: "Mi trabajo", team: "Equipo", tools: "Herramientas", prev: "Anterior", next: "Siguiente" },
     creditTitle: "Uso de IA en los renders",
-    credit: "Todos los proyectos están diseñados y modelados en 3D completamente por mí, y las imágenes originales salen de esos modelos. La inteligencia artificial se usó solo como herramienta final, para mejorar las texturas y dar más realismo.",
+    credit: "Los proyectos están diseñados y modelados en 3D por mí; el Centro de Aprendizaje Kurandza lo desarrollé en equipo con la arquitecta Luisa Toca y Suzanne Sanchez. Las imágenes originales salen de esos modelos. La inteligencia artificial se usó solo como herramienta final, para mejorar las texturas y dar más realismo.",
     privacy: "Política de privacidad",
     top: "Volver arriba"
   },
@@ -148,9 +148,9 @@ const TEXT = {
       failed: "Your enquiry could not be sent. Your text has been kept, so please try again or write to",
       subject: "Project enquiry"
     },
-    sheet: { close: "Close", context: "Context", place: "Location", year: "Year", type: "Typology", role: "Scope of work", tools: "Software", prev: "Previous", next: "Next" },
+    sheet: { close: "Close", context: "Context", place: "Location", year: "Year", type: "Typology", role: "Scope of work", team: "Project team", tools: "Software", prev: "Previous", next: "Next" },
     creditTitle: "Use of AI in the renders",
-    credit: "Every project was designed and 3D modelled entirely by me, and the original images come from those models. Artificial intelligence was used only as a finishing tool, to refine textures and heighten realism.",
+    credit: "The projects were designed and 3D modelled by me; the Kurandza Learning Centre was developed as a team with architect Luisa Toca and Suzanne Sanchez. The original images come from those models. Artificial intelligence was used only as a finishing tool, to refine textures and heighten realism.",
     privacy: "Privacy policy",
     top: "Back to top"
   }
@@ -195,6 +195,7 @@ const PROJECTS = [
     type: { es: "Equipamiento educativo", en: "Educational facility" },
     place: { es: "Chivonguene, Gaza, Mozambique", en: "Chivonguene, Gaza, Mozambique" },
     role: { es: "Diseño arquitectónico, detalle constructivo y paisaje", en: "Architectural design, construction detailing and landscape design" },
+    team: { es: "Laura Camargo, arquitecta Luisa Toca y Suzanne Sanchez", en: "Laura Camargo, architect Luisa Toca and Suzanne Sanchez" },
     summary: {
       es: "Un lugar para que niñas y mujeres de la comunidad completen sus estudios, organizado alrededor de un patio.",
       en: "A learning centre arranged around a central courtyard, conceived to enable girls and women in the community to complete their education."
