@@ -89,7 +89,7 @@ const TEXT = {
     },
     sheet: { close: "Cerrar", context: "Contexto", place: "Lugar", year: "Año", type: "Tipo", role: "Mi trabajo", team: "Equipo", tools: "Herramientas", prev: "Anterior", next: "Siguiente" },
     creditTitle: "Uso de IA en los renders",
-    credit: "Los proyectos están diseñados y modelados en 3D por mí. Tres los desarrollé en equipo: Vivienda San Cristóbal I y II, con la arquitecta Luisa Toca; el Centro de Aprendizaje Kurandza, con Luisa Toca y Suzanne Sanchez; y el Salón Comunal VR Producciones, con Luisa Toca, Suzanne Sanchez, Juan Camilo Riaño, Sofia Cortés y Sebastian Urrea. Las imágenes originales salen de esos modelos. La inteligencia artificial se usó solo como herramienta final, para mejorar las texturas y dar más realismo.",
+    credit: "Los proyectos están diseñados y modelados en 3D por mí. Tres los desarrollé en equipo: Vivienda San Cristóbal I y II, con la arquitecta Luisa Toca; el Centro de Aprendizaje Kurandza, con las arquitectas Luisa Toca y Suzanne Sanchez; y el Salón Comunal VR Producciones, con los arquitectos Luisa Toca, Suzanne Sanchez, Juan Camilo Riaño, Sofia Cortés y Sebastian Urrea. Las imágenes originales salen de esos modelos. La inteligencia artificial se usó solo como herramienta final, para mejorar las texturas y dar más realismo.",
     privacy: "Política de privacidad",
     top: "Volver arriba"
   },
@@ -150,7 +150,7 @@ const TEXT = {
     },
     sheet: { close: "Close", context: "Context", place: "Location", year: "Year", type: "Typology", role: "Scope of work", team: "Project team", tools: "Software", prev: "Previous", next: "Next" },
     creditTitle: "Use of AI in the renders",
-    credit: "The projects were designed and 3D modelled by me. Three were developed as a team: San Cristóbal Housing I & II, with architect Luisa Toca; the Kurandza Learning Centre, with Luisa Toca and Suzanne Sanchez; and the VR Producciones Community Hall, with Luisa Toca, Suzanne Sanchez, Juan Camilo Riaño, Sofia Cortés and Sebastian Urrea. The original images come from those models. Artificial intelligence was used only as a finishing tool, to refine textures and heighten realism.",
+    credit: "The projects were designed and 3D modelled by me. Three were developed as a team: San Cristóbal Housing I & II, with architect Luisa Toca; the Kurandza Learning Centre, with architects Luisa Toca and Suzanne Sanchez; and the VR Producciones Community Hall, with architects Luisa Toca, Suzanne Sanchez, Juan Camilo Riaño, Sofia Cortés and Sebastian Urrea. The original images come from those models. Artificial intelligence was used only as a finishing tool, to refine textures and heighten realism.",
     privacy: "Privacy policy",
     top: "Back to top"
   }
@@ -195,7 +195,7 @@ const PROJECTS = [
     type: { es: "Equipamiento educativo", en: "Educational facility" },
     place: { es: "Chivonguene, Gaza, Mozambique", en: "Chivonguene, Gaza, Mozambique" },
     role: { es: "Diseño arquitectónico, detalle constructivo y paisaje", en: "Architectural design, construction detailing and landscape design" },
-    team: { es: "Laura Camargo, arquitecta Luisa Toca y Suzanne Sanchez", en: "Laura Camargo, architect Luisa Toca and Suzanne Sanchez" },
+    team: { es: "Arquitectas Laura Camargo, Luisa Toca y Suzanne Sanchez", en: "Architects Laura Camargo, Luisa Toca and Suzanne Sanchez" },
     summary: {
       es: "Un lugar para que niñas y mujeres de la comunidad completen sus estudios, organizado alrededor de un patio.",
       en: "A learning centre arranged around a central courtyard, conceived to enable girls and women in the community to complete their education."
@@ -226,7 +226,7 @@ const PROJECTS = [
     type: { es: "Equipamiento comunitario", en: "Community facility" },
     place: { es: "Barrio San Luis, Chapinero, Bogotá", en: "San Luis, Chapinero, Bogotá" },
     role: { es: "Diseño participativo, diseño arquitectónico, estructura en madera y presupuesto", en: "Participatory design, architectural design, timber structure and cost estimate" },
-    team: { es: "Laura Camargo, arquitecta Luisa Toca, Suzanne Sanchez, Juan Camilo Riaño, Sofia Cortés y Sebastian Urrea", en: "Laura Camargo, architect Luisa Toca, Suzanne Sanchez, Juan Camilo Riaño, Sofia Cortés and Sebastian Urrea" },
+    team: { es: "Arquitectos Laura Camargo, Luisa Toca, Suzanne Sanchez, Juan Camilo Riaño, Sofia Cortés y Sebastian Urrea", en: "Architects Laura Camargo, Luisa Toca, Suzanne Sanchez, Juan Camilo Riaño, Sofia Cortés and Sebastian Urrea" },
     summary: {
       es: "Propuesta de un salón para bailes, asambleas, teatro y música, diseñado con la comunidad del barrio San Luis, en la vía a La Calera.",
       en: "A proposed hall for dance, assemblies, theatre and music, designed with the San Luis community on the road to La Calera."
@@ -279,7 +279,7 @@ const PROJECTS = [
     type: { es: "Vivienda colectiva", en: "Collective housing" },
     place: { es: "San Cristóbal, Bogotá", en: "San Cristóbal, Bogotá" },
     role: { es: "Diseño arquitectónico y urbano, detalle constructivo y visualización", en: "Architectural and urban design, construction detailing and visualisation" },
-    team: { es: "Laura Camargo y arquitecta Luisa Toca", en: "Laura Camargo and architect Luisa Toca" },
+    team: { es: "Arquitectas Laura Camargo y Luisa Toca", en: "Architects Laura Camargo and Luisa Toca" },
     summary: {
       es: "Apartamentos de varias tipologías, comercio y espacio público frente a la ronda del río Fucha.",
       en: "A mixed-use housing scheme combining a range of apartment types, retail units and public space alongside the Fucha River corridor."
