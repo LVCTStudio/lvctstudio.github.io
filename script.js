@@ -99,7 +99,7 @@
         ${cover ? `<figure>${img(cover, false)}${caption(cover)}</figure>` : ""}
         <dl class="facts">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>
         <div class="prose">${p.text[lang].map((x) => `<p>${x}</p>`).join("")}</div>
-        <div class="gallery">${rest.map((x) => `<figure${x[1] >= 2000 ? ' class="wide-shot"' : ""} style="--r:${(x[1] / x[2]).toFixed(3)}">${img(x)}${caption(x)}</figure>`).join("")}</div>
+        <div class="gallery">${rest.map((x) => `<figure${x[1] >= 1500 ? ' class="wide-shot"' : ""} style="--r:${(x[1] / x[2]).toFixed(3)}">${img(x)}${caption(x)}</figure>`).join("")}</div>
         <div class="steps">
           <button class="step" type="button" data-open="${prev.id}"><small>${s.prev}</small>${prev.title[lang]}</button>
           <button class="step" type="button" data-open="${next.id}"><small>${s.next}</small>${next.title[lang]}</button>
