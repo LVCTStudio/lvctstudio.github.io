@@ -209,8 +209,11 @@ const PROJECTS = [
         en: ["The ground floor houses audiovisual exhibition rooms, creative and learning workshops, the café, plant rooms and washrooms. The two upper floors add temporary exhibition rooms, auditoria, a community restaurant and offices."]
       } },
       ["maratu-nivel-1.jpg", 1190, 900, "Axonometría del primer nivel, con los usos y los recorridos", "Axonometric view of the ground floor, showing uses and circulation", true],
+      { key: [["#dcc3bb", "Talleres de creación y aprendizaje", "Creative and learning workshops"], ["#b4d8d6", "Sala de trabajo digital", "Digital workroom"], ["#ecc0cd", "Cafetería", "Café"], ["#f2ddcb", "Cocina", "Kitchen"], ["#fbecb4", "Tienda y punto de información", "Shop and information point"], ["#cfe3ef", "Baños", "Washrooms"], ["#cbd8d5", "Cuartos técnicos", "Plant rooms"], ["#e2cfe8", "Vestidores", "Changing rooms"], ["#fdefeb", "Circulación", "Circulation"]] },
       ["maratu-nivel-2.jpg", 1190, 900, "Axonometría del segundo nivel, con los usos y los recorridos", "Axonometric view of the first floor, showing uses and circulation", true],
+      { key: [["#dcc3bb", "Talleres de creación y aprendizaje", "Creative and learning workshops"], ["#dbe6dc", "Salas de exposición audiovisual", "Audiovisual exhibition rooms"], ["#e3aeae", "Auditorios", "Auditoria"], ["#fce0b6", "Sala de exposición temporal", "Temporary exhibition room"], ["#cfe3ef", "Baños", "Washrooms"], ["#fbdfe0", "Circulación", "Circulation"]] },
       ["maratu-nivel-3-panel.jpg", 1600, 1210, "Axonometría del tercer nivel, con los usos y los recorridos", "Axonometric view of the second floor, showing uses and circulation"],
+      { key: [["#b9e2dd", "Restaurante comunitario", "Community restaurant"], ["#dbe6dc", "Salas de exposición audiovisual", "Audiovisual exhibition rooms"], ["#e3aeae", "Auditorios", "Auditoria"], ["#d9d4e6", "Oficinas", "Offices"], ["#fbdfe0", "Circulación", "Circulation"]] },
       { full: true, note: {
         es: ["La estructura combina pórticos de concreto, muros estructurales y zapatas con pilotes. La fachada es una celosía de madera con vidrio que permite la ventilación cruzada."],
         en: ["The structure combines concrete frames, load-bearing walls and piled footings. The façade pairs a timber screen with glazing to allow cross-ventilation."]
