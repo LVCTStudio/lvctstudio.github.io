@@ -127,6 +127,7 @@ textarea{resize:vertical}
 footer{background:var(--burgundy);color:var(--cream)}
 footer .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 32px;padding-block:26px}
 footer p{margin-right:auto}
+footer .credit{flex:0 0 100%;margin:14px 0 18px;padding-right:max(0px,calc(100% - 78ch))}
 footer a,footer button{min-height:44px;display:flex;align-items:center}
 footer :focus-visible{outline-color:var(--cream)}
 
