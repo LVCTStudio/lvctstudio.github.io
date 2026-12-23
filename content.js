@@ -201,11 +201,11 @@ const PROJECTS = [
     },
     tools: ["AutoCAD", "Twinmotion"],
     images: [
-      ["kurandza-patio.jpg", 1280, 720, "Render del patio central", "Exterior render: central courtyard"],
-      ["kurandza-seccion.jpg", 922, 570, "Corte constructivo en perspectiva", "Perspective section showing the construction build-up"],
-      ["kurandza-pabellon.jpg", 502, 218, "Render de un pabellón con muro calado", "Exterior render: pavilion with perforated wall"],
-      ["kurandza-exterior.jpg", 502, 226, "Render del acceso entre árboles", "Exterior render: approach through the trees"],
-      ["kurandza-conjunto.jpg", 574, 453, "Vista aérea de la implantación", "Aerial view of the site layout"]
+      ["kurandza-pabellones.jpg", 2200, 1239, "Pabellones de tierra con columnas inclinadas de madera", "Earthen pavilions with raking timber columns"],
+      ["kurandza-huerta.jpg", 2200, 1239, "Patio entre pabellones, con muros calados y huerta comunitaria", "Courtyard between pavilions, with perforated walls and a community garden"],
+      ["kurandza-puente.jpg", 2200, 1233, "Puente peatonal sobre el estanque, camino al centro", "Footbridge over the pond on the approach to the centre"],
+      ["kurandza-aerea.jpg", 1135, 896, "Vista aérea de la implantación y el parque", "Aerial view of the siting and park"],
+      ["kurandza-seccion.jpg", 922, 570, "Corte constructivo en perspectiva", "Perspective section showing the construction build-up"]
     ]
   },
   {
