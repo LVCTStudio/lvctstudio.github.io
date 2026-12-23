@@ -211,6 +211,7 @@ const PROJECTS = [
       ["kurandza-torre.jpg", 2200, 1238, "Torre de agua para la comunidad, inspirada en Warka Water, de Arturo Vittori, con modificaciones propias", "Community water tower, inspired by Arturo Vittori’s Warka Water and adapted for this project"],
       ["kurandza-puente.jpg", 2200, 1233, "Puente peatonal sobre el estanque, camino al centro", "Footbridge over the pond on the approach to the centre"],
       ["kurandza-torre-esquema.png", 471, 370, "Esquema de la torre: recolección de lluvia y niebla, filtrado y llave de agua potable", "Tower diagram: rain and fog collection, filtration and drinking-water tap"],
+      ["kurandza-tanque.jpg", 1120, 736, "Tanque recolector de agua lluvia: corte del foso, la bomba y el grifo", "Rainwater storage tank: section through the pit, pump and tap"],
       ["kurandza-aerea.jpg", 1135, 896, "Vista aérea de la implantación y el parque", "Aerial view of the siting and park"],
       ["kurandza-seccion.jpg", 922, 570, "Corte constructivo en perspectiva", "Perspective section showing the construction build-up"]
     ]
