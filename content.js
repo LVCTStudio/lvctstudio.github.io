@@ -356,7 +356,7 @@ const PROJECTS = [
   },
   {
     id: "san-cristobal",
-    context: { es: "Proyecto académico, Universidad Católica de Colombia", en: "Academic project, Universidad Católica de Colombia" },
+    context: { es: "Proyecto académico, quinto semestre, Universidad Católica de Colombia", en: "Academic project, fifth semester, Universidad Católica de Colombia" },
     year: "2021",
     title: { es: "Vivienda San Cristóbal I y II", en: "San Cristóbal Housing I & II" },
     type: { es: "Vivienda colectiva", en: "Collective housing" },
@@ -375,10 +375,10 @@ const PROJECTS = [
     images: [
       ["san-cristobal-conjunto.jpg", 2200, 1228, "Vista general del conjunto, con cubiertas y balcones verdes", "General view of the scheme, with planted roofs and balconies"],
       "analysis",
-      ["san-cristobal-ocupacion.jpg", 555, 498, "Área de ocupación: 6.200 m²", "Site area: 6,200 m²", "small"],
-      ["san-cristobal-alturas.jpg", 555, 498, "Alturas, de 1 a 4 pisos", "Building heights, 1 to 4 storeys", "small"],
-      ["san-cristobal-estratos.jpg", 552, 519, "Estratos 2 y 3", "Socioeconomic strata 2 and 3", "small"],
-      ["san-cristobal-niveles.jpg", 579, 519, "Curvas de nivel, 2604 a 2607 m", "Contour lines, 2,604 to 2,607 m", "small"],
+      ["san-cristobal-manzana-ocupacion.jpg", 900, 780, "Área de ocupación: 6.200 m²", "Site area: 6,200 m²", "small"],
+      ["san-cristobal-manzana-alturas.jpg", 900, 780, "Alturas, de 1 a 4 pisos", "Building heights, 1 to 4 storeys", "small"],
+      ["san-cristobal-manzana-estratos.jpg", 900, 780, "Estratos 2 y 3", "Socioeconomic strata 2 and 3", "small"],
+      ["san-cristobal-manzana-niveles.jpg", 900, 780, "Curvas de nivel, 2604 a 2607 m", "Contour lines, 2,604 to 2,607 m", "small"],
       { swot: { es: [
         ["Ambiental", "Contaminación del río Fucha, pendiente pronunciada y nivel freático elevado.", "Cercanía a los cerros orientales y luz solar durante todo el año.", "Conexión con el río Fucha y vista a los cerros.", "Épocas de lluvia y sequía, y amenaza sísmica."],
         ["Movilidad", "Tráfico vehicular alto, y contaminación auditiva y visual.", "Vías principales amplias y transporte masivo cercano.", "Recorridos peatonales hacia los cerros y uso de la bicicleta.", "Vías con pendiente pronunciada y huecos."],
@@ -396,11 +396,39 @@ const PROJECTS = [
         en: ["The block is in San Cristóbal, in south-east Bogotá, facing the Fucha River corridor.", "The sloping ground, existing land use and lack of vegetation shaped the proposal, in which housing and public space are conceived as one."]
       } },
       "drawings",
-      ["san-cristobal-axonometria.jpg", 777, 530, "Axonometría general", "General axonometric view"],
-      ["san-cristobal-detalle.jpg", 513, 715, "Axonometría constructiva", "Axonometric construction detail"],
+      ["san-cristobal-proceso-1.jpg", 900, 540, "1. Manzana de intervención", "1. Site block", "small"],
+      ["san-cristobal-proceso-2.jpg", 900, 540, "2. Implantación de la masa", "2. Placing the mass", "small"],
+      ["san-cristobal-proceso-3.jpg", 900, 540, "3. Sustracción de la masa", "3. Carving the mass", "small"],
+      ["san-cristobal-proceso-4.jpg", 900, 540, "4. Patio y vínculo con el espacio público", "4. Courtyard and link to the public realm", "small"],
+      ["san-cristobal-implantacion.jpg", 1500, 1198, "Planteamiento general, junto a la ronda del río Fucha", "Site plan, alongside the Fucha River corridor"],
+      { full: true, note: {
+        es: ["El proyecto combina dos tipologías, el bloque y el patio. En el primer nivel están el lobby, el comercio, el coworking y el área infantil. Encima hay cuatro niveles de apartamentos y una cubierta con zonas verdes y de juego."],
+        en: ["The project combines two typologies, the slab block and the courtyard. The ground floor holds the lobby, retail, co-working space and children’s area. Above are four storeys of apartments and a rooftop with planted and play areas."]
+      } },
+      ["san-cristobal-planta-1.jpg", 1500, 635, "Planta del primer nivel", "Ground floor plan"],
+      ["san-cristobal-planta-2.jpg", 1500, 657, "Planta tipo, niveles 2 y 4", "Typical plan, levels 2 and 4"],
+      ["san-cristobal-planta-3.jpg", 1500, 622, "Planta tipo, niveles 3 y 5", "Typical plan, levels 3 and 5"],
+      ["san-cristobal-planta-cubierta.jpg", 1500, 643, "Planta de cubierta", "Roof plan"],
+      ["san-cristobal-duplex-1.jpg", 1400, 640, "Apartamento dúplex, primer nivel", "Duplex apartment, lower level"],
+      ["san-cristobal-duplex-2.jpg", 1400, 640, "Apartamento dúplex, segundo nivel", "Duplex apartment, upper level"],
+      ["san-cristobal-axonometria-panel.jpg", 1500, 1130, "Axonometría general", "General axonometric view"],
+      ["san-cristobal-axonometria-corte.jpg", 1200, 1000, "Axonometría en corte del bloque", "Sectional axonometric of the block"],
+      ["san-cristobal-axonometria-duplex.jpg", 1200, 1000, "Axonometría de los apartamentos dúplex", "Axonometric view of the duplex apartments"],
+      ["san-cristobal-corte-longitudinal.jpg", 1500, 560, "Corte longitudinal", "Longitudinal section"],
+      ["san-cristobal-corte-transversal.jpg", 1500, 560, "Corte transversal", "Cross section"],
+      ["san-cristobal-fachada-1.jpg", 1500, 330, "Fachada longitudinal", "Long elevation"],
+      ["san-cristobal-fachada-2.jpg", 1500, 330, "Fachada longitudinal opuesta", "Opposite long elevation"],
+      { full: true, note: {
+        es: ["La estructura es metálica, con columnas en H y placas de metaldeck sobre un sótano de parqueaderos. La fachada combina ladrillo prensado y barandas de vidrio."],
+        en: ["The structure is steel, with H-section columns and composite metal-deck slabs above a basement car park. The façade combines pressed brick with glass balustrades."]
+      } },
+      ["san-cristobal-estructura.jpg", 1200, 624, "Modelo de la estructura metálica", "Steel structure model"],
+      ["san-cristobal-detalle-panel.jpg", 1200, 1600, "Axonometría constructiva, de la cimentación a la cubierta", "Construction axonometric, from foundations to roof"],
+      ["san-cristobal-corte-fachada.jpg", 1500, 1590, "Corte de fachada con materiales y niveles", "Façade section with materials and levels"],
       "renders",
       ["san-cristobal-plaza.jpg", 2200, 1228, "Plaza central con fuente y comercio en el primer nivel", "Central plaza with fountain and ground-floor retail"],
-      ["san-cristobal-interior.jpg", 478, 228, "Render interior de un apartamento en dos niveles", "Interior render: duplex apartment"]
+      ["san-cristobal-apartamento-1.jpg", 1400, 670, "Interior de un apartamento en dos niveles", "Duplex apartment interior"],
+      ["san-cristobal-apartamento-2.jpg", 1400, 671, "Segundo nivel del apartamento, con vista a la ciudad", "Upper level of the apartment, overlooking the city"]
     ]
   },
   {
