@@ -213,7 +213,8 @@ const PROJECTS = [
       ["kurandza-aerea.jpg", 1135, 896, "Vista aérea de la implantación y el parque", "Aerial view of the siting and park"],
       ["kurandza-corte-m.jpg", 2312, 1215, "Corte constructivo: cubierta de paja, columnas inclinadas, muros de tierra calados y cimentación", "Construction section: thatched roof, raking columns, perforated earth walls and foundations"],
       ["kurandza-torre-esquema.png", 471, 370, "Esquema de la torre: recolección de lluvia y niebla, filtrado y llave de agua potable", "Tower diagram: rain and fog collection, filtration and drinking-water tap"],
-      ["kurandza-tanque.jpg", 1120, 736, "Tanque recolector de agua lluvia: corte del foso, la bomba y el grifo", "Rainwater storage tank: section through the pit, pump and tap"]
+      ["kurandza-tanque.jpg", 1120, 736, "Tanque recolector de agua lluvia: corte del foso, la bomba y el grifo", "Rainwater storage tank: section through the pit, pump and tap"],
+      ["kurandza-geotermia.jpg", 1395, 736, "Sistema geotérmico: captador enterrado, bomba de calor y acumulador de energía", "Geothermal system: buried ground collector, heat pump and energy storage unit"]
     ]
   },
   {
