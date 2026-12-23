@@ -214,8 +214,8 @@ const PROJECTS = [
       ["kurandza-corte-m.jpg", 2312, 1215, "Corte constructivo: cubierta de paja, columnas inclinadas, muros de tierra calados y cimentación", "Construction section: thatched roof, raking columns, perforated earth walls and foundations"],
       ["kurandza-torre-esquema.png", 471, 370, "Esquema de la torre: recolección de lluvia y niebla, filtrado y llave de agua potable", "Tower diagram: rain and fog collection, filtration and drinking-water tap"],
       ["kurandza-tanque.jpg", 1120, 736, "Tanque recolector de agua lluvia: corte del foso, la bomba y el grifo", "Rainwater storage tank: section through the pit, pump and tap"],
-      ["kurandza-geotermia.jpg", 1395, 736, "Sistema geotérmico: captador enterrado, bomba de calor y acumulador de energía", "Geothermal system: buried ground collector, heat pump and energy storage unit"],
-      ["kurandza-aerogenerador.jpg", 2200, 1238, "Energía eólica sin aspas: corte del generador y oscilación del mástil. Tecnología de la empresa española Vortex Bladeless", "Bladeless wind power: section through the generator and mast oscillation. Technology by the Spanish company Vortex Bladeless"]
+      ["kurandza-geotermia-sabana.jpg", 2200, 1161, "Sistema geotérmico: captador enterrado, bomba de calor y acumulador de energía", "Geothermal system: buried ground collector, heat pump and energy storage unit"],
+      ["kurandza-aerogenerador-sabana.jpg", 2200, 1238, "Energía eólica sin aspas: corte del generador y oscilación del mástil. Tecnología de la empresa española Vortex Bladeless", "Bladeless wind power: section through the generator and mast oscillation. Technology by the Spanish company Vortex Bladeless"]
     ]
   },
   {
