@@ -203,6 +203,7 @@ const PROJECTS = [
     images: [
       ["kurandza-pabellones.jpg", 2200, 1239, "Pabellones de tierra con columnas inclinadas de madera", "Earthen pavilions with raking timber columns"],
       ["kurandza-huerta.jpg", 2200, 1239, "Patio entre pabellones, con muros calados y huerta comunitaria", "Courtyard between pavilions, with perforated walls and a community garden"],
+      ["kurandza-torre.jpg", 2200, 1238, "Torre de agua: estructura tejida que recolecta agua para la comunidad", "Water tower: a woven structure that harvests water for the community"],
       ["kurandza-puente.jpg", 2200, 1233, "Puente peatonal sobre el estanque, camino al centro", "Footbridge over the pond on the approach to the centre"],
       ["kurandza-aerea.jpg", 1135, 896, "Vista aérea de la implantación y el parque", "Aerial view of the siting and park"],
       ["kurandza-seccion.jpg", 922, 570, "Corte constructivo en perspectiva", "Perspective section showing the construction build-up"]
