@@ -442,7 +442,7 @@ const PROJECTS = [
       ["centro-acogida-terrazas-2.jpg", 1344, 756, "Balcón del quinto nivel y terraza", "Fifth-level balcony and roof terrace", true],
       ["centro-acogida-cubierta.jpg", 1900, 1069, "Terraza con jardín", "Roof terrace and garden"],
       ["centro-acogida-parque.jpg", 1900, 1069, "Plazoleta del parque", "Park plaza"],
-      ["centro-acogida-interior.jpg", 1900, 1069, "Interior de un apartamento", "Apartment interior"]
+      ["centro-acogida-interior-2.jpg", 1344, 756, "Interior de un apartamento", "Apartment interior", true]
     ]
   },
   {
