@@ -4,8 +4,6 @@
   const sheet = $("sheet"), policy = $("policy"), form = $("form");
   let lang = startLanguage();
   let current = null;      // proyecto abierto
-  let leaving = false;     // la ficha se cierra para ir al formulario
-  let opener = null;       // botón que abrió la ficha
   let room = null;         // último dato de la sala de luz
   let lastStatus = null;   // último aviso del formulario
 
@@ -31,7 +29,7 @@
   document.addEventListener("error", (e) => {
     const figure = e.target.closest?.("figure");
     if (!figure) return;
-    if (sheet.contains(figure) || figure.matches(".draw")) return figure.remove();
+    if (sheet.contains(figure)) return figure.remove();
     figure.classList.add("pending");
     figure.innerHTML = `<span>${t().pending}</span>`;
   }, true);
@@ -47,47 +45,17 @@
   }
 
   /* ---------- Página ---------- */
+  // Los planos, cortes y axonometrías se muestran completos; los renders llenan su marco
   const DRAWING = /planta|seccion|axonometria|detalle/;
-  const status = (p) => p.context[lang].split(",")[0];
-  const where = (p) => [p.place[lang], p.year].filter(Boolean).join(", ");
-
-  // Índice: lectura rápida, con filtros
-  let filter = "todos";
-  function renderIndex() {
-    const list = listed(), s = t().sheet;
-    const cats = Object.keys(t().filters).filter((c) => c === "todos" || list.some((p) => p.cat.includes(c)));
-    if (!cats.includes(filter)) filter = "todos";
-    $("filters").setAttribute("aria-label", t().filterLabel);
-    $("filters").innerHTML = cats.map((c) => `<button type="button" data-filter="${c}" aria-pressed="${c === filter}">${t().filters[c]}</button>`).join("");
-    $("rows").innerHTML = list.filter((p) => filter === "todos" || p.cat.includes(filter)).map((p) => `<li>
-      <figure>${img(p.images[0], false)}</figure>
-      <div><button type="button" data-open="${p.id}">${p.title[lang]}</button><p>${p.type[lang]}. ${where(p)}</p></div>
-      <dl><div><dt>${s.role}</dt><dd>${p.role[lang]}</dd></div>${p.tools.length ? `<div><dt>${s.tools}</dt><dd>${p.tools.join(", ")}</dd></div>` : ""}<div><dt>${s.state}</dt><dd>${status(p)}</dd></div></dl></li>`).join("");
+  const say = (p) => `<div class="say"><h3><button type="button" data-open="${p.id}">${p.title[lang]}</button></h3>
+      <p class="meta">${p.type[lang]}. ${[p.place[lang], p.year].filter(Boolean).join(", ")}<br>${p.context[lang].split(",")[0]}</p>
+      <p>${p.summary[lang]}</p><span class="more" aria-hidden="true">${t().open}</span></div>`;
+  function row(p, i) {
+    const [main, ...extra] = (p.show || [0]).map((n) => p.images[n]);
+    return `<article class="card row ${i ? "" : "lead"}"><figure class="main">${img(main, i > 0)}</figure>${say(p)}
+      <div class="extra">${extra.map((x) => `<figure class="${DRAWING.test(x[0]) ? "draw" : ""}">${img(x)}</figure>`).join("")}</div></article>`;
   }
-  // Una sala por proyecto: el render es la pantalla y el dibujo, luz sobre el concreto
-  function renderLevels(shown) {
-    document.querySelectorAll(".level[data-level]").forEach((el) => {
-      const n = +el.dataset.level, p = shown[n];
-      if (n > 3 || !p) return;
-      el.querySelectorAll(".shot,.say").forEach((x) => x.remove());
-      const d = p.images[p.drawing];
-      el.insertAdjacentHTML("beforeend", `<figure class="shot">${img(p.images[0])}<button type="button" data-open="${p.id}" tabindex="-1" aria-hidden="true"></button></figure>
-      <div class="say"><h3><button type="button" data-open="${p.id}">${p.title[lang]}</button></h3>
-        <p class="meta">${p.type[lang]}. ${where(p)}<br>${status(p)}</p>
-        <p>${p.summary[lang]}</p>
-        <p class="acts"><button type="button" data-open="${p.id}">${t().open}</button> <button type="button" data-like="${p.id}">${t().askLike}</button></p>
-        ${d ? `<figure class="draw">${img(d)}</figure>` : ""}</div>`);
-    });
-  }
-  // Fauna colombiana: colibrí, mariposa morpho y cóndor de los Andes
-  const FAUNA = {
-    0: `<svg class="fauna colibri" viewBox="0 0 120 84" aria-hidden="true"><defs><linearGradient id="co" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9fd8b4"/><stop offset=".5" stop-color="#2f8d74"/><stop offset="1" stop-color="#1c4c5e"/></linearGradient></defs><path d="M2 30 L31 33 Q34 24 43 25 Q52 27 55 36 Q66 44 76 56 L104 80 L88 74 L92 83 L70 66 Q50 62 42 48 Q36 41 31 36Z" fill="url(#co)"/><path d="M36 36 Q44 42 45 50 Q38 46 35 38Z" fill="#c8375a"/><circle cx="40" cy="31" r="1.7" fill="#0c1116"/><path class="w" d="M54 40 Q62 12 92 2 Q88 28 66 48Z" fill="#cfe6e2" fill-opacity=".62"/></svg>`,
-    4: `<svg class="fauna morpho" viewBox="0 0 100 80" aria-hidden="true"><defs><linearGradient id="mo" x1="0" x2="1"><stop stop-color="#2c63c8"/><stop offset="1" stop-color="#8fd0f5"/></linearGradient></defs><g class="l"><path d="M49 38 Q34 6 8 5 Q-2 18 14 36 Q22 42 48 42Z M48 43 Q22 42 18 58 Q22 76 34 74 Q44 66 49 46Z" fill="url(#mo)" stroke="#141a2c" stroke-width="3.5"/></g><g class="r"><path d="M51 38 Q66 6 92 5 Q102 18 86 36 Q78 42 52 42Z M52 43 Q78 42 82 58 Q78 76 66 74 Q56 66 51 46Z" fill="url(#mo)" stroke="#141a2c" stroke-width="3.5"/></g><path d="M50 28 V60" stroke="#141a2c" stroke-width="4" stroke-linecap="round"/></svg>`,
-    5: `<svg class="fauna condor" viewBox="0 0 220 62" aria-hidden="true"><path d="M110 26 Q92 15 64 18 Q36 20 20 12 L2 6 L16 15 L0 14 L15 21 L1 23 L18 27 L6 32 L24 33 L16 39 L34 37 Q62 40 92 37 L98 40 L94 55 L110 50 L126 55 L122 40 L128 37 Q158 40 186 37 L204 39 L196 33 L214 32 L202 27 L219 23 L205 21 L220 14 L204 15 L218 6 L200 12 Q184 20 156 18 Q128 15 110 26Z" fill="#231f33"/><path d="M103 23 Q110 17 117 23 L115 28 L105 28Z" fill="#efe6e4"/><circle cx="110" cy="19" r="4.2" fill="#4a2f3c"/><path d="M58 24 Q74 22 94 29 L92 32 Q74 28 58 29Z M162 24 Q146 22 126 29 L128 32 Q146 28 162 29Z" fill="#d9d2d8" fill-opacity=".85"/></svg>`
-  };
-  document.querySelectorAll(".level").forEach((el) => el.insertAdjacentHTML("beforeend", FAUNA[el.dataset.level] || ""));
-  const small = (p) => `<li class="card"><figure>${img(p.images[0])}</figure><h3><button type="button" data-open="${p.id}">${p.title[lang]}</button></h3>
-      <p class="meta">${p.type[lang]}. ${where(p)}<br>${status(p)}</p><p>${p.summary[lang]}</p></li>`;
+  const small = (p) => `<li class="card"><figure class="main">${img(p.images[0])}</figure>${say(p)}</li>`;
 
   function render() {
     document.documentElement.lang = lang;
@@ -100,17 +68,15 @@
     $("room").setAttribute("aria-label", t().roomAlt);
 
     const shown = listed().filter((p) => !p.progress);
-    renderIndex();
-    renderLevels(shown);
-    $("treads").innerHTML = shown.slice(0, 4).map((p, i) => `<li><a href="#nivel-${i + 1}"><b>${(p.short || p.title)[lang]}</b><small>${p.type[lang]}</small></a></li>`).join("");
+    $("projects").innerHTML = shown.map(row).join("");
+    $("treads").innerHTML = shown.slice(0, 4).map((p) => `<li><button type="button" data-open="${p.id}"><b>${(p.short || p.title)[lang]}</b><small>${p.type[lang]}</small></button></li>`).join("");
     document.dispatchEvent(new Event("projects:shown"));
     const ongoing = listed().filter((p) => p.progress);
-    $("more").hidden = !ongoing.length;
+    $("ongoing").hidden = $("ongoing-title").hidden = !ongoing.length;
     $("ongoing").innerHTML = ongoing.map(small).join("");
-    $("cv").href = `assets/Laura-Camargo-CV-${lang}.pdf`;
 
     $("bio").innerHTML = t().bio.map((x) => `<p>${x}</p>`).join("");
-    $("services").innerHTML = SERVICES.map((s) => `<div><dt>${s[lang][0]}</dt><dd>${s[lang][1]}</dd><dd class="get">${s[lang][2]}</dd></div>`).join("");
+    $("services").innerHTML = SERVICES.map((s) => `<div><dt>${s[lang][0]}</dt><dd>${s[lang][1]}</dd></div>`).join("");
     const rows = (list) => list.map((r) => `<li><span>${r[lang][0]}</span><div><strong>${r[lang][1]}</strong><span>${r[lang][2]}</span></div></li>`).join("");
     $("experience").innerHTML = rows(EXPERIENCE);
     $("education").innerHTML = rows(EDUCATION);
@@ -145,29 +111,18 @@
     const p = list[i], s = t().sheet;
     const prev = list[(i - 1 + list.length) % list.length];
     const next = list[(i + 1) % list.length];
-    const facts = [[s.type, p.type[lang]], [s.state, p.context[lang]], [s.place, p.place[lang]], [s.year, p.year], [s.role, p.role[lang]], [s.tools, p.tools.join(", ")]].filter(([, v]) => v);
-    const cap = (x) => (lang === "es" ? x[3] : x[4]);
-    const fig = (x, lazy = true) => `<figure style="--r:${(x[1] / x[2]).toFixed(3)}">${img(x, lazy)}<figcaption>${cap(x)}</figcaption></figure>`;
-    const pairs = (p.compare || []).map(([a, b]) => [p.images[a], p.images[b]]);
-    const free = p.images.slice(1).filter((x) => !pairs.flat().includes(x));
-    const isPlan = (x) => /planta/.test(x[0]), isDetail = (x) => DRAWING.test(x[0]) && !isPlan(x);
-    const pair = ([a, b]) => `<figure class="pair" style="--r:${(a[1] / a[2]).toFixed(3)}"><div>${img(b)}${img(a)}<input type="range" min="0" max="100" value="50" aria-label="${s.drag}"><i>${s.before}</i><i>${s.after}</i></div><figcaption>${cap(a)}. ${cap(b)}</figcaption></figure>`;
-    const part = (id, title, body) => body && `<section id="part-${id}"><h3>${title}</h3>${body}</section>`;
-    const gallery = (list, more = "") => (list.length || more) && `<div class="gallery">${more}${list.map((x) => fig(x)).join("")}</div>`;
-    const parts = [
-      ["concept", s.concept, `<div class="prose">${p.text[lang].map((x) => `<p>${x}</p>`).join("")}</div>${gallery(free.filter((x) => !DRAWING.test(x[0]))) || ""}`],
-      ["drawings", s.drawings, gallery(free.filter(isPlan), pairs.map(pair).join(""))],
-      ["detail", s.detail, gallery(free.filter(isDetail))],
-      ["data", s.data, `<dl class="facts">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>`]
-    ].filter(([, , body]) => body);
+    const facts = [[s.type, p.type[lang]], [s.context, p.context[lang]], [s.place, p.place[lang]], [s.year, p.year], [s.role, p.role[lang]], [s.tools, p.tools.join(", ")]].filter(([, v]) => v);
+    const [cover, ...rest] = p.images;
+    const caption = (x) => `<figcaption>${lang === "es" ? x[3] : x[4]}</figcaption>`;
     sheet.innerHTML = `
-      <div class="sheet-top"><nav>${parts.map(([id, title]) => `<button type="button" class="text" data-part="${id}">${title}</button>`).join("")}</nav><button class="close" type="button" data-close>${s.close}</button></div>
+      <div class="sheet-top"><button class="close" type="button" data-close>${s.close}</button></div>
       <div class="sheet-body">
         <h2 id="sheet-title">${p.title[lang]}</h2>
         <p class="sum">${p.summary[lang]}</p>
-        ${p.images[0] ? fig(p.images[0], false) : ""}
-        ${parts.map((x) => part(...x)).join("")}
-        <p class="actions"><button class="btn" type="button" data-like="${p.id}">${t().askLike}</button></p>
+        ${cover ? `<figure>${img(cover, false)}${caption(cover)}</figure>` : ""}
+        <dl class="facts">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>
+        <div class="prose">${p.text[lang].map((x) => `<p>${x}</p>`).join("")}</div>
+        <div class="gallery">${rest.map((x) => `<figure style="--r:${(x[1] / x[2]).toFixed(3)}">${img(x)}${caption(x)}</figure>`).join("")}</div>
         <div class="steps">
           <button class="step" type="button" data-open="${prev.id}"><small>${s.prev}</small>${prev.title[lang]}</button>
           <button class="step" type="button" data-open="${next.id}"><small>${s.next}</small>${next.title[lang]}</button>
@@ -186,9 +141,8 @@
   sheet.addEventListener("close", () => {
     const id = current;
     current = null;
-    history.replaceState(null, "", location.pathname + location.search);
-    if (leaving) { leaving = false; return; }
-    (opener?.isConnected ? opener : document.querySelector(`main [data-open="${id}"]`))?.focus({ preventScroll: true });
+    history.replaceState(null, "", "#proyectos");
+    document.querySelector(`main [data-open="${id}"]`)?.focus({ preventScroll: true });
   });
   sheet.addEventListener("keydown", (e) => {
     const step = { ArrowLeft: 0, ArrowRight: 1 }[e.key];
@@ -204,33 +158,9 @@
 
   document.addEventListener("click", (e) => {
     const open = e.target.closest("[data-open]");
-    if (open) {
-      if (!sheet.contains(open)) opener = open;
-      openProject(open.dataset.open);
-    }
+    if (open) openProject(open.dataset.open);
     else if (e.target.closest("[data-privacy]")) openPolicy();
-    else if (e.target.closest("[data-filter]")) {
-      filter = e.target.closest("[data-filter]").dataset.filter;
-      renderIndex();
-      document.querySelector(`[data-filter="${filter}"]`).focus({ preventScroll: true });
-    } else if (e.target.closest("[data-part]")) $(`part-${e.target.closest("[data-part]").dataset.part}`).scrollIntoView({ behavior: "smooth" });
-    else if (e.target.closest("[data-like]")) {
-      const p = PROJECTS.find((x) => x.id === e.target.closest("[data-like]").dataset.like);
-      if (sheet.open) { leaving = true; sheet.close(); }
-      ask(p.cat.includes("mobiliario") ? 2 : p.cat.includes("interiorismo") ? 1 : 0, t().askLikeText(p.title[lang]));
-    } else if (e.target.closest("[data-ask]")) ask(+e.target.closest("[data-ask]").dataset.ask);
     else if (e.target.closest("[data-close]") || e.target === sheet || e.target === policy) e.target.closest("dialog").close();
-  });
-
-  // Lleva al formulario con el motivo ya elegido
-  function ask(type, text) {
-    $("f-type").selectedIndex = type;
-    if (text && !$("f-message").value.trim()) $("f-message").value = text;
-    form.scrollIntoView({ block: "center" });
-    $("f-name").focus({ preventScroll: true });
-  }
-  sheet.addEventListener("input", (e) => {
-    if (e.target.matches(".pair input")) e.target.parentElement.style.setProperty("--cut", `${e.target.value}%`);
   });
 
   // Cada proyecto tiene enlace propio, por ejemplo tudominio.com/#maratu

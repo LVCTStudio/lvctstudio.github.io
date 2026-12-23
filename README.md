@@ -9,13 +9,9 @@ Abre `index.html` con doble clic para verlo. No necesita instalación. La portad
 | Textos, proyectos, fechas, enlaces, política | `content.js` |
 | Colores y tamaños | `styles.css` |
 | Imágenes | carpeta `assets/` |
-| Render de la portada | `assets/escena-*.jpg` y `nubes.jpg` |
-| Salas del corte | `assets/nivel-d*.jpg` (computador) y `nivel-m*.jpg` (celular): 0 a 3 proyectos, 4 Estudio, 5 laguna. Los `-p` son la sala con solo la luz del proyecto |
+| Render de la portada | `assets/escena-*.jpg` (luz ambiente, 12 posiciones del sol y noche; `-s` es la versión para celular) y `nubes.jpg` |
 | Colores del cielo según la hora | la lista `KEYS` en `light.js` |
-| Filtros, dibujo de la sala y pares antes/después | `cat`, `drawing` y `compare` en `content.js` |
-| Hoja de vida | `assets/Laura-Camargo-CV-es.pdf` y `-en.pdf`; sale de los datos de `content.js`, se regenera cuando cambian |
-| Agua que baja entre niveles | `corte.js` |
-| Nombre de cada grada | `short` en `content.js` |
+| Nombre de cada grada e imágenes visibles de un proyecto | `short` y `show` en `content.js` |
 | Comportamiento | `script.js` y `light.js` (no hace falta tocarlos) |
 
 ## Antes de publicar
@@ -47,7 +43,7 @@ Copia un bloque de `PROJECTS` en `content.js`. Cada imagen se escribe así:
 
     ["archivo.jpg", ancho, alto, "pie en español", "pie en inglés"]
 
-La primera es la portada. Los cuatro primeros proyectos tienen sala propia; si cambias la imagen principal de uno, su sala se debe volver a renderizar. Con `progress: true` el proyecto aparece en «En desarrollo».
+La primera es la portada. `show` elige cuáles se ven en la página: la primera grande y las demás de apoyo. Los cuatro primeros proyectos aparecen en las gradas de la portada. Con `progress: true` el proyecto aparece en «En desarrollo».
 Usa JPG de unos 1600 px de ancho.
 
 ## Fuentes

@@ -48,14 +48,6 @@ const TEXT = {
     roomPlay: "Ver pasar el día",
     roomState: (time, alt, hour) => `${time}, hora solar. ${alt > 0 ? `Sol a ${alt}° de altura` : hour < 12 ? "El sol aún no sale" : "El sol ya se ocultó"}`,
     workTitle: "Proyectos",
-    workLead: "Elige uno para ver su ficha, o sigue bajando para recorrerlos nivel por nivel.",
-    filters: { todos: "Todos", arquitectura: "Arquitectura", residencial: "Residencial", institucional: "Institucional", interiorismo: "Interiorismo", sostenibilidad: "Sostenibilidad", mobiliario: "Mobiliario" },
-    filterLabel: "Filtrar proyectos",
-    cv: "Hoja de vida (PDF)",
-    askProject: "Consulta de proyecto",
-    askJob: "Entrevista o vacante",
-    askLike: "Quiero un proyecto así",
-    askLikeText: (name) => `Me gustó el proyecto ${name} y quiero algo parecido. `,
     open: "Ver proyecto",
     ongoingTitle: "En desarrollo",
     pending: "Render en preparación",
@@ -81,7 +73,7 @@ const TEXT = {
       name: "Nombre",
       email: "Correo electrónico",
       type: "¿Qué necesitas?",
-      types: ["Diseño arquitectónico", "Diseño interior", "Mobiliario a medida", "Modelado BIM o renders", "Otro", "Entrevista o vacante"],
+      types: ["Diseño arquitectónico", "Diseño interior", "Mobiliario a medida", "Modelado BIM o renders", "Otro"],
       place: "Ciudad (opcional)",
       message: "Cuéntame del proyecto",
       hint: "Tipo de espacio, medidas aproximadas y fecha en que lo necesitas.",
@@ -98,7 +90,7 @@ const TEXT = {
       failed: "No se pudo enviar. Tu texto sigue aquí: inténtalo de nuevo o escribe a",
       subject: "Consulta de proyecto"
     },
-    sheet: { close: "Cerrar", concept: "Concepto", drawings: "Planimetría", detail: "Detalle y sistema", data: "Ficha técnica", state: "Estado", before: "Antes", after: "Después", drag: "Mueve para comparar antes y después", context: "Contexto", place: "Lugar", year: "Año", type: "Tipo", role: "Mi trabajo", tools: "Herramientas", prev: "Anterior", next: "Siguiente" },
+    sheet: { close: "Cerrar", context: "Contexto", place: "Lugar", year: "Año", type: "Tipo", role: "Mi trabajo", tools: "Herramientas", prev: "Anterior", next: "Siguiente" },
     privacy: "Política de privacidad",
     top: "Volver arriba"
   },
@@ -118,14 +110,6 @@ const TEXT = {
     roomPlay: "Watch the day unfold",
     roomState: (time, alt, hour) => `${time} solar time. ${alt > 0 ? `Sun ${alt}° above the horizon` : hour < 12 ? "Before sunrise" : "After sunset"}`,
     workTitle: "Projects",
-    workLead: "Select one to open its project sheet, or keep scrolling to walk through them level by level.",
-    filters: { todos: "All", arquitectura: "Architecture", residencial: "Residential", institucional: "Institutional", interiorismo: "Interiors", sostenibilidad: "Sustainability", mobiliario: "Furniture" },
-    filterLabel: "Filter projects",
-    cv: "Curriculum vitae (PDF)",
-    askProject: "Project enquiry",
-    askJob: "Interview or vacancy",
-    askLike: "I want a project like this",
-    askLikeText: (name) => `I was drawn to the ${name} project and have something similar in mind. `,
     open: "View project",
     ongoingTitle: "In progress",
     pending: "Render forthcoming",
@@ -151,7 +135,7 @@ const TEXT = {
       name: "Name",
       email: "Email address",
       type: "Service required",
-      types: ["Architectural design", "Interior design", "Bespoke furniture", "BIM modelling or visualisation", "Other", "Interview or vacancy"],
+      types: ["Architectural design", "Interior design", "Bespoke furniture", "BIM modelling or visualisation", "Other"],
       place: "Project location (optional)",
       message: "Project brief",
       hint: "Type of space, approximate floor area and intended timeline.",
@@ -168,7 +152,7 @@ const TEXT = {
       failed: "Your enquiry could not be sent. Your text has been kept, so please try again or write to",
       subject: "Project enquiry"
     },
-    sheet: { close: "Close", concept: "Concept", drawings: "Drawings", detail: "Detail and systems", data: "Project data", state: "Status", before: "Existing", after: "Proposed", drag: "Drag to compare existing and proposed", context: "Context", place: "Location", year: "Year", type: "Typology", role: "Scope of work", tools: "Software", prev: "Previous", next: "Next" },
+    sheet: { close: "Close", context: "Context", place: "Location", year: "Year", type: "Typology", role: "Scope of work", tools: "Software", prev: "Previous", next: "Next" },
     privacy: "Privacy policy",
     top: "Back to top"
   }
@@ -183,8 +167,7 @@ const PROJECTS = [
   {
     id: "maratu",
     short: { es: "Maratú", en: "Maratú" },   // nombre en la grada de la portada
-    cat: ["arquitectura", "institucional", "sostenibilidad"],   // filtros
-    drawing: 4,   // dibujo que se ve en su sala
+    show: [0, 2, 4],   // imágenes en la página: principal y apoyos (0 = la primera)
     context: { es: "Proyecto académico, Universidad Católica de Colombia", en: "Academic project, Universidad Católica de Colombia" },
     year: "2023",
     title: { es: "Centro de Artes Digitales Maratú", en: "Maratú Digital Arts Centre" },
@@ -211,9 +194,7 @@ const PROJECTS = [
   {
     id: "pedrosillo",
     short: { es: "Pedrosillo", en: "Pedrosillo" },   // nombre en la grada de la portada
-    cat: ["residencial", "interiorismo", "sostenibilidad"],   // filtros
-    drawing: 4,   // dibujo que se ve en su sala
-    compare: [[1, 2], [3, 4]],   // pares antes y después
+    show: [0, 4],   // imágenes en la página: principal y apoyos (0 = la primera)
     context: { es: "Proyecto académico, prácticas en LNG Arquitectos", en: "Academic project, internship at LNG Arquitectos" },
     year: "2022",
     title: { es: "Diseño Interior Pedrosillo", en: "Pedrosillo House Refurbishment" },
@@ -240,8 +221,7 @@ const PROJECTS = [
   {
     id: "kurandza",
     short: { es: "Kurandza", en: "Kurandza" },   // nombre en la grada de la portada
-    cat: ["arquitectura", "institucional", "sostenibilidad"],   // filtros
-    drawing: 1,   // dibujo que se ve en su sala
+    show: [0, 1],   // imágenes en la página: principal y apoyos (0 = la primera)
     context: { es: "Proyecto académico, octavo semestre, Universidad Católica de Colombia", en: "Academic project, eighth semester, Universidad Católica de Colombia" },
     year: "2022",
     title: { es: "Centro de Aprendizaje Kurandza", en: "Kurandza Learning Centre" },
@@ -268,8 +248,7 @@ const PROJECTS = [
   {
     id: "san-cristobal",
     short: { es: "San Cristóbal", en: "San Cristóbal" },   // nombre en la grada de la portada
-    cat: ["arquitectura", "residencial"],   // filtros
-    drawing: 3,   // dibujo que se ve en su sala
+    show: [0, 3],   // imágenes en la página: principal y apoyos (0 = la primera)
     context: { es: "Proyecto académico, Universidad Católica de Colombia", en: "Academic project, Universidad Católica de Colombia" },
     year: "2021",
     title: { es: "Vivienda San Cristóbal I y II", en: "San Cristóbal Housing I & II" },
@@ -295,7 +274,6 @@ const PROJECTS = [
   },
   {
     id: "casa-eclectica",
-    cat: ["arquitectura", "residencial"],
     progress: true,
     context: { es: "Proyecto propio", en: "Independent project" },
     year: "2026",
@@ -320,7 +298,6 @@ const PROJECTS = [
   },
   {
     id: "mobiliario",
-    cat: ["mobiliario"],
     progress: true,
     context: { es: "Proyecto propio", en: "Independent project" },
     year: "2026",
@@ -345,7 +322,6 @@ const PROJECTS = [
   },
   {
     id: "cafeteria",
-    cat: ["interiorismo", "mobiliario"],
     progress: true,
     context: { es: "Proyecto propio", en: "Independent project" },
     year: "2026",
@@ -370,7 +346,6 @@ const PROJECTS = [
   },
   {
     id: "torre",
-    cat: ["arquitectura", "residencial"],
     progress: true,
     context: { es: "Proyecto propio", en: "Independent project" },
     year: "2026",
@@ -395,7 +370,6 @@ const PROJECTS = [
   },
   {
     id: "valquiria",
-    cat: ["arquitectura"],
     progress: true,
     context: { es: "Proyecto propio", en: "Independent project" },
     year: "2026",
@@ -420,7 +394,6 @@ const PROJECTS = [
   },
   {
     id: "museo-colonial",
-    cat: ["institucional", "sostenibilidad"],
     progress: true,
     context: { es: "Proyecto académico, máster MIRDIA", en: "Academic project, MIRDIA master’s" },
     year: "2026–2027",
@@ -446,10 +419,10 @@ const PROJECTS = [
 ];
 
 const SERVICES = [
-  { es: ["Arquitectura sostenible y bioclimática", "Proyectos pensados desde el clima, la luz natural y el confort pasivo.", "Recibes: anteproyecto con plantas, cortes, fachadas y modelo BIM."], en: ["Sustainable and bioclimatic architecture", "Design driven by climate, daylight and passive environmental strategies.", "You receive: schematic design with plans, sections, elevations and a BIM model."] },
-  { es: ["Diseño interior", "Redistribución, materiales e iluminación para vivir mejor lo que ya existe.", "Recibes: nueva distribución, propuesta de materiales y luz, y renders."], en: ["Interior design", "Spatial reconfiguration, material selection and lighting design that realise the potential of existing spaces.", "You receive: revised layout, materials and lighting proposal, and renders."] },
-  { es: ["Mobiliario a medida", "Del concepto a los planos de despiece, la carpintería y los materiales para fabricar.", "Recibes: planos de despiece, especificación de materiales y render de la pieza."], en: ["Bespoke furniture", "From concept design to cutting lists, joinery drawings and material specifications for fabrication.", "You receive: cutting lists, material specifications and a render of the piece."] },
-  { es: ["BIM y visualización", "Modelos, planimetría ejecutiva, renders y recorridos virtuales.", "Recibes: modelo BIM, planos, imágenes y recorrido, según el alcance."], en: ["BIM and visualisation", "BIM models, construction drawings, photorealistic renders and virtual walkthroughs.", "You receive: BIM model, drawings, images and walkthrough, according to scope."] }
+  { es: ["Arquitectura sostenible y bioclimática", "Proyectos pensados desde el clima, la luz natural y el confort pasivo."], en: ["Sustainable and bioclimatic architecture", "Design driven by climate, daylight and passive environmental strategies."] },
+  { es: ["Diseño interior", "Redistribución, materiales e iluminación para vivir mejor lo que ya existe."], en: ["Interior design", "Spatial reconfiguration, material selection and lighting design that realise the potential of existing spaces."] },
+  { es: ["Mobiliario a medida", "Del concepto a los planos de despiece, la carpintería y los materiales para fabricar."], en: ["Bespoke furniture", "From concept design to cutting lists, joinery drawings and material specifications for fabrication."] },
+  { es: ["BIM y visualización", "Modelos, planimetría ejecutiva, renders y recorridos virtuales."], en: ["BIM and visualisation", "BIM models, construction drawings, photorealistic renders and virtual walkthroughs."] }
 ];
 
 /* [fechas, título, detalle] */

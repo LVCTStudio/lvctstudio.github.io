@@ -23,12 +23,12 @@
   /* ---------- Encuadre: lo comparten el dibujo y los rótulos de las gradas ---------- */
   const EYE = 2.3, NEAR = 3.6, SHIFT = 0.045;
   const STEP = { rise: 0.36, tread: 0.72, first: 3.3, half: [2.45, 2.2, 1.95, 1.7] };
-  const LAKE = 84;   // alto del corte del lago, en px
+  const PLATE = [-0.36, 0.42, -0.36, 0.32];
   function framing() { /*F*/
     const w = canvas.clientWidth, h = canvas.clientHeight, wide = w / h > 1.05 && w > 680;
-    if (wide) { const z = Math.max(0.90, 0.60 * h / w * 1.9); return { w, h, cx: Math.min(0.70, 1 - (0.40 * h / z + 14) / w), cy: 0.50 + LAKE * 0.45 / h, z }; }
+    if (wide) { const z = Math.max(0.90, 0.60 * h / w * 1.9); return { w, h, cx: Math.min(0.70, 1 - (0.40 * h / z + 14) / w), cy: 0.525, z }; }
     const z = 0.80 * h / w;                       // el podio llena el ancho
-    return { w, h, cx: 0.5 - 0.022 / z * h / w, cy: Math.max(0.36, (0.36 * h / z + LAKE + 62) / h), z };
+    return { w, h, cx: 0.5 - 0.022 / z * h / w, cy: Math.max(0.36, (0.36 * h / z + 96) / h), z };
   }
   function place() {
     const f = framing(), k = f.h / f.z;
@@ -53,9 +53,9 @@
     [8.5,  "fbebdc", "dfe0ec", "a9c4e2", "dcdbe8", "fff0dc", "fffaf4", "bdb6dc", "a3bfd6", 0, 1],
     [12.0, "f3f3f0", "c9e1ea", "86b8d8", "dfe6ee", "fffaf0", "ffffff", "b8c0de", "86b4ca", 0, 1],
     [15.5, "fbeedd", "d9dfec", "9dbbe0", "dedae6", "ffe9c8", "fff6ea", "bdb3d8", "9ab6d0", 0, 1],
-    [17.2, "fbdcbd", "e6cdd2", "b9c0dc", "cfc8d6", "ffcf9c", "ffe9d2", "a9a3c6", "a3a9c4", 0, 1],
-    [17.7, "f7c4a4", "d9b0bf", "a9a9d2", "b9aec8", "ffb07c", "f7ccb4", "9489b6", "9b94b8", .1, .55],
-    [18.2, "a9748c", "705f94", "474a88", "7a70a0", "ff9a68", "c3939f", "585590", "565484", .55, .1],
+    [17.2, "ffd2a4", "f6c3bf", "cdbfe6", "d9bccb", "ffb878", "ffd9b4", "a98fc4", "b79cc0", 0, .95],
+    [17.7, "ffc09c", "eeb0c0", "b9a8dc", "c9a5c4", "ffa56c", "ffc6a8", "a386c0", "b592be", .1, .5],
+    [18.2, "c07496", "84609f", "544a98", "8a70a8", "ff9a68", "d995a8", "66559c", "64528f", .55, .1],
     [19.0, "8a6cae", "564b97", "2e2c6a", "5a5296", "000000", "8f7dbd", "46407f", "3a3778", .92, 0],
     [20.5, "4b4488", "2c2b66", "171a45", "3f3f7a", "000000", "6a64a6", "2f2e65", "22275a", 1, 0],
     [22.0, "3d3a7a", "242559", "12153a", "383a72", "000000", "5b589a", "282959", "1b204e", 1, 0]
@@ -71,7 +71,7 @@
   const VERT = "attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}";
   const FRAG = `
 precision highp float;
-uniform vec2 R,C; uniform float Z,T,H,N,E; uniform vec3 K[8]; uniform vec4 W[4]; uniform vec4 F;
+uniform vec2 R,C; uniform float Z,T,H,N,E; uniform vec3 K[8]; uniform vec4 W[4]; uniform vec2 M;
 uniform sampler2D A,S0,S1,S2,S3,L,Q,G;
 #define P(c) pow(c,vec3(2.2))
 float gr(vec2 p){return texture2D(G,p).r;}
@@ -137,7 +137,7 @@ vec3 escena(vec2 u,float ref){
   return c;
 }
 void main(){
-  vec2 u=(gl_FragCoord.xy-C*R)/R.y*Z; vec3 c;
+  vec2 u=(gl_FragCoord.xy-C*R)/R.y*Z; u.x+=M.x*.0; vec3 c;
   if(u.y>=0.) c=escena(u,0.);
   else {
     float dist=2.3/(-u.y); vec2 p=vec2((u.x+.045)*dist,dist);
@@ -159,17 +159,6 @@ void main(){
   /* halo de la esfera encendida y una nube que cruza por delante */
   c+=vec3(1.,.55,.38)*N*.20*exp(-length(u-vec2(.247,.197))*13.);
   nube(c,u,vec2(-.205+.02*sin(T*.022+4.),-.018),.27,0.,.95,.62);
-  /* el lago en corte: lámina de agua, fondo y la caída hacia el edificio */
-  float py=gl_FragCoord.y/R.y, px=gl_FragCoord.x/R.x;
-  if(py<F.x){
-    float v=py/F.x, ray=gr(vec2(px*1.3+v*.10+T*.004,.3))*gr(vec2(px*3.1-v*.16-T*.006,.7));
-    vec3 a=mix(P(vec3(.106,.114,.161)),mix(K[7],K[6],.25)*.80,smoothstep(.0,.95,v)); a+=K[5]*ray*.55*v*v*(1.-N*.5);
-    float x=(px-F.y)/F.z, e=smoothstep(1.15,.55,abs(x)+(gr(vec2(x*.3,v*.2+T*.09))-.5)*.5);
-    float q=gr(vec2(x*.34+.6,-v*.05-T*.11))*.55+gr(vec2(x*.95,-v*.09-T*.19))*.45;
-    a=mix(a,mix(K[7],P(vec3(.92,.95,1.)),smoothstep(.45,.75,q)),e*smoothstep(1.,.45,v)*.72);
-    a+=K[5]*.65*smoothstep(.035,0.,1.-v);
-    c=mix(c,a,smoothstep(F.x,F.x-1.5/R.y,py));
-  }
   c=c/(1.+max(c-.85,0.)*.7);
   c=pow(max(c,0.),vec3(1./2.2));
   c+=(fract(52.98*fract(dot(gl_FragCoord.xy,vec2(.0671,.00584))))-.5)*.010;
@@ -197,7 +186,7 @@ void main(){
     gl.enableVertexAttribArray(loc);
     gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
     const U = (n) => gl.getUniformLocation(program, n);
-    const u = Object.fromEntries(["R", "C", "Z", "T", "H", "N", "E", "F", "K", "W"].map((n) => [n, U(n)]));
+    const u = Object.fromEntries(["R", "C", "Z", "T", "H", "N", "E", "M", "K", "W"].map((n) => [n, U(n)]));
     gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
     gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE);
     ["A", "S0", "S1", "S2", "S3", "L", "Q"].forEach((name, i) => {
@@ -240,8 +229,6 @@ void main(){
       gl.uniform2f(u.R, cw, ch);
       gl.uniform2f(u.C, f.cx, f.cy);
       gl.uniform1f(u.Z, f.z);
-      const wide = matchMedia("(min-width:1000px), (min-width:860px) and (min-aspect-ratio:6/5)").matches;
-      gl.uniform4f(u.F, LAKE / f.h, wide ? 0.3592 : 0.9015, wide ? 0.0509 : 0.0503, 0);
       gl.uniform1f(u.T, time);
       gl.uniform1f(u.H, shown);
       gl.uniform1f(u.N, m[9]);
