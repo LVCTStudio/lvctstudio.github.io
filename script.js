@@ -90,6 +90,12 @@
     const next = list[(i + 1) % list.length];
     const facts = [[s.type, p.type[lang]], [s.context, p.context[lang]], [s.place, p.place[lang]], [s.year, p.year], [s.role, p.role[lang]], [s.team, p.team?.[lang]], [s.tools, p.tools.join(", ")]].filter(([, v]) => v);
     const [cover, ...rest] = p.images;
+    // Análisis, planimetría y renders: cada texto suelto en images abre una parte
+    const groups = [];
+    rest.forEach((x) => {
+      if (typeof x === "string") groups.push({ name: x, items: [] });
+      else { if (!groups.length) groups.push({ items: [] }); groups.at(-1).items.push(x); }
+    });
     const caption = (x) => `<figcaption>${lang === "es" ? x[3] : x[4]}</figcaption>`;
     sheet.innerHTML = `
       <div class="sheet-top"><button class="close" type="button" data-close>${s.close}</button></div>
@@ -99,7 +105,7 @@
         ${cover ? `<figure>${img(cover, false)}${caption(cover)}</figure>` : ""}
         <dl class="facts">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>
         <div class="prose">${p.text[lang].map((x) => `<p>${x}</p>`).join("")}</div>
-        <div class="gallery">${rest.map((x) => `<figure${x[1] >= 1500 || x[5] ? ' class="wide-shot"' : ""} style="--r:${(x[1] / x[2]).toFixed(3)}">${img(x)}${caption(x)}</figure>`).join("")}</div>
+        ${groups.map((g) => `<section>${g.name ? `<h3>${s[g.name]}</h3>` : ""}<div class="gallery">${g.items.map((x) => `<figure${x[1] >= 1500 || x[5] ? ' class="wide-shot"' : ""} style="--r:${(x[1] / x[2]).toFixed(3)};--w:${Math.round(x[1] * 1.5)}px">${img(x)}${caption(x)}</figure>`).join("")}</div></section>`).join("")}
         <div class="steps">
           <button class="step" type="button" data-open="${prev.id}"><small>${s.prev}</small>${prev.title[lang]}</button>
           <button class="step" type="button" data-open="${next.id}"><small>${s.next}</small>${next.title[lang]}</button>

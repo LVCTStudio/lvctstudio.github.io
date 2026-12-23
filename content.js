@@ -87,7 +87,7 @@ const TEXT = {
       failed: "No se pudo enviar. Tu texto sigue aquí: inténtalo de nuevo o escribe a",
       subject: "Consulta de proyecto"
     },
-    sheet: { close: "Cerrar", context: "Contexto", place: "Lugar", year: "Año", type: "Tipo", role: "Mi trabajo", team: "Equipo", tools: "Herramientas", prev: "Anterior", next: "Siguiente" },
+    sheet: { close: "Cerrar", context: "Contexto", place: "Lugar", year: "Año", type: "Tipo", role: "Mi trabajo", team: "Equipo", tools: "Herramientas", analysis: "Análisis del sector", drawings: "Planimetría", renders: "Renders", prev: "Anterior", next: "Siguiente" },
     creditTitle: "Uso de IA en los renders",
     credit: "Los proyectos están diseñados y modelados en 3D por mí o con mi equipo. Tres los desarrollé en equipo: Vivienda San Cristóbal I y II, con la arquitecta Luisa Toca; el Centro de Aprendizaje Kurandza, con las arquitectas Luisa Toca y Suzanne Sanchez; y el Salón Comunal VR Producciones, con los arquitectos Luisa Toca, Suzanne Sanchez, Juan Camilo Riaño, Sofia Cortés y Sebastian Urrea. Las imágenes originales salen de esos modelos. La inteligencia artificial se usó solo como herramienta final, para mejorar las texturas, los materiales y el entorno, y dar más realismo.",
     privacy: "Política de privacidad",
@@ -148,7 +148,7 @@ const TEXT = {
       failed: "Your enquiry could not be sent. Your text has been kept, so please try again or write to",
       subject: "Project enquiry"
     },
-    sheet: { close: "Close", context: "Context", place: "Location", year: "Year", type: "Typology", role: "Scope of work", team: "Project team", tools: "Software", prev: "Previous", next: "Next" },
+    sheet: { close: "Close", context: "Context", place: "Location", year: "Year", type: "Typology", role: "Scope of work", team: "Project team", tools: "Software", analysis: "Site analysis", drawings: "Drawings", renders: "Visualisations", prev: "Previous", next: "Next" },
     creditTitle: "Use of AI in the renders",
     credit: "The projects were designed and 3D modelled by me or with my team. Three were developed as a team: San Cristóbal Housing I & II, with architect Luisa Toca; the Kurandza Learning Centre, with architects Luisa Toca and Suzanne Sanchez; and the VR Producciones Community Hall, with architects Luisa Toca, Suzanne Sanchez, Juan Camilo Riaño, Sofia Cortés and Sebastian Urrea. The original images come from those models. Artificial intelligence was used only as a finishing tool, to refine textures, materials and surroundings and to heighten realism.",
     privacy: "Privacy policy",
@@ -160,6 +160,8 @@ const TEXT = {
    images: [archivo, ancho, alto, pie en español, pie en inglés]. La primera es la portada.
    Con progress: true aparece en "En desarrollo". Ahí cada imagen es un espacio
    reservado: guarda tu render en assets/ con ese nombre exacto y aparece solo.
+   Orden de images en todos los proyectos: primero la portada; después, los
+   títulos "analysis", "drawings" y "renders", cada uno seguido de sus imágenes.
    Cuando el proyecto esté terminado, borra la línea progress: true. */
 const PROJECTS = [
   {
@@ -181,14 +183,17 @@ const PROJECTS = [
     tools: ["AutoCAD", "Twinmotion"],
     images: [
       ["maratu-plaza-render.jpg", 1344, 756, "Render de la plaza y la fachada principal", "Exterior render: public plaza and principal façade"],
-      ["maratu-esquina-render.jpg", 1280, 767, "Render desde la esquina, con la celosía vertical", "Exterior render: corner view with vertical screen façade", true],
-      ["maratu-interior-murales.jpg", 2200, 1232, "Render interior: vacío central, luz cenital, mural inspirado en la chaquira Kichwa y mural de formas geométricas", "Interior render: central void, overhead daylighting, a mural inspired by Kichwa beadwork and a geometric mural"],
-      ["maratu-axonometria-chaquira.jpg", 2286, 1660, "Axonometría del conjunto y su barrio, con la cubierta inspirada en los tejidos de chaquira Kichwa", "Axonometric view of the scheme and its neighbourhood, with a roof pattern inspired by Kichwa beadwork"],
+      "analysis",
       ["maratu-analisis-asoleacion.jpg", 1462, 1104, "Análisis de asoleación y vientos", "Solar path and wind analysis"],
       ["maratu-analisis-usos.jpg", 1462, 1104, "Análisis de usos del suelo en el barrio", "Neighbourhood land-use analysis"],
+      "drawings",
       ["maratu-volumetria-explotada.jpg", 1462, 1104, "Volumetría explotada: los edificios y el espacio público que los une", "Exploded massing: the buildings and the public realm that connects them"],
       ["maratu-volumetria-final.jpg", 1462, 1104, "Proyecto final implantado en el barrio", "Final scheme within its neighbourhood"],
-      ["maratu-planta.jpg", 1464, 896, "Planta del primer nivel", "Ground floor plan", true]
+      ["maratu-planta.jpg", 1464, 896, "Planta del primer nivel", "Ground floor plan", true],
+      "renders",
+      ["maratu-esquina-render.jpg", 1280, 767, "Render desde la esquina, con la celosía vertical", "Exterior render: corner view with vertical screen façade", true],
+      ["maratu-interior-murales.jpg", 2200, 1232, "Render interior: vacío central, luz cenital, mural inspirado en la chaquira Kichwa y mural de formas geométricas", "Interior render: central void, overhead daylighting, a mural inspired by Kichwa beadwork and a geometric mural"],
+      ["maratu-axonometria-chaquira.jpg", 2286, 1660, "Axonometría del conjunto y su barrio, con la cubierta inspirada en los tejidos de chaquira Kichwa", "Axonometric view of the scheme and its neighbourhood, with a roof pattern inspired by Kichwa beadwork"]
     ]
   },
   {
@@ -211,15 +216,17 @@ const PROJECTS = [
     tools: ["AutoCAD", "Twinmotion"],
     images: [
       ["kurandza-pabellones.jpg", 2200, 1239, "Pabellones de tierra con columnas inclinadas de madera", "Earthen pavilions with raking timber columns"],
-      ["kurandza-huerta.jpg", 2200, 1239, "Patio entre pabellones, con muros calados y huerta comunitaria", "Courtyard between pavilions, with perforated walls and a community garden"],
-      ["kurandza-torre.jpg", 2200, 1238, "Torre de agua para la comunidad, inspirada en Warka Water, de Arturo Vittori, con modificaciones propias", "Community water tower, inspired by Arturo Vittori’s Warka Water and adapted for this project"],
-      ["kurandza-puente.jpg", 2200, 1233, "Puente peatonal sobre el estanque, camino al centro", "Footbridge over the pond on the approach to the centre"],
-      ["kurandza-aerea-torre.jpg", 1135, 896, "Vista aérea de la implantación, el parque y la torre de agua", "Aerial view of the siting, park and water tower"],
+      "drawings",
       ["kurandza-corte-m.jpg", 2312, 1215, "Corte constructivo: cubierta de paja, columnas inclinadas, muros de tierra calados y cimentación", "Construction section: thatched roof, raking columns, perforated earth walls and foundations"],
       ["kurandza-torre-esquema.png", 471, 370, "Esquema de la torre: recolección de lluvia y niebla, filtrado y llave de agua potable", "Tower diagram: rain and fog collection, filtration and drinking-water tap"],
       ["kurandza-tanque.jpg", 1120, 736, "Tanque recolector de agua lluvia: corte del foso, la bomba y el grifo", "Rainwater storage tank: section through the pit, pump and tap"],
       ["kurandza-geotermia-etiquetas.jpg", 2200, 1161, "Sistema geotérmico: captador enterrado, bomba de calor y acumulador de energía", "Geothermal system: buried ground collector, heat pump and energy storage unit"],
-      ["kurandza-aerogenerador-etiquetas.jpg", 2200, 1238, "Energía eólica sin aspas: corte del generador y oscilación del mástil. Tecnología de la empresa española Vortex Bladeless", "Bladeless wind power: section through the generator and mast oscillation. Technology by the Spanish company Vortex Bladeless"]
+      ["kurandza-aerogenerador-etiquetas.jpg", 2200, 1238, "Energía eólica sin aspas: corte del generador y oscilación del mástil. Tecnología de la empresa española Vortex Bladeless", "Bladeless wind power: section through the generator and mast oscillation. Technology by the Spanish company Vortex Bladeless"],
+      "renders",
+      ["kurandza-aerea-torre.jpg", 1135, 896, "Vista aérea de la implantación, el parque y la torre de agua", "Aerial view of the siting, park and water tower"],
+      ["kurandza-huerta.jpg", 2200, 1239, "Patio entre pabellones, con muros calados y huerta comunitaria", "Courtyard between pavilions, with perforated walls and a community garden"],
+      ["kurandza-torre.jpg", 2200, 1238, "Torre de agua para la comunidad, inspirada en Warka Water, de Arturo Vittori, con modificaciones propias", "Community water tower, inspired by Arturo Vittori’s Warka Water and adapted for this project"],
+      ["kurandza-puente.jpg", 2200, 1233, "Puente peatonal sobre el estanque, camino al centro", "Footbridge over the pond on the approach to the centre"]
     ]
   },
   {
@@ -242,14 +249,16 @@ const PROJECTS = [
     tools: ["ArchiCAD"],
     images: [
       ["salon-comunal-portada.jpg", 1152, 864, "Render exterior: el salón, el patio y el invernadero", "Exterior render: the hall, yard and greenhouse"],
-      ["salon-comunal-calle.jpg", 1152, 864, "Render de la fachada hacia la calle", "Exterior render: street façade", true],
+      "drawings",
+      ["salon-comunal-planta-baja.jpg", 509, 494, "Planta de servicios, nivel 0,00 m", "Service floor plan, level 0.00 m"],
+      ["salon-comunal-planta-alta.jpg", 547, 672, "Planta del salón, nivel +2,50 m", "Hall floor plan, level +2.50 m"],
+      ["salon-comunal-estructura.jpg", 680, 465, "Estructura de madera sobre dados de concreto", "Timber frame on concrete footings"],
+      ["salon-comunal-corte-largo.jpg", 820, 276, "Corte longitudinal técnico", "Longitudinal section, technical drawing"],
+      ["salon-comunal-corte-transversal.jpg", 720, 350, "Corte transversal técnico, con niveles en metros", "Cross section, technical drawing with levels in metres"],
       ["salon-comunal-corte-largo-render.jpg", 1227, 427, "Corte longitudinal: la calle, el salón, la escalera y el invernadero", "Longitudinal section: street, hall, staircase and greenhouse", true],
       ["salon-comunal-corte-transversal-render.jpg", 1519, 672, "Corte transversal: el salón arriba y los baños, la cocina y el acceso al patio abajo", "Cross section: hall above, with washrooms, kitchen and yard access below", true],
-      ["salon-comunal-estructura.jpg", 680, 465, "Estructura de madera sobre dados de concreto", "Timber frame on concrete footings"],
-      ["salon-comunal-planta-alta.jpg", 547, 672, "Planta del salón, nivel +2,50 m", "Hall floor plan, level +2.50 m"],
-      ["salon-comunal-planta-baja.jpg", 509, 494, "Planta de servicios, nivel 0,00 m", "Service floor plan, level 0.00 m"],
-      ["salon-comunal-corte-largo.jpg", 820, 276, "Corte longitudinal técnico", "Longitudinal section, technical drawing"],
-      ["salon-comunal-corte-transversal.jpg", 720, 350, "Corte transversal técnico, con niveles en metros", "Cross section, technical drawing with levels in metres"]
+      "renders",
+      ["salon-comunal-calle.jpg", 1152, 864, "Render de la fachada hacia la calle", "Exterior render: street façade", true]
     ]
   },
   {
@@ -271,6 +280,7 @@ const PROJECTS = [
     tools: ["AutoCAD", "ArchiCAD", "Twinmotion"],
     images: [
       ["pedrosillo-fachada.jpg", 1536, 1024, "Visualización de la fachada reformada", "Visualisation of the refurbished exterior"],
+      "drawings",
       ["pedrosillo-sur-antes.jpg", 1008, 560, "Antes: fachada sur", "Existing: south elevation"],
       ["pedrosillo-sur-despues.jpg", 999, 540, "Después: fachada sur", "Proposed: south elevation"],
       ["pedrosillo-planta-antes.jpg", 509, 530, "Antes: planta baja", "Existing: ground floor plan"],
@@ -297,10 +307,12 @@ const PROJECTS = [
     tools: ["AutoCAD", "Twinmotion"],
     images: [
       ["san-cristobal-conjunto.jpg", 2200, 1228, "Vista general del conjunto, con cubiertas y balcones verdes", "General view of the scheme, with planted roofs and balconies"],
-      ["san-cristobal-plaza.jpg", 2200, 1228, "Plaza central con fuente y comercio en el primer nivel", "Central plaza with fountain and ground-floor retail"],
-      ["san-cristobal-interior.jpg", 478, 228, "Render interior de un apartamento en dos niveles", "Interior render: duplex apartment"],
+      "drawings",
       ["san-cristobal-axonometria.jpg", 777, 530, "Axonometría general", "General axonometric view"],
-      ["san-cristobal-detalle.jpg", 513, 715, "Axonometría constructiva", "Axonometric construction detail"]
+      ["san-cristobal-detalle.jpg", 513, 715, "Axonometría constructiva", "Axonometric construction detail"],
+      "renders",
+      ["san-cristobal-plaza.jpg", 2200, 1228, "Plaza central con fuente y comercio en el primer nivel", "Central plaza with fountain and ground-floor retail"],
+      ["san-cristobal-interior.jpg", 478, 228, "Render interior de un apartamento en dos niveles", "Interior render: duplex apartment"]
     ]
   },
   {
