@@ -438,7 +438,6 @@ const PROJECTS = [
       ["centro-acogida-electrica-2.jpg", 1500, 1575, "Red eléctrica del cuarto nivel", "Electrical layout, fourth level", "small", "end"],
       ["centro-acogida-corte-fachada-2.jpg", 1900, 2835, "Cortes de fachada: entrepisos, muro cortina, materas de los balcones y cimentación", "Façade sections: floor slabs, curtain wall, balcony planters and foundations"],
       "renders",
-      ["centro-acogida-conjunto.jpg", 1900, 1069, "El centro y el parque", "The centre and the park"],
       ["centro-acogida-terrazas-3.jpg", 1344, 756, "Balcón del quinto nivel y terraza", "Fifth-level balcony and roof terrace", true],
       ["centro-acogida-cubierta-4.jpg", 1900, 1254, "Terraza con jardín", "Roof terrace and garden"],
       ["centro-acogida-parque-4.jpg", 1344, 756, "Plazoleta del parque, con cancha de caucho para los niños", "Park plaza with a rubber-surfaced play court", true],
