@@ -175,15 +175,15 @@ const PROJECTS = [
       en: "A centre for art and technology in a residential district of Engativá. Voids carved through its three storeys draw daylight deep into the plan, while a public plaza anchors the building in its neighbourhood."
     },
     text: {
-      es: ["El volumen parte de un prisma que se perfora en el primer nivel, se dilata en el segundo y se abre con vacíos verticales.", "La orientación solar y los vientos definieron la implantación: el estudio de asoleación guía la eficiencia energética y el confort de los espacios. El conjunto enlaza equipamientos y lotes de oportunidad del sector."],
-      en: ["The massing originates in a simple prism, carved away at ground level, extended on the floor above and punctuated by vertical voids.", "Solar orientation and prevailing winds determined the siting, with solar analysis informing both energy performance and occupant comfort. At the urban scale, the scheme connects existing community facilities with underused plots."]
+      es: ["El volumen parte de un prisma que se perfora en el primer nivel, se dilata en el segundo y se abre con vacíos verticales.", "La orientación solar y los vientos definieron la implantación: el estudio de asoleación guía la eficiencia energética y el confort de los espacios. El conjunto enlaza equipamientos y lotes de oportunidad del sector.", "El centro se orienta también a comunidades indígenas como la Kichwa, que tiene su cabildo de Bogotá en Engativá. La cubierta retoma los rombos y los colores de sus tejidos de chaquira."],
+      en: ["The massing originates in a simple prism, carved away at ground level, extended on the floor above and punctuated by vertical voids.", "Solar orientation and prevailing winds determined the siting, with solar analysis informing both energy performance and occupant comfort. At the urban scale, the scheme connects existing community facilities with underused plots.", "The centre also welcomes Indigenous communities such as the Kichwa, whose Bogotá council is based in Engativá. The roof reinterprets the diamonds and colours of their beadwork."]
     },
     tools: ["AutoCAD", "Twinmotion"],
     images: [
       ["maratu-plaza-render.jpg", 1344, 756, "Render de la plaza y la fachada principal", "Exterior render: public plaza and principal façade"],
       ["maratu-esquina-render.jpg", 1280, 767, "Render desde la esquina, con la celosía vertical", "Exterior render: corner view with vertical screen façade", true],
       ["maratu-interior-render.jpg", 1314, 736, "Render interior: vacío central y luz cenital", "Interior render: central void with overhead daylighting", true],
-      ["maratu-axonometria-render.jpg", 2286, 1660, "Axonometría del conjunto y su barrio", "Axonometric view of the scheme and its neighbourhood"],
+      ["maratu-axonometria-kichwa.jpg", 2286, 1660, "Axonometría del conjunto y su barrio, con la cubierta inspirada en los tejidos de chaquira Kichwa", "Axonometric view of the scheme and its neighbourhood, with a roof pattern inspired by Kichwa beadwork"],
       ["maratu-planta.jpg", 1464, 896, "Planta del primer nivel", "Ground floor plan"]
     ]
   },
