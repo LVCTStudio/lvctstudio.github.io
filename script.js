@@ -18,7 +18,7 @@
   // Proyectos que se muestran. Con showPending en false, los que están en
   // desarrollo entran solo cuando su portada ya existe en assets/.
   const ready = new Set();
-  const listed = () => PROJECTS.filter((p) => !p.progress || STUDIO.showPending || ready.has(p.id));
+  const listed = () => PROJECTS.filter((p) => !p.hidden && (!p.progress || STUDIO.showPending || ready.has(p.id)));
   const pick = (path) => path.split(".").reduce((o, k) => o?.[k], t());
   const img = ([file, w, h, es, en], lazy = true) =>
     `<img src="assets/${file}" width="${w}" height="${h}" alt="${lang === "es" ? es : en}"${lazy ? ' loading="lazy"' : ""}>`;
@@ -106,12 +106,12 @@
       const size = x[5] === "small" ? "small" : x[5] === "pair" ? "" : x[1] >= 1500 || x[5] ? "wide-shot" : "";
       return `<figure class="${size}" style="--r:${(x[1] / x[2]).toFixed(3)};--w:${Math.round(x[1] * 1.5)}px">${img(x)}${caption(x)}</figure>`;
     };
-    // Las imágenes "small" seguidas comparten una fila propia
+    // Las imágenes "small" seguidas comparten una fila; "end" después de "small" la cierra
     const pieces = (items) => {
       let html = "";
       for (let k = 0; k < items.length; k++) {
         let end = k;
-        while (items[end]?.[5] === "small") end++;
+        while (items[end]?.[5] === "small") if (items[end++][6] === "end") break;
         if (end === k) { html += piece(items[k]); continue; }
         html += `<div class="row" style="--n:${end - k}">${items.slice(k, end).map(piece).join("")}</div>`;
         k = end - 1;

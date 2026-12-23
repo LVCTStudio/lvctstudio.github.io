@@ -89,7 +89,7 @@ const TEXT = {
     },
     sheet: { close: "Cerrar", context: "Contexto", place: "Lugar", year: "Año", type: "Tipo", role: "Mi trabajo", team: "Equipo", author: "Autoría del proyecto", tools: "Herramientas", analysis: "Análisis del sector", drawings: "Planimetría", renders: "Renders", swot: "Matriz FODA", swotCols: ["Debilidades", "Fortalezas", "Oportunidades", "Amenazas"], prev: "Anterior", next: "Siguiente" },
     creditTitle: "Uso de IA en los renders",
-    credit: "Los proyectos académicos están diseñados y modelados en 3D por mí o con mi equipo. Tres los desarrollé en equipo: Vivienda San Cristóbal I y II, con la arquitecta Luisa Toca; el Centro de Aprendizaje Kurandza, con las arquitectas Luisa Toca y Suzanne Sanchez; y el Salón Comunal VR Producciones, con los arquitectos Luisa Toca, Suzanne Sanchez, Juan Camilo Riaño, Sofia Cortés y Sebastian Urrea. Los proyectos de Pedrosillo y Ledesma pertenecen a LNG Arquitectos: durante mis prácticas hice el modelo BIM y parte de la redistribución. Las imágenes originales salen de esos modelos. La inteligencia artificial se usó solo como herramienta final, para mejorar las texturas, los materiales y el entorno, y dar más realismo.",
+    credit: "Los proyectos académicos están diseñados y modelados en 3D por mí o con mi equipo. Los que desarrollé en equipo son: Vivienda San Cristóbal I y II, con la arquitecta Luisa Toca; el Centro de Aprendizaje Kurandza, con las arquitectas Luisa Toca y Suzanne Sanchez; y el Salón Comunal VR Producciones, con los arquitectos Luisa Toca, Suzanne Sanchez, Juan Camilo Riaño, Sofia Cortés y Sebastian Urrea. Los proyectos de Pedrosillo y Aldeadávila pertenecen a LNG Arquitectos: durante mis prácticas hice el modelo BIM y parte de la redistribución. Las imágenes originales salen de esos modelos. La inteligencia artificial se usó solo como herramienta final, para mejorar las texturas, los materiales y el entorno, y dar más realismo.",
     privacy: "Política de privacidad",
     top: "Volver arriba"
   },
@@ -150,7 +150,7 @@ const TEXT = {
     },
     sheet: { close: "Close", context: "Context", place: "Location", year: "Year", type: "Typology", role: "Scope of work", team: "Project team", author: "Project by", tools: "Software", analysis: "Site analysis", drawings: "Drawings", renders: "Visualisations", swot: "SWOT analysis", swotCols: ["Weaknesses", "Strengths", "Opportunities", "Threats"], prev: "Previous", next: "Next" },
     creditTitle: "Use of AI in the renders",
-    credit: "The academic projects were designed and 3D modelled by me or with my team. Three were developed as a team: San Cristóbal Housing I & II, with architect Luisa Toca; the Kurandza Learning Centre, with architects Luisa Toca and Suzanne Sanchez; and the VR Producciones Community Hall, with architects Luisa Toca, Suzanne Sanchez, Juan Camilo Riaño, Sofia Cortés and Sebastian Urrea. The Pedrosillo and Ledesma projects belong to LNG Arquitectos: during my internship I produced the BIM model and part of the spatial replanning. The original images come from those models. Artificial intelligence was used only as a finishing tool, to refine textures, materials and surroundings and to heighten realism.",
+    credit: "The academic projects were designed and 3D modelled by me or with my team. Those developed as a team are: San Cristóbal Housing I & II, with architect Luisa Toca; the Kurandza Learning Centre, with architects Luisa Toca and Suzanne Sanchez; and the VR Producciones Community Hall, with architects Luisa Toca, Suzanne Sanchez, Juan Camilo Riaño, Sofia Cortés and Sebastian Urrea. The Pedrosillo and Aldeadávila projects belong to LNG Arquitectos: during my internship I produced the BIM model and part of the spatial replanning. The original images come from those models. Artificial intelligence was used only as a finishing tool, to refine textures, materials and surroundings and to heighten realism.",
     privacy: "Privacy policy",
     top: "Back to top"
   }
@@ -223,6 +223,49 @@ const PROJECTS = [
       ["maratu-esquina-render.jpg", 1280, 767, "Render desde la esquina, con la celosía vertical", "Exterior render: corner view with vertical screen façade", true],
       ["maratu-interior-murales.jpg", 2200, 1232, "Render interior: vacío central, luz cenital, mural inspirado en la chaquira Kichwa y mural de formas geométricas", "Interior render: central void, overhead daylighting, a mural inspired by Kichwa beadwork and a geometric mural"],
       ["maratu-axonometria-chaquira.jpg", 2286, 1660, "Axonometría del conjunto y su barrio, con la cubierta inspirada en los tejidos de chaquira Kichwa", "Axonometric view of the scheme and its neighbourhood, with a roof pattern inspired by Kichwa beadwork"]
+    ]
+  },
+  {
+    id: "mercado-el-cacique",
+    context: { es: "Proyecto académico, noveno semestre, Universidad Católica de Colombia", en: "Academic project, ninth semester, Universidad Católica de Colombia" },
+    year: "2023",
+    title: { es: "Plaza de Mercado El Cacique", en: "El Cacique Market Hall" },
+    type: { es: "Plaza de mercado y espacio público", en: "Market hall and public space" },
+    place: { es: "Chía, Cundinamarca, Colombia", en: "Chía, Cundinamarca, Colombia" },
+    role: { es: "Diseño arquitectónico, urbano y constructivo", en: "Architectural, urban and construction design" },
+    summary: {
+      es: "Un mercado circular que parte de las malocas indígenas y de la luna, símbolo de Chía.",
+      en: "A circular market hall drawn from Indigenous malocas and from the moon, the emblem of Chía."
+    },
+    text: {
+      es: ["La planta es un anillo. En el centro queda un jardín abierto; alrededor, las mesas y los módulos de comida, y hacia el borde, los puestos de venta y los servicios.", "La cubierta ondulada protege del viento y la lluvia. Se divide en paños que se levantan unos sobre otros, con una corona de vidrio que lleva luz al jardín.", "Los puestos se resuelven con módulos de madera para comida, verduras y granos. Un volumen anexo reúne servicios bajo una cubierta verde."],
+      en: ["The plan is a ring. An open garden sits at its centre, surrounded by tables and food kiosks, with market stalls and services along the outer edge.", "The undulating roof shelters the hall from wind and rain. It is divided into overlapping sections around a glazed crown that brings daylight down to the garden.", "Timber modules house the food, vegetable and grain stalls. An adjoining volume accommodates services beneath a green roof."]
+    },
+    tools: ["ArchiCAD", "Twinmotion", "Illustrator"],
+    images: [
+      ["mercado-el-cacique-aerea.jpg", 1900, 1069, "Vista aérea: la cubierta circular, el jardín central y el volumen de servicios", "Aerial view: the circular roof, central garden and service volume"],
+      "analysis",
+      ["mercado-el-cacique-vias.jpg", 704, 690, "Vías principales de Chía", "Main roads in Chía", "small"],
+      ["mercado-el-cacique-usos.jpg", 704, 690, "Usos y ocupación del suelo. Base: cartografía del POT de Chía", "Land use and occupation. Base map: Chía land-use plan", "small"],
+      ["mercado-el-cacique-vegetacion.jpg", 704, 690, "Conexiones con la vegetación existente", "Links to existing green areas", "small", "end"],
+      ["mercado-el-cacique-enfoque.jpg", 704, 690, "Vías por mejorar y puntos de interés urbano", "Streets to be improved and urban focal points", "small"],
+      ["mercado-el-cacique-espacio-publico.jpg", 704, 690, "Primera propuesta de espacio público", "Initial public space proposal", "small"],
+      ["mercado-el-cacique-malla.jpg", 704, 690, "Malla reguladora", "Regulating grid", "small"],
+      "drawings",
+      ["mercado-el-cacique-planta-general.jpg", 1060, 827, "Planta del primer nivel y espacio público", "Ground floor plan and public space", "pair"],
+      ["mercado-el-cacique-planta-cubierta.jpg", 1065, 827, "Planta de cubierta", "Roof plan", "pair"],
+      ["mercado-el-cacique-corte.jpg", 1900, 333, "Corte por el jardín central", "Section through the central garden", true],
+      ["mercado-el-cacique-cimentacion.jpg", 1400, 1301, "Planta de cimentación", "Foundation plan", "pair"],
+      ["mercado-el-cacique-estructura.jpg", 1134, 567, "Estructura de la cubierta", "Roof structure", "pair"],
+      ["mercado-el-cacique-modulos-planos.jpg", 1700, 1520, "Módulos de venta: plantas y cortes", "Market stall modules: plans and sections"],
+      "renders",
+      ["mercado-el-cacique-exterior.jpg", 1900, 1069, "Exterior: la cubierta ondulada sobre el cerramiento de vidrio", "Exterior: the undulating roof above the glazed enclosure"],
+      ["mercado-el-cacique-jardin.jpg", 1900, 1069, "Jardín central bajo la corona de vidrio", "Central garden beneath the glazed crown"],
+      ["mercado-el-cacique-modulos.jpg", 1900, 1069, "Módulos de comida y mesas", "Food kiosks and seating"],
+      ["mercado-el-cacique-cubierta.jpg", 1900, 1069, "Estructura y sombras de la cubierta", "Roof structure and shadow pattern"],
+      ["mercado-el-cacique-modulo-comida.jpg", 800, 600, "Módulo de comida", "Food module", "small"],
+      ["mercado-el-cacique-modulo-verduras.jpg", 800, 600, "Módulo de verduras", "Vegetable module", "small"],
+      ["mercado-el-cacique-modulo-granos.jpg", 800, 600, "Módulo de granos", "Grain module", "small"]
     ]
   },
   {
@@ -340,6 +383,7 @@ const PROJECTS = [
   },
   {
     id: "ledesma",
+    hidden: true, // guardado, no se muestra: borra esta línea para publicarlo
     context: { es: "Prácticas en LNG Arquitectos", en: "Internship at LNG Arquitectos" },
     year: "2022",
     title: { es: "Vivienda en Ledesma", en: "House in Ledesma" },
@@ -360,6 +404,45 @@ const PROJECTS = [
       ["ledesma-planta-baja.jpg", 2200, 1287, "Planta baja: zona social abierta al jardín", "Ground floor plan: living areas opening onto the garden"],
       "drawings",
       ["ledesma-planta-alta.jpg", 2200, 1287, "Planta de alcobas", "Bedroom floor plan"]
+    ]
+  },
+  {
+    id: "edificio-chapinero",
+    context: { es: "Proyecto académico, sexto semestre, Universidad Católica de Colombia", en: "Academic project, sixth semester, Universidad Católica de Colombia" },
+    year: "2021",
+    title: { es: "Edificio de vivienda en Chapinero", en: "Residential Building in Chapinero" },
+    type: { es: "Vivienda con espacios compartidos", en: "Housing with shared amenities" },
+    place: { es: "Bogotá, Colombia", en: "Bogotá, Colombia" },
+    role: { es: "Diseño arquitectónico, detalle constructivo y redes", en: "Architectural design, construction detailing and building services" },
+    summary: {
+      es: "Cinco niveles y una terraza donde la vivienda comparte piso con espacios de trabajo, juego y encuentro.",
+      en: "Five storeys and a roof terrace where homes share each floor with places to work, play and gather."
+    },
+    text: {
+      es: ["El primer nivel se abre a la calle con una cafetería, la recepción y una zona de estudio entre dos franjas de jardín. Arriba, los apartamentos se organizan alrededor de una sala común.", "El cuarto nivel suma un gimnasio; el quinto, coworking, salón de juegos y un gran balcón. La cubierta es una terraza con cocina, mesas y jardín.", "La estructura es metálica, con entrepisos aligerados, muro cortina de vidrio y un sótano de parqueaderos sobre pilotes."],
+      en: ["The ground floor opens to the street with a café, reception and study area set between two garden strips. Above, the apartments are arranged around a shared lounge.", "The fourth level adds a gym; the fifth, a co-working space, games room and large balcony. The roof is a terrace with a kitchen, tables and planting.", "The structure is steel-framed, with lightweight floor slabs, a glazed curtain wall and a basement car park on piled foundations."]
+    },
+    tools: ["ArchiCAD", "Twinmotion", "Illustrator"],
+    images: [
+      ["edificio-chapinero-exterior.jpg", 1900, 1069, "El edificio visto desde el parque", "The building seen from the park"],
+      "analysis",
+      ["edificio-chapinero-llenos-vacios.jpg", 1096, 1257, "Llenos y vacíos del sector, entre la avenida Calle 45 y la Diagonal 40A", "Figure-ground plan of the area between Avenida Calle 45 and Diagonal 40A"],
+      "drawings",
+      ["edificio-chapinero-planta-1.jpg", 1500, 1848, "Primer nivel: cafetería, recepción y zona de estudio", "Ground floor: café, reception and study area", "small"],
+      ["edificio-chapinero-planta-5.jpg", 1500, 1848, "Quinto nivel: apartamento, coworking, salón de juegos y balcón", "Fifth level: apartment, co-working space, games room and balcony", "small", "end"],
+      ["edificio-chapinero-fachada-occidental.jpg", 1900, 1575, "Fachada occidental", "West elevation", "small"],
+      ["edificio-chapinero-fachada-oriental.jpg", 1900, 1420, "Fachada oriental", "East elevation", "small", "end"],
+      ["edificio-chapinero-corte-a.jpg", 1900, 1861, "Corte A-A’, con niveles en metros", "Section A-A’, levels in metres", "small"],
+      ["edificio-chapinero-corte-d.jpg", 1900, 1928, "Corte D-D’ por el ascensor", "Section D-D’ through the lift", "small", "end"],
+      ["edificio-chapinero-hidraulica.jpg", 1500, 1575, "Red hidráulica del cuarto nivel", "Water supply layout, fourth level", "small"],
+      ["edificio-chapinero-electrica.jpg", 1500, 1575, "Red eléctrica del cuarto nivel", "Electrical layout, fourth level", "small", "end"],
+      ["edificio-chapinero-corte-fachada.jpg", 1500, 2238, "Cortes de fachada: entrepisos, muro cortina y cimentación", "Façade sections: floor slabs, curtain wall and foundations"],
+      "renders",
+      ["edificio-chapinero-conjunto.jpg", 1900, 1069, "El edificio y el parque", "The building and the park"],
+      ["edificio-chapinero-terrazas.jpg", 1900, 1069, "Balcón del quinto nivel y terraza", "Fifth-level balcony and roof terrace"],
+      ["edificio-chapinero-cubierta.jpg", 1900, 1069, "Terraza con jardín", "Roof terrace and garden"],
+      ["edificio-chapinero-parque.jpg", 1900, 1069, "Plazoleta del parque", "Park plaza"],
+      ["edificio-chapinero-interior.jpg", 1900, 1069, "Interior de un apartamento", "Apartment interior"]
     ]
   },
   {
@@ -437,6 +520,37 @@ const PROJECTS = [
       ["san-cristobal-plaza.jpg", 2200, 1228, "Plaza central con fuente y comercio en el primer nivel", "Central plaza with fountain and ground-floor retail"],
       ["san-cristobal-apartamento-1.jpg", 1400, 670, "Interior de un apartamento en dos niveles", "Duplex apartment interior"],
       ["san-cristobal-apartamento-2.jpg", 1400, 671, "Segundo nivel del apartamento, con vista a la ciudad", "Upper level of the apartment, overlooking the city"]
+    ]
+  },
+  {
+    id: "aldeadavila",
+    context: { es: "Prácticas en LNG Arquitectos", en: "Internship at LNG Arquitectos" },
+    year: "2022",
+    title: { es: "Vivienda en Aldeadávila", en: "House in Aldeadávila" },
+    type: { es: "Vivienda unifamiliar aislada", en: "Detached house" },
+    place: { es: "Aldeadávila, Salamanca, España", en: "Aldeadávila, Salamanca, Spain" },
+    author: { es: "LNG Arquitectos", en: "LNG Arquitectos" },
+    role: { es: "Modelo BIM, modelado 3D y parte de la distribución de espacios", en: "BIM model, 3D modelling and part of the spatial planning" },
+    summary: {
+      es: "Una casa de un solo nivel, estudiada en dos distribuciones: una en L y otra en T.",
+      en: "A single-storey house explored through two layouts: one L-shaped, one T-shaped."
+    },
+    text: {
+      es: ["Las dos propuestas separan la zona social de las alcobas y abren la sala hacia el jardín. En la primera, los cuartos forman un ala en L; en la segunda, cruzan el volumen principal en T.", "Un porche prolonga la sala hacia el exterior y una cubierta de teja de poca pendiente une los dos volúmenes.", "El proyecto pertenece a LNG Arquitectos. Durante mis prácticas hice el modelo BIM y parte de la distribución de espacios; mi trabajo llegó hasta el diseño y el modelado 3D."],
+      en: ["Both options separate the living areas from the bedrooms and open the living room onto the garden. In the first, the bedrooms form an L-shaped wing; in the second, they cross the main volume in a T.", "A porch extends the living room outdoors, and a low-pitched tiled roof brings the two volumes together.", "The project belongs to LNG Arquitectos. During my internship I produced the BIM model and part of the spatial planning; my involvement was limited to design and 3D modelling."]
+    },
+    tools: ["ArchiCAD"],
+    images: [
+      ["aldeadavila-exterior.jpg", 800, 540, "Modelo 3D de la propuesta en T", "3D model of the T-shaped option"],
+      "drawings",
+      ["aldeadavila-planta-l.jpg", 1400, 1276, "Primera propuesta: planta en L", "First option: L-shaped plan", "pair"],
+      ["aldeadavila-planta-t.jpg", 1400, 998, "Segunda propuesta: planta en T", "Second option: T-shaped plan", "pair"],
+      ["aldeadavila-fachada-1.jpg", 1900, 395, "Fachada hacia el jardín, propuesta en T", "Garden elevation, T-shaped option", true],
+      ["aldeadavila-fachada-2.jpg", 1900, 362, "Fachada de acceso, propuesta en T", "Entrance elevation, T-shaped option", true],
+      ["aldeadavila-corte-1.jpg", 1900, 411, "Corte longitudinal", "Longitudinal section", true],
+      ["aldeadavila-corte-2.jpg", 1898, 494, "Corte transversal por la sala", "Cross section through the living room", true],
+      "renders",
+      ["aldeadavila-interior.jpg", 700, 500, "Distribución interior de la propuesta en T", "Interior layout of the T-shaped option", true]
     ]
   },
   {
