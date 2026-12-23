@@ -251,8 +251,8 @@ const PROJECTS = [
     },
     tools: ["AutoCAD", "Twinmotion"],
     images: [
-      ["san-cristobal-aerea.jpg", 1268, 678, "Render aéreo del conjunto", "Aerial render of the scheme"],
-      ["san-cristobal-calle.jpg", 770, 442, "Render desde la calle", "Exterior render: street view"],
+      ["san-cristobal-conjunto.jpg", 2200, 1228, "Vista general del conjunto, con cubiertas y balcones verdes", "General view of the scheme, with planted roofs and balconies"],
+      ["san-cristobal-plaza.jpg", 2200, 1228, "Plaza central con fuente y comercio en el primer nivel", "Central plaza with fountain and ground-floor retail"],
       ["san-cristobal-interior.jpg", 478, 228, "Render interior de un apartamento en dos niveles", "Interior render: duplex apartment"],
       ["san-cristobal-axonometria.jpg", 777, 530, "Axonometría general", "General axonometric view"],
       ["san-cristobal-detalle.jpg", 513, 715, "Axonometría constructiva", "Axonometric construction detail"]
