@@ -441,7 +441,7 @@ const PROJECTS = [
       ["centro-acogida-conjunto.jpg", 1900, 1069, "El centro y el parque", "The centre and the park"],
       ["centro-acogida-terrazas-3.jpg", 1344, 756, "Balcón del quinto nivel y terraza", "Fifth-level balcony and roof terrace", true],
       ["centro-acogida-cubierta.jpg", 1900, 1069, "Terraza con jardín", "Roof terrace and garden"],
-      ["centro-acogida-parque.jpg", 1900, 1069, "Plazoleta del parque", "Park plaza"],
+      ["centro-acogida-parque-2.jpg", 1344, 756, "Plazoleta del parque, con cancha de caucho para los niños", "Park plaza with a rubber-surfaced play court", true],
       ["centro-acogida-interior-3.jpg", 1344, 756, "Interior de un apartamento", "Apartment interior", true]
     ]
   },
