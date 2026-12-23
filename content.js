@@ -239,11 +239,13 @@ const PROJECTS = [
     images: [
       ["salon-comunal-portada.jpg", 1152, 864, "Render exterior: el salón, el patio y el invernadero", "Exterior render: the hall, yard and greenhouse"],
       ["salon-comunal-calle.jpg", 1152, 864, "Render de la fachada hacia la calle", "Exterior render: street façade", true],
+      ["salon-comunal-corte-largo-render.jpg", 1227, 427, "Corte longitudinal: la calle, el salón, la escalera y el invernadero", "Longitudinal section: street, hall, staircase and greenhouse", true],
+      ["salon-comunal-corte-transversal-render.jpg", 1519, 672, "Corte transversal: el salón arriba y los baños, la cocina y el acceso al patio abajo", "Cross section: hall above, with washrooms, kitchen and yard access below", true],
       ["salon-comunal-estructura.jpg", 680, 465, "Estructura de madera sobre dados de concreto", "Timber frame on concrete footings"],
       ["salon-comunal-planta-alta.jpg", 547, 672, "Planta del salón, nivel +2,50 m", "Hall floor plan, level +2.50 m"],
       ["salon-comunal-planta-baja.jpg", 509, 494, "Planta de servicios, nivel 0,00 m", "Service floor plan, level 0.00 m"],
-      ["salon-comunal-corte-largo.jpg", 820, 276, "Corte longitudinal, con el invernadero", "Longitudinal section, with the greenhouse"],
-      ["salon-comunal-corte-transversal.jpg", 720, 350, "Corte transversal", "Cross section"]
+      ["salon-comunal-corte-largo.jpg", 820, 276, "Corte longitudinal técnico", "Longitudinal section, technical drawing"],
+      ["salon-comunal-corte-transversal.jpg", 720, 350, "Corte transversal técnico, con niveles en metros", "Cross section, technical drawing with levels in metres"]
     ]
   },
   {
