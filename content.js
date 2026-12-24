@@ -334,9 +334,7 @@ const PROJECTS = [
       ["motor-radial-despiece.jpg", 3000, 2017, "Despiece del ensamble, con sus 27 elementos numerados", "Exploded view of the assembly, with its 27 components numbered. Labels in Spanish"],
       ["motor-radial-vistas.jpg", 3000, 1210, "Alzado, perfil y planta. Medidas en milímetros", "Front, side and top views. Dimensions in millimetres"],
       ["motor-radial-seccion.jpg", 2400, 1719, "Corte por el eje de los cilindros. En borgoña, el cárter, los cilindros y las culatas cortados", "Section through the cylinder axes. Cut crankcase, cylinders and cylinder heads in burgundy. Labels in Spanish"],
-      { video: ["motor-radial-movimiento.mp4", 600, 576, "El mecanismo en movimiento: vueltas completas del cigüeñal. Video sin sonido", "The mechanism in motion: full turns of the crankshaft. Silent video", "motor-radial-movimiento.jpg"] },
-      "renders",
-      ["motor-radial-render-despiece.jpg", 1238, 832, "Render del despiece, con acabados en metal, latón y cobre", "Render of the exploded view, with metal, brass and copper finishes. Labels in Spanish", true]
+      { video: ["motor-radial-movimiento.mp4", 600, 576, "El mecanismo en movimiento: vueltas completas del cigüeñal. Video sin sonido", "The mechanism in motion: full turns of the crankshaft. Silent video", "motor-radial-movimiento.jpg"] }
     ]
   },
   {
