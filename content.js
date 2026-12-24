@@ -194,7 +194,7 @@ const PROJECTS = [
       es: ["El baserri es el caserío tradicional vasco. La propuesta restaura su fachada y mejora su envolvente según el estándar EnerPHit, la versión de Passivhaus para edificios existentes.", "Adentro se inserta un volumen independiente ordenado por el ken, la medida japonesa de unos 1,80 m. Los tatamis definen el suelo; los paneles correderos shoji, translúcidos, y fusuma, opacos, dividen los espacios.", "Los materiales japoneses se cambian por equivalentes españoles: corcho y esparto en los tatamis, papel de lino o cáñamo en los shoji, castaño o roble en la estructura y fieltro de lana de oveja como aislante. Las uniones kigumi, sin herrajes, y los rieles de madera permiten retirar los paneles sin herramientas.", "El estudio estima un ahorro del 75 al 80 % en el consumo total de energía."],
       en: ["The baserri is the traditional Basque farmhouse. The proposal restores its façade and upgrades its envelope to EnerPHit, the Passivhaus standard for existing buildings.", "Inside, an independent volume is set out on the ken, a Japanese measure of about 1.80 m. Tatami mats define the floor, while sliding panels divide the rooms: translucent shoji and opaque fusuma.", "Japanese materials are replaced by Spanish equivalents: cork and esparto grass in the tatami, linen or hemp paper in the shoji, chestnut or oak in the frame, and sheep’s wool felt as insulation. Kigumi joinery, free of metal fixings, and timber tracks allow the panels to be removed without tools.", "The study estimates a 75 to 80% reduction in total energy use."]
     },
-    tools: ["Revit"],
+    tools: ["Revit", "Illustrator"],
     images: [
       ["baserri-render.jpg", 1248, 832, "Render exterior del baserri restaurado", "Exterior render of the restored farmhouse"],
       "drawings",
@@ -227,7 +227,7 @@ const PROJECTS = [
       es: ["Aclaración: este proyecto no es un diseño enteramente mío. Una parte responde a una directriz de la universidad, y mi trabajo se centró en el modelado BIM, los planos y las imágenes.", "El volumen principal es un espacio libre de 9 m de altura, con tres esquinas de muro cortina curvo. El segundo tiene dos niveles, con unos 1.500 m² entre recepción, cafetería, salones y despachos. En total suman cerca de 1.970 m².", "En el centro, una escalera curva rodea un árbol iluminado por una claraboya. Una rampa con pendiente del 8 % y un ascensor conectan los dos niveles.", "El modelo está georreferenciado en Medellín. Las cubiertas se hicieron por extrusión y las tablas de áreas salen directamente de Revit."],
       en: ["Please note: this is not entirely my own design. It responds in part to a brief set by the university, and my work focused on the BIM model, the drawings and the images.", "The main volume is a clear space 9 m high, with three curved curtain-wall corners. The second has two storeys, with around 1,500 m² of reception, café, classrooms and offices. Together they total close to 1,970 m².", "At its centre, a curved stair wraps around a tree lit by a skylight. A ramp with an 8% gradient and a lift connect the two levels.", "The model is georeferenced in Medellín. The roofs were modelled by extrusion, and the area schedules are generated directly in Revit."]
     },
-    tools: ["Revit"],
+    tools: ["Revit", "Illustrator"],
     images: [
       ["complejo-medellin-render.jpg", 1600, 800, "Fachada sur del volumen principal, con esquinas de vidrio curvo", "South façade of the main volume, with curved glass corners"],
       "drawings",
@@ -264,7 +264,7 @@ const PROJECTS = [
       es: ["El volumen parte de un prisma que se perfora en el primer nivel, se dilata en el segundo y se abre con vacíos verticales.", "La orientación solar y los vientos definieron la implantación: el estudio de asoleación guía la eficiencia energética y el confort de los espacios. El conjunto enlaza equipamientos y lotes de oportunidad del sector.", "El centro une el arte digital con los saberes ancestrales de comunidades indígenas como la Kichwa, que tiene su cabildo de Bogotá en Engativá. La repetición de volúmenes en planta y fachada sigue los patrones de sus tejidos, y la cubierta y el mural interior retoman los rombos y los colores de la chaquira. Un segundo mural, con soles, espirales y formas escalonadas, acompaña el pasillo."],
       en: ["The massing originates in a simple prism, carved away at ground level, extended on the floor above and punctuated by vertical voids.", "Solar orientation and prevailing winds determined the siting, with solar analysis informing both energy performance and occupant comfort. At the urban scale, the scheme connects existing community facilities with underused plots.", "The centre brings digital art together with the ancestral knowledge of Indigenous communities such as the Kichwa, whose Bogotá council is based in Engativá. The repetition of volumes in plan and façade follows the patterns of their weaving, while the roof and the interior mural reinterpret the diamonds and colours of their beadwork. A second mural of suns, spirals and stepped forms runs along the corridor."]
     },
-    tools: ["ArchiCAD", "Twinmotion"],
+    tools: ["ArchiCAD", "Twinmotion", "Illustrator"],
     images: [
       ["maratu-plaza-render.jpg", 1344, 756, "Render de la plaza y la fachada principal", "Exterior render: public plaza and principal façade"],
       "analysis",
@@ -375,7 +375,7 @@ const PROJECTS = [
       es: ["El centro atiende sobre todo a niñas de 6 a 19 años y también recibe a sus hijos pequeños. Los usos se reparten en pabellones alrededor de un espacio central, con límites claros entre lo común y lo privado.", "Cubierta ligera de estructura de madera, muros calados con patrones y sistemas de bajo consumo: recolección de agua lluvia, torre de agua y baños de compostaje."],
       en: ["The centre primarily serves girls aged 6 to 19 and also provides care for students’ young children. The programme is distributed across a series of pavilions set around a central open space, establishing clear thresholds between communal and private areas.", "A lightweight timber roof structure and patterned, perforated walls are combined with low-impact systems, including rainwater harvesting, a water tower and composting toilets."]
     },
-    tools: ["ArchiCAD", "Twinmotion"],
+    tools: ["ArchiCAD", "Twinmotion", "Illustrator"],
     images: [
       ["kurandza-pabellones.jpg", 2200, 1239, "Pabellones de tierra con columnas inclinadas de madera", "Earthen pavilions with raking timber columns"],
       "analysis",
@@ -418,7 +418,7 @@ const PROJECTS = [
       es: ["VR Producciones trabaja con niños, jóvenes y adultos del barrio, pero se reunía en la misma casa donde viven sus integrantes. El proyecto parte de una visita al lugar y de una encuesta a la comunidad.", "El diseño aprovecha el desnivel del lote: abajo quedan la cocina, los baños y la bodega, y arriba el salón con tarima. La estructura es de madera sobre dados de concreto, con cubierta inclinada, y el trabajo incluyó un presupuesto detallado de obra. La propuesta no se construyó."],
       en: ["VR Producciones works with local children, young people and adults, yet had been meeting in its members’ own home. The project grew out of a site visit and a community survey.", "The design exploits the change in level across the site: kitchen, washrooms and storage sit below, with the hall and its stage above. A timber frame rests on concrete footings beneath a monopitch roof, and the work included a detailed construction cost estimate. The proposal was not built."]
     },
-    tools: ["ArchiCAD"],
+    tools: ["ArchiCAD", "Illustrator"],
     images: [
       ["salon-comunal-portada.jpg", 1152, 864, "Render exterior: el salón, el patio y el invernadero", "Exterior render: the hall, yard and greenhouse"],
       "analysis",
@@ -458,7 +458,7 @@ const PROJECTS = [
       es: ["La distribución original obligaba a cruzar zonas de servicio para llegar a los espacios comunes. La cocina y el comedor se reubican para ganar luz, ventilación y relación con el exterior, y los pasillos se reducen. Arriba, dormitorios y baño se redistribuyen en estancias más equilibradas.", "La fachada pasa de verde a crema. El color claro refleja más radiación solar y reduce la ganancia térmica.", "El proyecto pertenece a LNG Arquitectos. Durante mis prácticas hice el modelo BIM y parte de la redistribución de espacios; mi trabajo llegó hasta el diseño y el modelado 3D."],
       en: ["The existing layout required occupants to pass through service areas to reach the communal rooms. The kitchen and dining area were relocated to improve daylight, natural ventilation and the connection with the outdoors, while circulation space was reduced. On the upper floor, the bedrooms and bathroom were reconfigured into better-proportioned rooms.", "The façade was changed from green to cream: the lighter finish has a higher solar reflectance and therefore reduces heat gain through the envelope.", "The project belongs to LNG Arquitectos. During my internship I produced the BIM model and part of the spatial replanning; my involvement was limited to design and 3D modelling."]
     },
-    tools: ["ArchiCAD", "Twinmotion"],
+    tools: ["ArchiCAD", "Twinmotion", "Illustrator"],
     images: [
       ["pedrosillo-calle-3.jpg", 1344, 756, "La casa reformada vista desde la esquina", "The refurbished house seen from the corner"],
       "drawings",
@@ -495,7 +495,7 @@ const PROJECTS = [
       es: ["En la planta baja, la cocina con isla, el comedor y la sala comparten un solo espacio con salida al jardín. Hacia la calle quedan el acceso, la escalera y una alcoba con baño.", "Arriba, dos alcobas miran al jardín y comparten un baño. La tercera, de dos camas, da a la calle y tiene baño propio.", "El proyecto pertenece a LNG Arquitectos. Durante mis prácticas hice el modelo BIM y parte de la redistribución de espacios; mi trabajo llegó hasta el diseño y el modelado 3D."],
       en: ["On the ground floor, an island kitchen, dining area and living room share a single space that opens onto the garden. The entrance, staircase and an en-suite bedroom sit on the street side.", "Upstairs, two bedrooms overlook the garden and share a bathroom. The third, a twin room facing the street, has its own.", "The project belongs to LNG Arquitectos. During my internship I produced the BIM model and part of the spatial replanning; my involvement was limited to design and 3D modelling."]
     },
-    tools: ["ArchiCAD"],
+    tools: ["ArchiCAD", "Illustrator"],
     images: [
       ["ledesma-planta-baja.jpg", 2200, 1287, "Planta baja: zona social abierta al jardín", "Ground floor plan: living areas opening onto the garden"],
       "drawings",
@@ -565,7 +565,7 @@ const PROJECTS = [
       es: ["El proyecto responde a la pendiente del terreno y a la falta de vegetación del sector. Un zócalo de comercio y zonas sociales libera la cubierta para áreas verdes, y el espacio público se compone como una trama de zonas duras y blandas.", "Las tipologías van del apartamento para una persona al de familia, algunas en dos niveles."],
       en: ["The project responds to a sloping site and a marked lack of vegetation in the area. A podium accommodates retail units and communal amenities, the rooftops are given over to planted terraces, and the public realm is composed as an interplay of hard and soft landscaping.", "Dwellings range from single-occupancy units to family apartments, including a number of duplexes."]
     },
-    tools: ["ArchiCAD", "Twinmotion"],
+    tools: ["ArchiCAD", "Twinmotion", "Illustrator"],
     images: [
       ["san-cristobal-conjunto.jpg", 2200, 1228, "Vista general del conjunto, con cubiertas y balcones verdes", "General view of the scheme, with planted roofs and balconies"],
       "analysis",
@@ -640,7 +640,7 @@ const PROJECTS = [
       es: ["La ampliación lleva parte de la fachada principal hasta el límite del lote. Se entra por un patio con jardín, y un corredor exterior conduce hasta la zona social.", "La sala y el comedor se rehabilitan como un solo espacio con cocina en isla, abierto con ventanales al patio de la piscina. Las cuatro alcobas se reparten a ambos lados.", "El proyecto pertenece a LNG Arquitectos. Durante mis prácticas hice el modelo BIM, el recorrido virtual y parte de la redistribución de espacios; mi trabajo llegó hasta el diseño y el modelado 3D."],
       en: ["The extension brings part of the main façade out to the plot boundary. The entrance is through a planted courtyard, where an outdoor path leads to the living areas.", "The living and dining rooms are refurbished as a single space with an island kitchen, fully glazed towards the pool courtyard. The four bedrooms are arranged on either side.", "The project belongs to LNG Arquitectos. During my internship I produced the BIM model, the virtual walkthrough and part of the spatial replanning; my involvement was limited to design and 3D modelling."]
     },
-    tools: ["ArchiCAD", "Twinmotion"],
+    tools: ["ArchiCAD", "Twinmotion", "Illustrator"],
     images: [
       ["cubo-del-vino-portada.jpg", 1280, 720, "La sala, abierta al patio de la piscina", "The living room, opening onto the pool courtyard"],
       "drawings",
@@ -675,7 +675,7 @@ const PROJECTS = [
       es: ["Las dos propuestas separan la zona social de las alcobas y abren la sala hacia el jardín. En la primera, los cuartos forman un ala en L; en la segunda, cruzan el volumen principal en T.", "Un porche prolonga la sala hacia el exterior y una cubierta de teja de poca pendiente une los dos volúmenes.", "El proyecto pertenece a LNG Arquitectos. Durante mis prácticas hice el modelo BIM y parte de la distribución de espacios; mi trabajo llegó hasta el diseño y el modelado 3D."],
       en: ["Both options separate the living areas from the bedrooms and open the living room onto the garden. In the first, the bedrooms form an L-shaped wing; in the second, they cross the main volume in a T.", "A porch extends the living room outdoors, and a low-pitched tiled roof brings the two volumes together.", "The project belongs to LNG Arquitectos. During my internship I produced the BIM model and part of the spatial planning; my involvement was limited to design and 3D modelling."]
     },
-    tools: ["ArchiCAD"],
+    tools: ["ArchiCAD", "Illustrator"],
     images: [
       ["aldeadavila-exterior.jpg", 800, 540, "Modelo 3D de la propuesta en T", "3D model of the T-shaped option"],
       "drawings",
@@ -707,7 +707,7 @@ const PROJECTS = [
       es: ["La distribución amplía los espacios de uso diario para que la casa sea cómoda. El segundo piso reúne las alcobas alrededor de un baño compartido."],
       en: ["The layout gives generous proportions to the principal living spaces. On the upper floor, the bedrooms are arranged around a shared bathroom."]
     },
-    tools: ["Revit"],
+    tools: ["Revit", "Illustrator"],
     images: [
       ["casa-eclectica-1.jpg", 1600, 1067, "Render principal", "Main render"],
       ["casa-eclectica-2.jpg", 1600, 1067, "Fachada", "Façade"],
@@ -732,7 +732,7 @@ const PROJECTS = [
       es: ["Cada pieza es una familia paramétrica: se ajusta a las medidas del espacio y conserva sus proporciones y su documentación técnica.", "Las familias se integran en modelos BIM residenciales para dimensionar, documentar y visualizar el mueble en su lugar."],
       en: ["Each piece is developed as a parametric family that adapts to the dimensions of the space while preserving its proportions and associated technical documentation.", "The families can be integrated into residential BIM models, allowing each piece to be dimensioned, documented and visualised in context."]
     },
-    tools: ["Revit", "Solid Edge"],
+    tools: ["Revit", "Solid Edge", "Illustrator"],
     images: [
       ["mobiliario-1.jpg", 1600, 1067, "Render de la cocina", "Kitchen render"],
       ["mobiliario-2.jpg", 1600, 1067, "Versión en L", "L-shaped configuration"],
@@ -757,7 +757,7 @@ const PROJECTS = [
       es: ["El mobiliario se diseña a medida como familias de Revit: reservados, mesas, sillas, barra y vitrina para copas."],
       en: ["All joinery and loose furniture is purpose-designed and modelled as Revit families, including the booths, tables, chairs, bar counter and glassware display cabinet."]
     },
-    tools: ["Revit"],
+    tools: ["Revit", "Illustrator"],
     images: [
       ["cafeteria-1.jpg", 1600, 1067, "Render principal", "Main render"],
       ["cafeteria-2.jpg", 1600, 1067, "Barra", "Bar"],
@@ -782,7 +782,7 @@ const PROJECTS = [
       es: ["El primer nivel reúne los espacios comunes a doble altura. Arriba, los apartamentos se reparten alrededor del atrio, en diálogo con la obra de Tadao Ando."],
       en: ["Double-height communal spaces occupy the ground floor. Above, the apartments are arranged around the atrium in a composition informed by the work of Tadao Ando."]
     },
-    tools: ["Revit"],
+    tools: ["Revit", "Illustrator"],
     images: [
       ["torre-1.jpg", 1600, 1067, "Render principal", "Main render"],
       ["torre-2.jpg", 1600, 1067, "Atrio", "Atrium"],
@@ -807,7 +807,7 @@ const PROJECTS = [
       es: ["Ventanas, puertas y barandas se modelan pieza por pieza según su ficha de diseño, y el ladrillo sigue el contorno de cada vano."],
       en: ["Windows, doors and balustrades are individually modelled from their specification sheets, with the brickwork following the contour of each opening."]
     },
-    tools: ["Revit"],
+    tools: ["Revit", "Illustrator"],
     images: [
       ["valquiria-1.jpg", 1600, 1067, "Render principal", "Main render"],
       ["valquiria-2.jpg", 1600, 1067, "Fachada", "Façade"],
@@ -832,7 +832,7 @@ const PROJECTS = [
       es: ["La metodología lleva el modelo de Autodesk Revit a DIALux evo y contrasta la simulación con mediciones de luxómetro. Sirve para evaluar la luz natural y artificial y apoyar la conservación preventiva.", "Es el trabajo fin de máster del MIRDIA (universidades de Almería, Málaga y Córdoba). La defensa está prevista para febrero de 2027."],
       en: ["The workflow transfers the Autodesk Revit model to DIALux evo and validates the simulation against on-site illuminance measurements. Both daylight and electric lighting are assessed in support of preventive conservation.", "The project forms my master’s thesis for the MIRDIA programme, run jointly by the universities of Almería, Málaga and Córdoba. The defence is scheduled for February 2027."]
     },
-    tools: ["Revit", "DIALux evo", "Twinmotion"],
+    tools: ["Revit", "DIALux evo", "Twinmotion", "Illustrator"],
     images: [
       ["museo-colonial-1.jpg", 1600, 1067, "Render principal", "Main render"],
       ["museo-colonial-2.jpg", 1600, 1067, "Simulación lumínica", "Lighting simulation"],
