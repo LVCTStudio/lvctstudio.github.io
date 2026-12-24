@@ -89,7 +89,7 @@ const TEXT = {
     },
     sheet: { close: "Cerrar", context: "Contexto", place: "Lugar", year: "Año", type: "Tipo", role: "Mi trabajo", team: "Equipo", author: "Autoría del proyecto", tools: "Herramientas", analysis: "Análisis del sector", drawings: "Planimetría", renders: "Renders", swot: "Matriz FODA", swotCols: ["Debilidades", "Fortalezas", "Oportunidades", "Amenazas"], prev: "Anterior", next: "Siguiente" },
     creditTitle: "Uso de IA en los renders",
-    credit: "Los proyectos académicos están diseñados y modelados en 3D por mí o con mi equipo. Los que desarrollé en equipo son: Vivienda San Cristóbal I y II, con la arquitecta Luisa Toca; el Centro de Aprendizaje Kurandza, con las arquitectas Luisa Toca y Suzanne Sanchez; y el Salón Comunal VR Producciones, con los arquitectos Luisa Toca, Suzanne Sanchez, Juan Camilo Riaño, Sofia Cortés y Sebastian Urrea. La Rehabilitación de un baserri la desarrollé en equipo durante el máster. Los proyectos de Pedrosillo y Cubo de Tierra del Vino pertenecen a LNG Arquitectos: durante mis prácticas hice el modelo BIM y parte de la redistribución. Las imágenes originales salen de esos modelos. La inteligencia artificial se usó solo como herramienta final, para mejorar las texturas, los materiales y el entorno, y dar más realismo.",
+    credit: "Los proyectos académicos están diseñados y modelados en 3D por mí o con mi equipo. Los que desarrollé en equipo son: la Rehabilitación de un baserri, con la colaboración de Pelayo Bolland Valbuena y Eva María Gómez Arévalo; Vivienda San Cristóbal I y II, con la arquitecta Luisa Toca; el Centro de Aprendizaje Kurandza, con las arquitectas Luisa Toca y Suzanne Sanchez; y el Salón Comunal VR Producciones, con los arquitectos Luisa Toca, Suzanne Sanchez, Juan Camilo Riaño, Sofia Cortés y Sebastian Urrea. La Rehabilitación de un baserri la desarrollé en equipo durante el máster. Los proyectos de Pedrosillo y Cubo de Tierra del Vino pertenecen a LNG Arquitectos: durante mis prácticas hice el modelo BIM y parte de la redistribución. Las imágenes originales salen de esos modelos. La inteligencia artificial se usó solo como herramienta final, para mejorar las texturas, los materiales y el entorno, y dar más realismo.",
     privacy: "Política de privacidad",
     top: "Volver arriba"
   },
@@ -150,7 +150,7 @@ const TEXT = {
     },
     sheet: { close: "Close", context: "Context", place: "Location", year: "Year", type: "Typology", role: "Scope of work", team: "Project team", author: "Project by", tools: "Software", analysis: "Site analysis", drawings: "Drawings", renders: "Visualisations", swot: "SWOT analysis", swotCols: ["Weaknesses", "Strengths", "Opportunities", "Threats"], prev: "Previous", next: "Next" },
     creditTitle: "Use of AI in the renders",
-    credit: "The academic projects were designed and 3D modelled by me or with my team. Those developed as a team are: San Cristóbal Housing I & II, with architect Luisa Toca; the Kurandza Learning Centre, with architects Luisa Toca and Suzanne Sanchez; and the VR Producciones Community Hall, with architects Luisa Toca, Suzanne Sanchez, Juan Camilo Riaño, Sofia Cortés and Sebastian Urrea. The Retrofit of a Basque Farmhouse was developed by a team during my master’s degree. The Pedrosillo and Cubo de Tierra del Vino projects belong to LNG Arquitectos: during my internship I produced the BIM model and part of the spatial replanning. The original images come from those models. Artificial intelligence was used only as a finishing tool, to refine textures, materials and surroundings and to heighten realism.",
+    credit: "The academic projects were designed and 3D modelled by me or with my team. Those developed as a team are: the Retrofit of a Basque Farmhouse, in collaboration with Pelayo Bolland Valbuena and Eva María Gómez Arévalo; San Cristóbal Housing I & II, with architect Luisa Toca; the Kurandza Learning Centre, with architects Luisa Toca and Suzanne Sanchez; and the VR Producciones Community Hall, with architects Luisa Toca, Suzanne Sanchez, Juan Camilo Riaño, Sofia Cortés and Sebastian Urrea. The Retrofit of a Basque Farmhouse was developed by a team during my master’s degree. The Pedrosillo and Cubo de Tierra del Vino projects belong to LNG Arquitectos: during my internship I produced the BIM model and part of the spatial replanning. The original images come from those models. Artificial intelligence was used only as a finishing tool, to refine textures, materials and surroundings and to heighten realism.",
     privacy: "Privacy policy",
     top: "Back to top"
   }
@@ -185,6 +185,7 @@ const PROJECTS = [
     type: { es: "Rehabilitación energética de patrimonio", en: "Energy retrofit of a heritage building" },
     place: { es: "Norte de España", en: "Northern Spain" },
     role: { es: "Modelo BIM, axonometrías y sistema modular interior", en: "BIM model, axonometric drawings and modular interior system" },
+    team: { es: "Arquitecta Laura Camargo, con la colaboración de Pelayo Bolland Valbuena y Eva María Gómez Arévalo", en: "Architect Laura Camargo, in collaboration with Pelayo Bolland Valbuena and Eva María Gómez Arévalo" },
     summary: {
       es: "Una caja dentro de otra: el caserío conserva su piedra por fuera y recibe por dentro una casa modular de madera.",
       en: "A box within a box: the farmhouse keeps its stone shell and receives a modular timber house inside."
@@ -204,7 +205,9 @@ const PROJECTS = [
       ["baserri-corte-detallado.jpg", 2800, 1273, "Corte transversal: en rosa, los muros de piedra existentes; en madera, la estructura y la caja interior. Niveles en metros", "Cross section: existing stone walls in pink; timber frame and inner box in wood tones. Levels in metres"],
       ["baserri-shoji-despiece.jpg", 2480, 1430, "Panel shoji, translúcido, y sus capas. Medidas en milímetros", "Translucent shoji panel and its layers. Dimensions in millimetres", "small"],
       ["baserri-fusuma-despiece.jpg", 2480, 1430, "Panel fusuma, opaco, y sus capas. Medidas en milímetros", "Opaque fusuma panel and its layers. Dimensions in millimetres", "small", "end"],
-      ["baserri-tatami-color.jpg", 2480, 1500, "Tatami con materiales españoles: esparto, corcho y bastidor de castaño o roble", "Tatami in Spanish materials: esparto, cork and a chestnut or oak frame", true]
+      ["baserri-tatami-color.jpg", 2480, 1500, "Tatami con materiales españoles: esparto, corcho y bastidor de castaño o roble", "Tatami in Spanish materials: esparto, cork and a chestnut or oak frame", true],
+      "renders",
+      ["baserri-corte-render.jpg", 1479, 672, "Corte en perspectiva: los muros de piedra existentes y la casa de madera en el interior", "Sectional render: the existing stone walls and the timber house within"]
     ]
   },
   {
