@@ -335,11 +335,14 @@ const PROJECTS = [
       ["kurandza-pabellones.jpg", 2200, 1239, "Pabellones de tierra con columnas inclinadas de madera", "Earthen pavilions with raking timber columns"],
       "analysis",
       ["kurandza-concepto.jpg", 1200, 900, "Concepto: un espacio central y, alrededor, los usos repartidos en pabellones", "Concept: a central space with the programme distributed around it in pavilions"],
+      ["kurandza-llenos-vacios.jpg", 2400, 1581, "Llenos y vacíos: en borgoña, las viviendas existentes; en crema, los pabellones del centro", "Figure-ground plan: existing houses in burgundy, the centre’s pavilions in cream"],
       { note: {
         es: ["El predio está en Chivonguene, en la provincia de Gaza, Mozambique. El análisis topográfico muestra un terreno sin pendientes significativas ni irregularidades que dificulten la intervención.", "El proyecto parte de un espacio central desde el que se reparten los usos. Esa fragmentación crea pequeños aislamientos que separan lo común de lo privado."],
         en: ["The site is in Chivonguene, in Mozambique’s Gaza Province. Topographic analysis shows level ground, with no significant slopes or irregularities to hinder construction.", "The project grows from a central space around which the programme is distributed. This fragmentation creates small buffers between communal and private areas."]
       } },
       "drawings",
+      ["kurandza-implantacion.jpg", 2400, 1687, "Implantación entre la calle 221 y la calle 222, con el parque al frente. Los círculos marcan los detalles de suelo", "Site plan between Calle 221 and Calle 222, with the park opposite. Circles mark the paving details"],
+      ["kurandza-materiales-suelo.jpg", 2400, 1665, "Detalles de suelo: texturas de andenes, calles, senderos y zonas verdes", "Paving details: textures for pavements, streets, paths and planted areas"],
       ["kurandza-corte-m.jpg", 2312, 1215, "Corte constructivo: cubierta de paja, columnas inclinadas, muros de tierra calados y cimentación", "Construction section: thatched roof, raking columns, perforated earth walls and foundations"],
       ["kurandza-torre-esquema.png", 471, 370, "Esquema de la torre: recolección de lluvia y niebla, filtrado y llave de agua potable", "Tower diagram: rain and fog collection, filtration and drinking-water tap"],
       ["kurandza-tanque.jpg", 1120, 736, "Tanque recolector de agua lluvia: corte del foso, la bomba y el grifo", "Rainwater storage tank: section through the pit, pump and tap"],
