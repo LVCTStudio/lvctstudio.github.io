@@ -774,7 +774,9 @@ const PROJECTS = [
       ["cocina-l-corte-a-nogal.jpg", 3001, 1967, "Cocina en L: corte A, brazo principal", "L-shaped kitchen: section A, main run", true],
       ["cocina-l-corte-b-nogal.jpg", 2999, 1904, "Cocina en L: corte B, brazo secundario", "L-shaped kitchen: section B, secondary run", true],
       ["cocina-l-despiece-nogal.jpg", 3000, 2535, "Cocina en L: despiece", "L-shaped kitchen: exploded view", true],
-      ["cocina-l-torres-nogal.jpg", 3000, 1152, "Cocina en L: opciones de torre con nevera o con lavadora", "L-shaped kitchen: tall unit options with fridge or washing machine", true]
+      ["cocina-l-torres-nogal.jpg", 3000, 1152, "Cocina en L: opciones de torre con nevera o con lavadora", "L-shaped kitchen: tall unit options with fridge or washing machine", true],
+      "renders",
+      ["cocina-l-render-axonometrico.jpg", 1344, 756, "Cocina en L: vista general", "L-shaped kitchen: overall view", true]
     ]
   },
   {
