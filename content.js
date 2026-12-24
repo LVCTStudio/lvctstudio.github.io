@@ -197,13 +197,13 @@ const PROJECTS = [
     images: [
       ["baserri-axonometria-color.jpg", 2180, 1510, "El baserri restaurado por fuera", "The restored exterior of the farmhouse"],
       "drawings",
-      ["baserri-caja-color.jpg", 2360, 1400, "Caja dentro de la caja: en borgoña, los muros existentes; en madera, la intervención", "Box within a box: existing walls in burgundy, the intervention in timber tones"],
+      ["baserri-caja-madera.jpg", 2360, 1400, "Caja dentro de la caja: en borgoña, los muros existentes; en madera, la intervención", "Box within a box: existing walls in burgundy, the intervention in timber tones"],
       ["baserri-existente-color.jpg", 2600, 3496, "Estado existente", "Existing building", "small"],
       ["baserri-intervencion-color.jpg", 2600, 3496, "Con la intervención interior", "With the interior intervention", "small", "end"],
       ["baserri-corte-detallado.jpg", 2800, 1273, "Corte transversal: en rosa, los muros de piedra existentes; en madera, la estructura y la caja interior. Niveles en metros", "Cross section: existing stone walls in pink; timber frame and inner box in wood tones. Levels in metres"],
-      ["baserri-shoji.jpg", 1700, 907, "Panel shoji, translúcido, y sus capas. Medidas en milímetros", "Translucent shoji panel and its layers. Dimensions in millimetres", "small"],
-      ["baserri-fusuma.jpg", 1700, 919, "Panel fusuma, opaco, y sus capas. Medidas en milímetros", "Opaque fusuma panel and its layers. Dimensions in millimetres", "small", "end"],
-      ["baserri-tatami.jpg", 957, 675, "Tatami con materiales españoles: esparto, corcho y bastidor de castaño o roble", "Tatami in Spanish materials: esparto, cork and a chestnut or oak frame", true]
+      ["baserri-shoji-color.jpg", 2480, 1330, "Panel shoji, translúcido, y sus capas. Medidas en milímetros", "Translucent shoji panel and its layers. Dimensions in millimetres", "small"],
+      ["baserri-fusuma-color.jpg", 2480, 1330, "Panel fusuma, opaco, y sus capas. Medidas en milímetros", "Opaque fusuma panel and its layers. Dimensions in millimetres", "small", "end"],
+      ["baserri-tatami-color.jpg", 2480, 1500, "Tatami con materiales españoles: esparto, corcho y bastidor de castaño o roble", "Tatami in Spanish materials: esparto, cork and a chestnut or oak frame", true]
     ]
   },
   {
