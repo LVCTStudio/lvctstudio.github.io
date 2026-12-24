@@ -235,7 +235,7 @@ const PROJECTS = [
         en: ["Site visits and residents’ surveys revealed a shortage of cultural and educational spaces, ageing facilities, and parks that are poorly lit and feel unsafe.", "The project responds with exhibition rooms and workshops open to emerging artists and Indigenous communities, and with a public realm for play, exercise and gathering at every age."]
       } },
       ["maratu-vias.jpg", 900, 900, "Vías principales y lote del proyecto", "Main roads and project site", "small"],
-      ["maratu-llenos.jpg", 900, 900, "Llenos y vacíos", "Figure-ground plan", "small"],
+      ["maratu-llenos-color.jpg", 1800, 1800, "Llenos y vacíos", "Figure-ground plan", "small"],
       ["maratu-equipamientos.jpg", 900, 900, "Equipamientos, parques y lote del proyecto", "Community facilities, parks and project site", "small"],
       ["maratu-analisis-asoleacion.jpg", 1462, 1104, "Análisis de asoleación y vientos", "Solar path and wind analysis"],
       ["maratu-analisis-usos.jpg", 1462, 1104, "Análisis de usos del suelo en el barrio", "Neighbourhood land-use analysis"],
@@ -478,7 +478,7 @@ const PROJECTS = [
     images: [
       ["centro-acogida-exterior-3.jpg", 1344, 757, "El centro visto desde el parque", "The centre seen from the park"],
       "analysis",
-      ["centro-acogida-llenos-vacios.jpg", 1096, 1257, "Llenos y vacíos del sector, entre la avenida Calle 45 y la Diagonal 40A", "Figure-ground plan of the area between Avenida Calle 45 and Diagonal 40A"],
+      ["centro-acogida-llenos-vacios-color.jpg", 2192, 2514, "Llenos y vacíos del sector, entre la avenida Calle 45 y la Diagonal 40A", "Figure-ground plan of the area between Avenida Calle 45 and Diagonal 40A"],
       "drawings",
       ["centro-acogida-planta-1-blanco.jpg", 1269, 1564, "Primer nivel: jardín infantil, cafetería y recibidor", "Ground floor: nursery, café and entrance lobby", "small"],
       ["centro-acogida-planta-5-blanco.jpg", 1269, 1564, "Quinto nivel: apartamento, coworking, salón de juegos y balcón", "Fifth level: apartment, co-working space, games room and balcony", "small"],
