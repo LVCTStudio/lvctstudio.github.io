@@ -200,7 +200,7 @@ const PROJECTS = [
       ["baserri-caja.jpg", 1900, 1122, "Caja dentro de la caja: en negro, los muros existentes; en rojo, la intervención", "Box within a box: existing walls in black, the intervention in red"],
       ["baserri-existente.jpg", 1300, 1800, "Estado existente", "Existing building", "small"],
       ["baserri-intervencion.jpg", 1300, 1795, "Con la intervención interior", "With the interior intervention", "small", "end"],
-      ["baserri-corte.jpg", 1900, 661, "Corte transversal, con niveles en metros", "Cross section, levels in metres"],
+      ["baserri-corte-detallado.jpg", 2800, 1273, "Corte transversal: en rosa, los muros de piedra existentes; en madera, la estructura y la caja interior. Niveles en metros", "Cross section: existing stone walls in pink; timber frame and inner box in wood tones. Levels in metres"],
       ["baserri-shoji.jpg", 1700, 907, "Panel shoji, translúcido, y sus capas. Medidas en milímetros", "Translucent shoji panel and its layers. Dimensions in millimetres", "small"],
       ["baserri-fusuma.jpg", 1700, 919, "Panel fusuma, opaco, y sus capas. Medidas en milímetros", "Opaque fusuma panel and its layers. Dimensions in millimetres", "small", "end"],
       ["baserri-tatami.jpg", 957, 675, "Tatami con materiales españoles: esparto, corcho y bastidor de castaño o roble", "Tatami in Spanish materials: esparto, cork and a chestnut or oak frame", true]
