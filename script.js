@@ -53,7 +53,7 @@
   // Una imagen grande y lo justo de texto; el resto está en la ficha
   const card = (p, tag = "article") => `<${tag} class="card"><figure>${img(p.images[0])}</figure>
       <div><h3><button type="button" data-open="${p.id}">${p.title[lang]}</button></h3>
-      <p>${p.type[lang]}. ${[p.place[lang], p.year].filter(Boolean).join(", ")}</p><p>${p.context[lang].split(",")[0]}</p></div></${tag}>`;
+      <p>${p.type[lang]}. ${[p.place?.[lang], p.year].filter(Boolean).join(", ")}</p><p>${p.context[lang].split(",")[0]}</p></div></${tag}>`;
 
   // Un grupo a la vez: así nadie recorre toda la carrera para llegar a lo demás
   function renderGroups() {
@@ -109,7 +109,7 @@
     const p = list[i], s = t().sheet;
     const prev = list[(i - 1 + list.length) % list.length];
     const next = list[(i + 1) % list.length];
-    const facts = [[s.type, p.type[lang]], [s.context, p.context[lang]], [s.place, p.place[lang]], [s.year, p.year], [s.role, p.role[lang]], [s.author, p.author?.[lang]], [s.team, p.team?.[lang]], [s.tools, p.tools.join(", ")]].filter(([, v]) => v);
+    const facts = [[s.type, p.type[lang]], [s.context, p.context[lang]], [s.place, p.place?.[lang]], [s.year, p.year], [s.role, p.role[lang]], [s.author, p.author?.[lang]], [s.team, p.team?.[lang]], [s.tools, p.tools.join(", ")]].filter(([, v]) => v);
     const [cover, ...rest] = p.images;
     // Análisis, planimetría y renders: cada texto suelto en images abre una parte
     const groups = [];

@@ -311,6 +311,32 @@ const PROJECTS = [
     ]
   },
   {
+    id: "motor-radial",
+    group: "master",
+    context: { es: "Trabajo académico del máster MIRDIA, asignatura Diseño Asistido por Ordenador", en: "Coursework for the MIRDIA master’s degree, Computer-Aided Design module" },
+    year: "2026",
+    title: { es: "Motor radial de seis cilindros", en: "Six-Cylinder Radial Engine" },
+    type: { es: "Diseño mecánico asistido por computador", en: "Computer-aided mechanical design" },
+    role: { es: "Modelado 3D pieza por pieza, ensamblaje y planos", en: "Part-by-part 3D modelling, assembly and drawings" },
+    summary: {
+      es: "Un motor a escala reducida modelado pieza por pieza y armado en un solo ensamble, con 27 elementos distintos.",
+      en: "A small-scale engine modelled part by part and brought together in a single assembly of 27 different components."
+    },
+    text: {
+      es: ["Cada pieza se modela por separado en Solid Edge: base, soportes, cárter, cilindros, culatas, pistones, bielas, cigüeñal, válvula y volante. Después se une a las demás con relaciones de posición, junto con rodamientos, tornillos y pasadores normalizados.", "Seis cilindros se reparten cada 60° alrededor del cárter. Sus bielas, de 60 mm entre centros, llegan a un mismo cubo sobre el cigüeñal, y cada pistón, de 32 mm de diámetro, recorre 36 mm.", "El conjunto mide 264 mm de ancho y 268 mm de alto, sobre una base de 230 × 180 mm. Las láminas parten del ensamble original, redibujado con el lenguaje gráfico del portafolio."],
+      en: ["Each part is modelled separately in Solid Edge: base, supports, crankcase, cylinders, cylinder heads, pistons, connecting rods, crankshaft, valve and flywheel. The parts are then assembled using positional relationships, together with standard bearings, screws and pins.", "Six cylinders are set out at 60° intervals around the crankcase. Their connecting rods, 60 mm between centres, meet at a single hub on the crankshaft, and each 32 mm piston has a stroke of 36 mm.", "The assembly is 264 mm wide and 268 mm high, on a 230 × 180 mm base. The sheets are taken from the original assembly and redrawn in the portfolio’s graphic language."]
+    },
+    tools: ["Solid Edge", "Illustrator"],
+    images: [
+      ["motor-radial-portada.jpg", 2400, 1791, "El motor armado, con el volante en primer plano", "The assembled engine, with the flywheel in the foreground"],
+      "drawings",
+      ["motor-radial-despiece.jpg", 3000, 2017, "Despiece del ensamble, con sus 27 elementos numerados", "Exploded view of the assembly, with its 27 components numbered. Labels in Spanish"],
+      ["motor-radial-vistas.jpg", 3000, 1210, "Alzado, perfil y planta. Medidas en milímetros", "Front, side and top views. Dimensions in millimetres"],
+      ["motor-radial-seccion.jpg", 2400, 1719, "Corte por el eje de los cilindros. En borgoña, el cárter, los cilindros y las culatas cortados", "Section through the cylinder axes. Cut crankcase, cylinders and cylinder heads in burgundy. Labels in Spanish"],
+      { video: ["motor-radial-movimiento.mp4", 600, 576, "El mecanismo en movimiento: vueltas completas del cigüeñal. Video sin sonido", "The mechanism in motion: full turns of the crankshaft. Silent video", "motor-radial-movimiento.jpg"] }
+    ]
+  },
+  {
     id: "mercado-el-cacique",
     group: "degree",
     context: { es: "Proyecto académico, noveno semestre, Universidad Católica de Colombia", en: "Academic project, ninth semester, Universidad Católica de Colombia" },
