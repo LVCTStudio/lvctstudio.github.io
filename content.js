@@ -427,7 +427,7 @@ const PROJECTS = [
       ["pedrosillo-planta-antes-color.jpg", 1985, 1950, "Antes: planta baja", "Existing: ground floor plan"],
       ["pedrosillo-planta-baja-vegetacion.jpg", 1701, 1701, "Después: planta baja", "Proposed: ground floor plan", "pair"],
       ["pedrosillo-primera-planta-vegetacion.jpg", 1701, 1701, "Primera planta propuesta, con medidas en metros", "Proposed first floor plan, dimensions in metres"],
-      ["pedrosillo-corte-color.jpg", 2400, 1427, "Sección transversal", "Cross section"],
+      ["pedrosillo-corte-detallado.jpg", 2800, 1645, "Sección transversal", "Cross section"],
       "renders",
       ["pedrosillo-aerea-3.jpg", 1344, 756, "Vista aérea de la casa, el jardín y el muro bajo de ladrillo", "Aerial view of the house, garden and low brick wall", true]
     ]
