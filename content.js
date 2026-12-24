@@ -328,7 +328,7 @@ const PROJECTS = [
     },
     tools: ["Solid Edge", "Illustrator"],
     images: [
-      ["motor-radial-render-soporte.jpg", 1158, 864, "Render del motor armado, con acabados en metal y latón", "Render of the assembled engine, with metal and brass finishes"],
+      ["motor-radial-render-mate.jpg", 1158, 864, "Render del motor armado, con acabados en metal y latón", "Render of the assembled engine, with metal and brass finishes"],
       "drawings",
       ["motor-radial-portada.jpg", 2400, 1791, "Vista del conjunto, con un color para cada grupo de piezas", "View of the whole assembly, with parts colour-coded by group"],
       ["motor-radial-despiece.jpg", 3000, 2017, "Despiece del ensamble, con sus 27 elementos numerados", "Exploded view of the assembly, with its 27 components numbered. Labels in Spanish"],
