@@ -744,7 +744,6 @@ const PROJECTS = [
   {
     id: "mobiliario",
     group: "own",
-    progress: true,
     context: { es: "Proyecto propio", en: "Independent project" },
     year: "2026",
     title: { es: "Mobiliario paramétrico", en: "Parametric furniture" },
@@ -761,7 +760,7 @@ const PROJECTS = [
     },
     tools: ["Revit", "Solid Edge", "Illustrator"],
     images: [
-      ["mobiliario-1.jpg", 1600, 1067, "Render de la cocina", "Kitchen render"],
+      ["cocina-l-axonometria.jpg", 2400, 1599, "Cocina en L: axonometría", "L-shaped kitchen: axonometric view"],
       "drawings",
       ["cocina-lineal-planta.jpg", 2999, 2554, "Cocina lineal: planta. Muros de contexto", "Linear kitchen: plan. Walls shown for context", true],
       ["cocina-lineal-alzado.jpg", 3001, 1854, "Cocina lineal: alzado", "Linear kitchen: elevation", true],
@@ -771,10 +770,7 @@ const PROJECTS = [
       ["cocina-l-planta.jpg", 3000, 2715, "Cocina en L: planta. Muros de contexto", "L-shaped kitchen: plan. Walls shown for context", true],
       ["cocina-l-corte-a.jpg", 3001, 1967, "Cocina en L: corte A, brazo principal", "L-shaped kitchen: section A, main run", true],
       ["cocina-l-corte-b.jpg", 2999, 1904, "Cocina en L: corte B, brazo secundario", "L-shaped kitchen: section B, secondary run", true],
-      ["cocina-l-despiece.jpg", 3000, 2535, "Cocina en L: despiece", "L-shaped kitchen: exploded view", true],
-      "renders",
-      ["mobiliario-2.jpg", 1600, 1067, "Versión en L", "L-shaped configuration"],
-      ["mobiliario-3.jpg", 1600, 1067, "Mueble de baño", "Vanity unit"]
+      ["cocina-l-despiece.jpg", 3000, 2535, "Cocina en L: despiece", "L-shaped kitchen: exploded view", true]
     ]
   },
   {
