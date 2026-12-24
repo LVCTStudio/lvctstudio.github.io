@@ -246,7 +246,7 @@ const PROJECTS = [
       ["maratu-volumen-4-color.jpg", 1800, 1440, "4. Vacíos verticales y volumen final", "4. Vertical voids and final volume", "small"],
       ["maratu-volumetria-explotada-color.jpg", 2600, 1963, "Volumetría explotada: los edificios y el espacio público que los une", "Exploded massing: the buildings and the public realm that connects them"],
       ["maratu-volumetria-final-color.jpg", 2600, 1963, "Proyecto final implantado en el barrio", "Final scheme within its neighbourhood"],
-      ["maratu-planta-color.jpg", 2600, 1591, "Planta del primer nivel y espacio público", "Ground floor plan and public realm", true],
+      ["maratu-planta-gris.jpg", 2600, 1591, "Planta del primer nivel y espacio público", "Ground floor plan and public realm", true],
       { full: true, note: {
         es: ["En el primer nivel están las salas de exposición audiovisual, los talleres de creación y aprendizaje, la cafetería, los cuartos técnicos y los servicios. En el segundo y el tercero se suman las salas de exposición temporal, los auditorios, el restaurante comunitario y las oficinas."],
         en: ["The ground floor houses audiovisual exhibition rooms, creative and learning workshops, the café, plant rooms and washrooms. The two upper floors add temporary exhibition rooms, auditoria, a community restaurant and offices."]
