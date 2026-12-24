@@ -148,6 +148,7 @@
       <div class="sheet-body">
         <h2 id="sheet-title">${p.title[lang]}</h2>
         <p class="sum">${p.summary[lang]}</p>
+        ${window.likeButton?.(p.id, s) || ""}
         ${cover ? `<figure>${img(cover, false)}${caption(cover)}</figure>` : ""}
         <dl class="facts">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>
         <div class="prose">${p.text[lang].map((x) => `<p>${x}</p>`).join("")}</div>
@@ -164,6 +165,7 @@
     current = id;
     if (!inGroup(group).includes(p)) { group = p.group; renderGroups(); }
     fillSheet(id);
+    window.countProject?.(id);
     if (!sheet.open) sheet.showModal();
     sheet.scrollTop = 0;
     sheet.querySelector(".close").focus({ preventScroll: true });

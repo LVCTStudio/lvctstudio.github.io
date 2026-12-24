@@ -13,6 +13,10 @@ const STUDIO = {
   // botón abre el correo de la persona con el mensaje ya escrito.
   formEndpoint: "https://formspree.io/f/mljnojpe",
 
+  // Conteo de visitas y pregunta de entrada: código de la cuenta en goatcounter.com
+  // (en lvctstudio.goatcounter.com el código es "lvctstudio"). Vacío = apagado.
+  goatcounter: "",
+
   // Si quedan vacíos, no se muestran.
   whatsapp: "_lvct.222_",    // nombre de usuario sin @, o número con indicativo: "57300..."
   links: { LinkedIn: "https://www.linkedin.com/in/laura-valentina-camargo-toro-14046021b/", Instagram: "", Behance: "" },
@@ -30,6 +34,23 @@ const STUDIO = {
 
   // Datos que la política de privacidad debe incluir (Decreto 1377 de 2013, art. 13).
   legal: { address: "", phone: "", effective: { es: "22 de diciembre de 2026", en: "22 December 2026" } }
+};
+
+/* PREGUNTA DE ENTRADA. "names" es como se ven las respuestas en GoatCounter. */
+const WELCOME = {
+  names: { reclutador: "Reclutador", cliente: "Cliente", estudiante: "Estudiante", otro: "Otro", omitida: "Saltó la pregunta" },
+  es: {
+    title: "¿Quién me visita?",
+    lead: "Es opcional y anónimo: me ayuda a saber quién ve mi trabajo y a mejorar la página.",
+    options: [["reclutador", "Soy reclutador"], ["cliente", "Soy cliente"], ["estudiante", "Soy estudiante"], ["otro", "Otro"]],
+    wait: (n) => `Podrás saltarla en ${n} s`, skip: "Ver el portafolio", other: "English", otherCode: "en"
+  },
+  en: {
+    title: "Who is visiting?",
+    lead: "This is optional and anonymous: it helps me understand who views my work and improve the site.",
+    options: [["reclutador", "I am a recruiter"], ["cliente", "I am a client"], ["estudiante", "I am a student"], ["otro", "Other"]],
+    wait: (n) => `You can skip this in ${n} s`, skip: "View the portfolio", other: "Español", otherCode: "es"
+  }
 };
 
 const TEXT = {
@@ -87,7 +108,7 @@ const TEXT = {
       failed: "No se pudo enviar. Tu texto sigue aquí: inténtalo de nuevo o escribe a",
       subject: "Consulta de proyecto"
     },
-    sheet: { close: "Cerrar", context: "Contexto", place: "Lugar", year: "Año", type: "Tipo", role: "Mi trabajo", team: "Equipo", author: "Autoría del proyecto", tools: "Herramientas", analysis: "Análisis del sector", drawings: "Planimetría", renders: "Renders", swot: "Matriz FODA", swotCols: ["Debilidades", "Fortalezas", "Oportunidades", "Amenazas"], prev: "Anterior", next: "Siguiente" },
+    sheet: { close: "Cerrar", like: "Me gusta", liked: "Te gusta", context: "Contexto", place: "Lugar", year: "Año", type: "Tipo", role: "Mi trabajo", team: "Equipo", author: "Autoría del proyecto", tools: "Herramientas", analysis: "Análisis del sector", drawings: "Planimetría", renders: "Renders", swot: "Matriz FODA", swotCols: ["Debilidades", "Fortalezas", "Oportunidades", "Amenazas"], prev: "Anterior", next: "Siguiente" },
     creditTitle: "Uso de IA en los renders",
     credit: "Los proyectos académicos están diseñados y modelados en 3D por mí o con mi equipo. Los que desarrollé en equipo son: Vivienda San Cristóbal I y II, con la arquitecta Luisa Toca; el Centro de Aprendizaje Kurandza, con las arquitectas Luisa Toca y Suzanne Sanchez; y el Salón Comunal VR Producciones, con los arquitectos Luisa Toca, Suzanne Sanchez, Juan Camilo Riaño, Sofia Cortés y Sebastian Urrea. La Rehabilitación de un baserri la desarrollé durante el máster, con la colaboración de Pelayo Bolland Valbuena y Eva María Gómez Arévalo. El Complejo de usos múltiples en Medellín no es un diseño enteramente mío: parte, en parte, de una directriz de la universidad. Los proyectos de Pedrosillo y Cubo de Tierra del Vino pertenecen a LNG Arquitectos: durante mis prácticas hice el modelo BIM y parte de la redistribución. Las imágenes originales salen de esos modelos. La inteligencia artificial se usó solo como herramienta final, para mejorar las texturas, los materiales y el entorno, y dar más realismo.",
     privacy: "Política de privacidad",
@@ -148,7 +169,7 @@ const TEXT = {
       failed: "Your enquiry could not be sent. Your text has been kept, so please try again or write to",
       subject: "Project enquiry"
     },
-    sheet: { close: "Close", context: "Context", place: "Location", year: "Year", type: "Typology", role: "Scope of work", team: "Project team", author: "Project by", tools: "Software", analysis: "Site analysis", drawings: "Drawings", renders: "Visualisations", swot: "SWOT analysis", swotCols: ["Weaknesses", "Strengths", "Opportunities", "Threats"], prev: "Previous", next: "Next" },
+    sheet: { close: "Close", like: "Like", liked: "Liked", context: "Context", place: "Location", year: "Year", type: "Typology", role: "Scope of work", team: "Project team", author: "Project by", tools: "Software", analysis: "Site analysis", drawings: "Drawings", renders: "Visualisations", swot: "SWOT analysis", swotCols: ["Weaknesses", "Strengths", "Opportunities", "Threats"], prev: "Previous", next: "Next" },
     creditTitle: "Use of AI in the renders",
     credit: "The academic projects were designed and 3D modelled by me or with my team. Those developed as a team are: San Cristóbal Housing I & II, with architect Luisa Toca; the Kurandza Learning Centre, with architects Luisa Toca and Suzanne Sanchez; and the VR Producciones Community Hall, with architects Luisa Toca, Suzanne Sanchez, Juan Camilo Riaño, Sofia Cortés and Sebastian Urrea. The Retrofit of a Basque Farmhouse was developed during my master’s degree, in collaboration with Pelayo Bolland Valbuena and Eva María Gómez Arévalo. The Mixed-Use Complex in Medellín is not entirely my own design: it is based in part on a brief set by the university. The Pedrosillo and Cubo de Tierra del Vino projects belong to LNG Arquitectos: during my internship I produced the BIM model and part of the spatial replanning. The original images come from those models. Artificial intelligence was used only as a finishing tool, to refine textures, materials and surroundings and to heighten realism.",
     privacy: "Privacy policy",
@@ -935,7 +956,8 @@ const PRIVACY = {
     <h3>Cómo ejercerlos</h3>
     <p>Escribe a <a href="mailto:${s.email}">${s.email}</a> con tu nombre, tu solicitud y un medio de respuesta. Las consultas se responden en máximo 10 días hábiles y los reclamos en máximo 15 días hábiles. Si hace falta más tiempo, te aviso el motivo y la nueva fecha antes del vencimiento.</p>
     <h3>Seguridad y navegación</h3>
-    <p>Aplico medidas técnicas y administrativas razonables para proteger tus datos. Este sitio no usa cookies de seguimiento; solo guarda en tu navegador el idioma que elegiste.</p>`,
+    <p>Aplico medidas técnicas y administrativas razonables para proteger tus datos. Este sitio no usa cookies de seguimiento; solo guarda en tu navegador el idioma que elegiste${s.goatcounter ? ", tu respuesta a la pregunta de entrada, para no repetirla, y los proyectos que marcaste con «Me gusta»" : ""}.</p>${s.goatcounter ? `
+    <p>Cuento las visitas con GoatCounter, que registra de forma anónima la página, los proyectos abiertos, el país o región, el sitio de donde vienes, el navegador y el tamaño de pantalla.</p>\n    <p>La pregunta de entrada (reclutador, cliente, estudiante u otro) y el botón «Me gusta» son opcionales. Sirven únicamente para saber cuántas personas visitan el sitio, qué proyectos les interesan y cómo mejorar la página. Son anónimos, no piden nombre ni correo, y responder o no responder no crea ninguna relación comercial, obligación ni compromiso contractual. Si no quieres responder, puedes saltar la pregunta y ver el portafolio completo.</p>` : ""}`,
   en: (s) => `
     <h2>Privacy policy</h2>
     <p>Effective from ${s.legal.effective.en}. This policy is governed by Colombian Law 1581 of 2012 and Decree 1377 of 2013, as compiled in Decree 1074 of 2015. In the event of any discrepancy, the Spanish version shall prevail.</p>
@@ -964,5 +986,6 @@ const PRIVACY = {
     <h3>Exercising your rights</h3>
     <p>Please write to <a href="mailto:${s.email}">${s.email}</a>, stating your name, your request and your preferred means of reply. Queries are answered within 10 business days and complaints within 15 business days. If additional time is required, I will inform you of the reasons and the new response date before the original deadline expires.</p>
     <h3>Security and browsing</h3>
-    <p>I apply reasonable technical and administrative measures to safeguard your data. This website does not use tracking cookies; it stores only your language preference in your browser.</p>`
+    <p>I apply reasonable technical and administrative measures to safeguard your data. This website does not use tracking cookies; it stores only your language preference${s.goatcounter ? ", your answer to the entry question, so that it is not asked again, and the projects you liked" : ""} in your browser.</p>${s.goatcounter ? `
+    <p>Visits are counted with GoatCounter, which anonymously records the page, the projects opened, the country or region, the referring site, the browser and the screen size.</p>\n    <p>The entry question (recruiter, client, student or other) and the “Like” button are optional. Their sole purpose is to show how many people visit the site, which projects interest them and how the page can be improved. They are anonymous and do not request your name or email address, and answering or declining to answer creates no commercial relationship, obligation or contractual commitment. If you prefer not to answer, you may skip the question and view the full portfolio.</p>` : ""}`
 };
