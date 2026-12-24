@@ -756,12 +756,23 @@ const PROJECTS = [
       en: "Modular kitchens in a mid-century idiom, in linear and L-shaped configurations, together with 0.60 × 0.60 m vanity units with rounded edges."
     },
     text: {
-      es: ["Cada pieza es una familia paramétrica: se ajusta a las medidas del espacio y conserva sus proporciones y su documentación técnica.", "Las familias se integran en modelos BIM residenciales para dimensionar, documentar y visualizar el mueble en su lugar."],
-      en: ["Each piece is developed as a parametric family that adapts to the dimensions of the space while preserving its proportions and associated technical documentation.", "The families can be integrated into residential BIM models, allowing each piece to be dimensioned, documented and visualised in context."]
+      es: ["Cada pieza es una familia paramétrica: se ajusta a las medidas del espacio y conserva sus proporciones y su documentación técnica.", "Las cocinas se arman con módulos de 60 cm: de tres a ocho por brazo, con al menos un módulo entre la estufa y el fregadero. La versión en L resuelve la esquina con un frente curvo.", "Las familias se integran en modelos BIM residenciales para dimensionar, documentar y visualizar el mueble en su lugar."],
+      en: ["Each piece is developed as a parametric family that adapts to the dimensions of the space while preserving its proportions and associated technical documentation.", "The kitchens are assembled from 60 cm modules, three to eight per run, with at least one module between the hob and the sink. The L-shaped version turns the corner with a curved front.", "The families can be integrated into residential BIM models, allowing each piece to be dimensioned, documented and visualised in context."]
     },
     tools: ["Revit", "Solid Edge", "Illustrator"],
     images: [
       ["mobiliario-1.jpg", 1600, 1067, "Render de la cocina", "Kitchen render"],
+      "drawings",
+      ["cocina-lineal-planta.jpg", 2999, 2554, "Cocina lineal: planta. Muros de contexto", "Linear kitchen: plan. Walls shown for context", true],
+      ["cocina-lineal-alzado.jpg", 3001, 1854, "Cocina lineal: alzado", "Linear kitchen: elevation", true],
+      ["cocina-lineal-corte.jpg", 3001, 2504, "Cocina lineal: corte por el fregadero", "Linear kitchen: section through the sink", true],
+      ["cocina-lineal-modulos.jpg", 3000, 2780, "Esquema del sistema: de 3 a 8 módulos de 60 cm", "System diagram: from 3 to 8 modules of 60 cm", true],
+      ["cocina-lineal-despiece.jpg", 3001, 2766, "Cocina lineal: despiece", "Linear kitchen: exploded view", true],
+      ["cocina-l-planta.jpg", 3000, 2715, "Cocina en L: planta. Muros de contexto", "L-shaped kitchen: plan. Walls shown for context", true],
+      ["cocina-l-corte-a.jpg", 3001, 1967, "Cocina en L: corte A, brazo principal", "L-shaped kitchen: section A, main run", true],
+      ["cocina-l-corte-b.jpg", 2999, 1904, "Cocina en L: corte B, brazo secundario", "L-shaped kitchen: section B, secondary run", true],
+      ["cocina-l-despiece.jpg", 3000, 2535, "Cocina en L: despiece", "L-shaped kitchen: exploded view", true],
+      "renders",
       ["mobiliario-2.jpg", 1600, 1067, "Versión en L", "L-shaped configuration"],
       ["mobiliario-3.jpg", 1600, 1067, "Mueble de baño", "Vanity unit"]
     ]
