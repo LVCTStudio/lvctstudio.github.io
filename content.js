@@ -480,7 +480,7 @@ const PROJECTS = [
       ["centro-acogida-planta-1-color-2.jpg", 1269, 1564, "Primer nivel: jardín infantil, cafetería y recibidor", "Ground floor: nursery, café and entrance lobby", "small"],
       ["centro-acogida-planta-5-color-2.jpg", 1269, 1564, "Quinto nivel: apartamento, coworking, salón de juegos y balcón", "Fifth level: apartment, co-working space, games room and balcony", "small"],
       ["centro-acogida-planta-cubierta-color-2.jpg", 1500, 1848, "Cubierta: terraza transitable con zona de BBQ y jardín", "Roof level: terrace with barbecue area and planting", "small", "end"],
-      ["centro-acogida-fachada-norte-color-2.jpg", 1900, 1911, "Fachada norte, hacia el patio del jardín infantil", "North elevation, facing the nursery courtyard", "small"],
+      ["centro-acogida-fachada-norte-color-3.jpg", 1900, 1911, "Fachada norte, hacia el patio del jardín infantil", "North elevation, facing the nursery courtyard", "small"],
       ["centro-acogida-fachada-sur-color-2.jpg", 1900, 1945, "Fachada sur", "South elevation", "small", "end"],
       ["centro-acogida-fachada-oriental-color-2.jpg", 1900, 1420, "Fachada oriental", "East elevation", "small"],
       ["centro-acogida-fachada-occidental-color-2.jpg", 1900, 1575, "Fachada occidental", "West elevation", "small", "end"],
