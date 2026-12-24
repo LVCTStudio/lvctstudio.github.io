@@ -755,22 +755,25 @@ const PROJECTS = [
       en: "Modular kitchens in a mid-century idiom, in linear and L-shaped configurations, together with 0.60 × 0.60 m vanity units with rounded edges."
     },
     text: {
-      es: ["Cada pieza es una familia paramétrica: se ajusta a las medidas del espacio y conserva sus proporciones y su documentación técnica.", "Las cocinas se arman con módulos de 60 cm: de tres a ocho por brazo, con al menos un módulo entre la estufa y el fregadero. La versión en L resuelve la esquina con un frente curvo.", "Las familias se integran en modelos BIM residenciales para dimensionar, documentar y visualizar el mueble en su lugar."],
-      en: ["Each piece is developed as a parametric family that adapts to the dimensions of the space while preserving its proportions and associated technical documentation.", "The kitchens are assembled from 60 cm modules, three to eight per run, with at least one module between the hob and the sink. The L-shaped version turns the corner with a curved front.", "The families can be integrated into residential BIM models, allowing each piece to be dimensioned, documented and visualised in context."]
+      es: ["Cada pieza es una familia paramétrica: se ajusta a las medidas del espacio y conserva sus proporciones y su documentación técnica.", "Las cocinas se arman con módulos de 60 cm: de tres a ocho por brazo, con al menos un módulo entre la estufa y el fregadero. El mueble se apoya en un zócalo retranqueado y la versión en L resuelve la esquina con un frente curvo. Junto al fregadero se puede añadir una torre con nevera o con lavadora.", "Las familias se integran en modelos BIM residenciales para dimensionar, documentar y visualizar el mueble en su lugar."],
+      en: ["Each piece is developed as a parametric family that adapts to the dimensions of the space while preserving its proportions and associated technical documentation.", "The kitchens are assembled from 60 cm modules, three to eight per run, with at least one module between the hob and the sink. The units sit on a recessed plinth, and the L-shaped version turns the corner with a curved front. A tall unit housing a fridge or a washing machine can be added next to the sink.", "The families can be integrated into residential BIM models, allowing each piece to be dimensioned, documented and visualised in context."]
     },
     tools: ["Revit", "Solid Edge", "Illustrator"],
     images: [
-      ["cocina-l-axonometria.jpg", 2400, 1599, "Cocina en L: axonometría", "L-shaped kitchen: axonometric view"],
+      ["cocina-l-axonometria-zocalo.jpg", 3001, 2000, "Cocina en L: axonometría", "L-shaped kitchen: axonometric view"],
       "drawings",
-      ["cocina-lineal-planta.jpg", 2999, 2554, "Cocina lineal: planta. Muros de contexto", "Linear kitchen: plan. Walls shown for context", true],
-      ["cocina-lineal-alzado.jpg", 3001, 1854, "Cocina lineal: alzado", "Linear kitchen: elevation", true],
-      ["cocina-lineal-corte.jpg", 3001, 2504, "Cocina lineal: corte por el fregadero", "Linear kitchen: section through the sink", true],
-      ["cocina-lineal-modulos.jpg", 3000, 2780, "Esquema del sistema: de 3 a 8 módulos de 60 cm", "System diagram: from 3 to 8 modules of 60 cm", true],
-      ["cocina-lineal-despiece.jpg", 3001, 2766, "Cocina lineal: despiece", "Linear kitchen: exploded view", true],
-      ["cocina-l-planta.jpg", 3000, 2715, "Cocina en L: planta. Muros de contexto", "L-shaped kitchen: plan. Walls shown for context", true],
-      ["cocina-l-corte-a.jpg", 3001, 1967, "Cocina en L: corte A, brazo principal", "L-shaped kitchen: section A, main run", true],
-      ["cocina-l-corte-b.jpg", 2999, 1904, "Cocina en L: corte B, brazo secundario", "L-shaped kitchen: section B, secondary run", true],
-      ["cocina-l-despiece.jpg", 3000, 2535, "Cocina en L: despiece", "L-shaped kitchen: exploded view", true]
+      ["cocina-lineal-planta-zocalo.jpg", 2999, 2554, "Cocina lineal: planta. Muros de contexto", "Linear kitchen: plan. Walls shown for context", true],
+      ["cocina-lineal-alzado-zocalo.jpg", 3001, 1854, "Cocina lineal: alzado", "Linear kitchen: elevation", true],
+      ["cocina-lineal-corte-zocalo.jpg", 3001, 2504, "Cocina lineal: corte por el fregadero", "Linear kitchen: section through the sink", true],
+      ["cocina-lineal-modulos-zocalo.jpg", 3000, 2780, "Esquema del sistema: de 3 a 8 módulos de 60 cm", "System diagram: from 3 to 8 modules of 60 cm", true],
+      ["cocina-lineal-despiece-zocalo.jpg", 3001, 2766, "Cocina lineal: despiece", "Linear kitchen: exploded view", true],
+      ["cocina-lineal-torres.jpg", 3000, 3352, "Cocina lineal: opciones de torre con nevera o con lavadora", "Linear kitchen: tall unit options with fridge or washing machine", true],
+      ["cocina-torres-detalle.jpg", 3000, 1822, "Detalle de las torres: alzado, interior y corte", "Tall unit details: elevation, interior and section", true],
+      ["cocina-l-planta-zocalo.jpg", 3000, 2715, "Cocina en L: planta. Muros de contexto", "L-shaped kitchen: plan. Walls shown for context", true],
+      ["cocina-l-corte-a-zocalo.jpg", 3001, 1967, "Cocina en L: corte A, brazo principal", "L-shaped kitchen: section A, main run", true],
+      ["cocina-l-corte-b-zocalo.jpg", 2999, 1904, "Cocina en L: corte B, brazo secundario", "L-shaped kitchen: section B, secondary run", true],
+      ["cocina-l-despiece-zocalo.jpg", 3000, 2535, "Cocina en L: despiece", "L-shaped kitchen: exploded view", true],
+      ["cocina-l-torres.jpg", 3000, 1152, "Cocina en L: opciones de torre con nevera o con lavadora", "L-shaped kitchen: tall unit options with fridge or washing machine", true]
     ]
   },
   {
