@@ -599,7 +599,8 @@ const PROJECTS = [
     images: [
       ["cubo-del-vino-portada.jpg", 1280, 720, "La sala, abierta al patio de la piscina", "The living room, opening onto the pool courtyard"],
       "drawings",
-      ["cubo-del-vino-planta-general-con-ejes.jpg", 2083, 2971, "Planta general, redibujada a partir del modelo 3D", "Floor plan, redrawn from the 3D model", true],
+      ["cubo-del-vino-planta-general-con-corte.jpg", 2083, 2971, "Planta general, redibujada a partir del modelo 3D", "Floor plan, redrawn from the 3D model", true],
+      ["cubo-del-vino-corte-a.jpg", 2000, 988, "Corte A-A’ por la piscina, la sala, el comedor y la cocina: cubierta inclinada con cielo falso. Dibujo esquemático, con alturas aproximadas", "Section A-A’ through the pool, living room, dining area and kitchen: pitched roof above a suspended ceiling. Schematic drawing, heights approximate"],
       "renders",
       { video: ["cubo-del-vino-recorrido.mp4", 1280, 720, "Recorrido por una alcoba, un baño y la sala. Video sin sonido", "Walkthrough of a bedroom, a bathroom and the living room. Silent video", "cubo-del-vino-recorrido.jpg"] },
       ["cubo-del-vino-sala-2.jpg", 1344, 756, "Sala, comedor y cocina en isla en un solo espacio", "Living room, dining area and island kitchen in a single space", true],
