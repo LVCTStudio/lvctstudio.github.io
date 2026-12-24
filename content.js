@@ -89,7 +89,7 @@ const TEXT = {
     },
     sheet: { close: "Cerrar", context: "Contexto", place: "Lugar", year: "Año", type: "Tipo", role: "Mi trabajo", team: "Equipo", author: "Autoría del proyecto", tools: "Herramientas", analysis: "Análisis del sector", drawings: "Planimetría", renders: "Renders", swot: "Matriz FODA", swotCols: ["Debilidades", "Fortalezas", "Oportunidades", "Amenazas"], prev: "Anterior", next: "Siguiente" },
     creditTitle: "Uso de IA en los renders",
-    credit: "Los proyectos académicos están diseñados y modelados en 3D por mí o con mi equipo. Los que desarrollé en equipo son: Vivienda San Cristóbal I y II, con la arquitecta Luisa Toca; el Centro de Aprendizaje Kurandza, con las arquitectas Luisa Toca y Suzanne Sanchez; y el Salón Comunal VR Producciones, con los arquitectos Luisa Toca, Suzanne Sanchez, Juan Camilo Riaño, Sofia Cortés y Sebastian Urrea. La Rehabilitación de un baserri la desarrollé durante el máster, con la colaboración de Pelayo Bolland Valbuena y Eva María Gómez Arévalo. Los proyectos de Pedrosillo y Cubo de Tierra del Vino pertenecen a LNG Arquitectos: durante mis prácticas hice el modelo BIM y parte de la redistribución. Las imágenes originales salen de esos modelos. La inteligencia artificial se usó solo como herramienta final, para mejorar las texturas, los materiales y el entorno, y dar más realismo.",
+    credit: "Los proyectos académicos están diseñados y modelados en 3D por mí o con mi equipo. Los que desarrollé en equipo son: Vivienda San Cristóbal I y II, con la arquitecta Luisa Toca; el Centro de Aprendizaje Kurandza, con las arquitectas Luisa Toca y Suzanne Sanchez; y el Salón Comunal VR Producciones, con los arquitectos Luisa Toca, Suzanne Sanchez, Juan Camilo Riaño, Sofia Cortés y Sebastian Urrea. La Rehabilitación de un baserri la desarrollé durante el máster, con la colaboración de Pelayo Bolland Valbuena y Eva María Gómez Arévalo. El Complejo de usos múltiples en Medellín no es un diseño enteramente mío: parte, en parte, de una directriz de la universidad. Los proyectos de Pedrosillo y Cubo de Tierra del Vino pertenecen a LNG Arquitectos: durante mis prácticas hice el modelo BIM y parte de la redistribución. Las imágenes originales salen de esos modelos. La inteligencia artificial se usó solo como herramienta final, para mejorar las texturas, los materiales y el entorno, y dar más realismo.",
     privacy: "Política de privacidad",
     top: "Volver arriba"
   },
@@ -150,7 +150,7 @@ const TEXT = {
     },
     sheet: { close: "Close", context: "Context", place: "Location", year: "Year", type: "Typology", role: "Scope of work", team: "Project team", author: "Project by", tools: "Software", analysis: "Site analysis", drawings: "Drawings", renders: "Visualisations", swot: "SWOT analysis", swotCols: ["Weaknesses", "Strengths", "Opportunities", "Threats"], prev: "Previous", next: "Next" },
     creditTitle: "Use of AI in the renders",
-    credit: "The academic projects were designed and 3D modelled by me or with my team. Those developed as a team are: San Cristóbal Housing I & II, with architect Luisa Toca; the Kurandza Learning Centre, with architects Luisa Toca and Suzanne Sanchez; and the VR Producciones Community Hall, with architects Luisa Toca, Suzanne Sanchez, Juan Camilo Riaño, Sofia Cortés and Sebastian Urrea. The Retrofit of a Basque Farmhouse was developed during my master’s degree, in collaboration with Pelayo Bolland Valbuena and Eva María Gómez Arévalo. The Pedrosillo and Cubo de Tierra del Vino projects belong to LNG Arquitectos: during my internship I produced the BIM model and part of the spatial replanning. The original images come from those models. Artificial intelligence was used only as a finishing tool, to refine textures, materials and surroundings and to heighten realism.",
+    credit: "The academic projects were designed and 3D modelled by me or with my team. Those developed as a team are: San Cristóbal Housing I & II, with architect Luisa Toca; the Kurandza Learning Centre, with architects Luisa Toca and Suzanne Sanchez; and the VR Producciones Community Hall, with architects Luisa Toca, Suzanne Sanchez, Juan Camilo Riaño, Sofia Cortés and Sebastian Urrea. The Retrofit of a Basque Farmhouse was developed during my master’s degree, in collaboration with Pelayo Bolland Valbuena and Eva María Gómez Arévalo. The Mixed-Use Complex in Medellín is not entirely my own design: it is based in part on a brief set by the university. The Pedrosillo and Cubo de Tierra del Vino projects belong to LNG Arquitectos: during my internship I produced the BIM model and part of the spatial replanning. The original images come from those models. Artificial intelligence was used only as a finishing tool, to refine textures, materials and surroundings and to heighten realism.",
     privacy: "Privacy policy",
     top: "Back to top"
   }
@@ -211,6 +211,40 @@ const PROJECTS = [
     ]
   },
   {
+    id: "complejo-medellin",
+    group: "master",
+    context: { es: "Trabajo académico, asignatura Tecnología BIM en la Ingeniería y Arquitectura, Universidad de Córdoba", en: "Coursework, BIM Technology in Engineering and Architecture, University of Córdoba" },
+    year: "2026",
+    title: { es: "Complejo de usos múltiples en Medellín", en: "Mixed-Use Complex in Medellín" },
+    type: { es: "Equipamiento institucional y cultural", en: "Civic and cultural facility" },
+    place: { es: "Medellín, Colombia", en: "Medellín, Colombia" },
+    role: { es: "Modelado BIM, documentación y visualización. El diseño parte, en parte, de una directriz de la universidad", en: "BIM modelling, documentation and visualisation. The design is based in part on a brief set by the university" },
+    summary: {
+      es: "Un ejercicio de modelado BIM: dos volúmenes de cubiertas onduladas frente a un lago, unidos por una galería.",
+      en: "A BIM modelling exercise: two volumes with undulating roofs facing a lake, linked by a gallery."
+    },
+    text: {
+      es: ["Aclaración: este proyecto no es un diseño enteramente mío. Una parte responde a una directriz de la universidad, y mi trabajo se centró en el modelado BIM, los planos y las imágenes.", "El volumen principal es un espacio libre de 9 m de altura, con tres esquinas de muro cortina curvo. El segundo tiene dos niveles, con unos 1.500 m² entre recepción, cafetería, salones y despachos. En total suman cerca de 1.970 m².", "En el centro, una escalera curva rodea un árbol iluminado por una claraboya. Una rampa con pendiente del 8 % y un ascensor conectan los dos niveles.", "El modelo está georreferenciado en Medellín. Las cubiertas se hicieron por extrusión y las tablas de áreas salen directamente de Revit."],
+      en: ["Please note: this is not entirely my own design. It responds in part to a brief set by the university, and my work focused on the BIM model, the drawings and the images.", "The main volume is a clear space 9 m high, with three curved curtain-wall corners. The second has two storeys, with around 1,500 m² of reception, café, classrooms and offices. Together they total close to 1,970 m².", "At its centre, a curved stair wraps around a tree lit by a skylight. A ramp with an 8% gradient and a lift connect the two levels.", "The model is georeferenced in Medellín. The roofs were modelled by extrusion, and the area schedules are generated directly in Revit."]
+    },
+    tools: ["Revit"],
+    images: [
+      ["complejo-medellin-render.jpg", 1600, 800, "Fachada sur del volumen principal, con esquinas de vidrio curvo", "South façade of the main volume, with curved glass corners"],
+      "drawings",
+      ["complejo-medellin-implantacion.jpg", 2000, 2533, "Planta general: los dos volúmenes, el lago, los senderos y el parqueadero", "Site plan: the two volumes, the lake, the paths and the car park"],
+      ["complejo-medellin-planta-1.jpg", 2400, 1655, "Planta del primer nivel: en borgoña, los muros; en azul, los muros cortina", "Ground floor plan: walls in burgundy, curtain walls in blue"],
+      ["complejo-medellin-planta-2.jpg", 2400, 1655, "Planta del segundo nivel, con salones, despachos y el vacío sobre el acceso", "First floor plan, with classrooms, offices and the void above the entrance"],
+      ["complejo-medellin-corte-transversal.jpg", 2400, 867, "Corte transversal por la escalera curva y el árbol central", "Cross section through the curved stair and the central tree"],
+      ["complejo-medellin-corte-longitudinal.jpg", 2400, 538, "Corte longitudinal por los salones y la galería que une los dos volúmenes", "Longitudinal section through the classrooms and the gallery linking both volumes"],
+      "renders",
+      ["complejo-medellin-render-norte.jpg", 1456, 735, "Fachada norte y zona de parqueaderos", "North façade and parking area"],
+      ["complejo-medellin-render-escalera.jpg", 1600, 840, "La escalera curva rodea el árbol, bajo la claraboya", "The curved stair wraps around the tree, beneath the skylight"],
+      ["complejo-medellin-render-arbol.jpg", 1478, 720, "El vacío central desde el segundo nivel", "The central void seen from the first floor"],
+      ["complejo-medellin-render-rampa.jpg", 1421, 736, "Rampa peatonal y circulación del segundo nivel", "Pedestrian ramp and first-floor circulation"],
+      ["complejo-medellin-render-salon.jpg", 1425, 736, "Salón múltiple de doble altura y escalera de emergencia", "Double-height multipurpose hall and emergency stair"]
+    ]
+  },
+ {
     id: "maratu",
     group: "degree",
     context: { es: "Proyecto académico de grado, décimo semestre, Universidad Católica de Colombia", en: "Academic graduation project, tenth semester, Universidad Católica de Colombia" },
