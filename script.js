@@ -51,7 +51,13 @@
 
   /* ---------- Página ---------- */
   // Una imagen grande y lo justo de texto; el resto está en la ficha
-  const card = (p, tag = "article") => `<${tag} class="card"><figure>${img(p.images[0])}</figure>
+  const cover = ([file, w, h, es, en]) => {
+    // Copias livianas en assets/cover: de 800 y hasta 1600 píxeles de ancho
+    const base = `assets/cover/${file.replace(/\.\w+$/, "")}`;
+    const set = [800, Math.min(w, 1600)].map((x) => `${base}-${x}.webp ${x}w`).join(", ");
+    return `<img src="assets/${file}" srcset="${set}" sizes="(max-width:680px) 94vw, 86vw" width="${w}" height="${h}" alt="${lang === "es" ? es : en}" loading="lazy">`;
+  };
+  const card = (p, tag = "article") => `<${tag} class="card"><figure>${cover(p.images[0])}</figure>
       <div><h3><button type="button" data-open="${p.id}">${p.title[lang]}</button></h3>
       <p>${p.type[lang]}. ${[p.place?.[lang], p.year].filter(Boolean).join(", ")}</p><p>${p.context[lang].split(",")[0]}</p></div></${tag}>`;
 
@@ -65,7 +71,7 @@
     $("group-note").textContent = now[lang][1];
     $("projects").innerHTML = inGroup(group).map((p) => card(p)).join("");
     const rest = all.filter((g) => g.key !== group);
-    $("group-more").innerHTML = rest.map((g) => `<button class="go" type="button" data-group="${g.key}" data-jump>${g[lang][0]}</button>`).join("");
+    $("group-more").innerHTML = `<h3>${t().more.title}</h3><p>${t().more.lead}</p>` + rest.map((g) => `<button class="go" type="button" data-group="${g.key}" data-jump>${g[lang][0]}</button>`).join("") + `<div class="ask"><a class="btn" href="#contacto" data-ask>${t().more.ask}</a></div>`;
   }
   function openGroup(key, jump) {
     group = key;
@@ -86,7 +92,7 @@
     $("room").setAttribute("aria-label", t().roomAlt);
 
     renderGroups();
-    $("cv").href = `assets/Laura-Camargo-CV-${lang}.pdf`;
+    $("hero-cv").href = $("cv").href = `assets/Laura-Camargo-CV-${lang}.pdf`;
     $("bio").innerHTML = t().bio.map((x) => `<p>${x}</p>`).join("");
     $("services").innerHTML = SERVICES.map((s) => `<div><dt>${s[lang][0]}</dt><dd>${s[lang][1]}</dd></div>`).join("");
     const chosen = Math.max(0, $("f-type").selectedIndex);
@@ -144,7 +150,7 @@
       return html;
     };
     sheet.innerHTML = `
-      <div class="sheet-top"><button class="close" type="button" data-close>${s.close}</button></div>
+      <div class="sheet-top">${groups.filter((g) => g.name).length > 1 ? `<nav class="parts" aria-label="${s.parts}">${groups.filter((g) => g.name).map((g) => `<button type="button" data-part="${g.name}">${s.short[g.name]}</button>`).join("")}</nav>` : ""}<button class="close" type="button" data-close>${s.close}</button></div>
       <div class="sheet-body">
         <h2 id="sheet-title">${p.title[lang]}</h2>
         <p class="sum">${p.summary[lang]}</p>
@@ -152,7 +158,7 @@
         ${cover ? `<figure>${img(cover, false)}${caption(cover)}</figure>` : ""}
         <dl class="facts">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>
         <div class="prose">${p.text[lang].map((x) => `<p>${x}</p>`).join("")}</div>
-        ${groups.map((g) => `<section>${g.name ? `<h3>${s[g.name]}</h3>` : ""}<div class="gallery">${pieces(g.items)}</div></section>`).join("")}
+        ${groups.map((g) => `<section${g.name ? ` id="parte-${g.name}"` : ""}>${g.name ? `<h3>${s[g.name]}</h3>` : ""}<div class="gallery">${pieces(g.items)}</div></section>`).join("")}
         ${list.length > 1 ? `<div class="steps">
           <button class="step" type="button" data-open="${prev.id}"><small>${s.prev}</small>${prev.title[lang]}</button>
           <button class="step" type="button" data-open="${next.id}"><small>${s.next}</small>${next.title[lang]}</button>
@@ -199,6 +205,11 @@
     const tab = e.target.closest("[data-group]");
     if (open) openProject(open.dataset.open);
     else if (tab) openGroup(tab.dataset.group, "jump" in tab.dataset);
+    else if (e.target.closest("[data-part]")) $(`parte-${e.target.closest("[data-part]").dataset.part}`).scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    else if (e.target.closest("[data-ask]")) {
+      $("f-type").selectedIndex = t().form.types.length - 2;   // "Ver más proyectos"
+      if (!$("f-message").value.trim()) $("f-message").value = t().more.message;
+    }
     else if (e.target.closest("[data-privacy]")) openPolicy();
     else if (e.target.closest("[data-credit]")) openCredit();
     else if (e.target.closest("[data-close]") || e.target === sheet || e.target === policy) e.target.closest("dialog").close();

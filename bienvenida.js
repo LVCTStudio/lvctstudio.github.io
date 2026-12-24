@@ -1,8 +1,7 @@
-/* Pregunta de entrada y conteo de visitas con GoatCounter (sin cookies).
+/* Pregunta para visitantes, me gusta y conteo de visitas con GoatCounter (sin cookies).
    El código de la cuenta va en content.js, en STUDIO.goatcounter. Si está vacío,
    no se cuenta nada y la pregunta no aparece. Para verla sin contar: ?encuesta */
 {
-  const WAIT = 10;   // segundos antes de poder saltarla
   const preview = new URLSearchParams(location.search).has("encuesta");
   const queue = [];
   const send = (x) => window.goatcounter?.count ? window.goatcounter.count(x) : queue.push(x);
@@ -50,39 +49,36 @@
   let answered = false;
   try { answered = !!localStorage.getItem("portfolio_visitor"); } catch (_) {}
 
+  // Sale en la esquina cuando la persona ya vio algo: al cerrar el primer proyecto o al llegar a Estudio
   if (preview || (STUDIO.goatcounter && !answered)) {
-    const box = document.getElementById("welcome");
-    let left = WAIT;
+    const box = document.getElementById("welcome"), sheet = document.getElementById("sheet");
+    let shown = false;
     const draw = () => {
       const w = WELCOME[document.documentElement.lang === "en" ? "en" : "es"];
-      box.innerHTML = `
-        <button class="lang" type="button" data-w-lang lang="${w.otherCode}">${w.other}</button>
-        <h2 id="welcome-title" tabindex="-1">${w.title}</h2>
+      box.innerHTML = `<h2 id="welcome-title">${w.title}</h2>
+        <button type="button" class="x" data-who="omitida">${w.close}</button>
         <p>${w.lead}</p>
-        <div class="who">${w.options.map(([key, name]) => `<button type="button" data-who="${key}">${name}</button>`).join("")}</div>
-        <p class="later">${left > 0 ? `<span aria-hidden="true">${w.wait(left)}</span>` : `<button type="button" class="go" data-who="omitida">${w.skip}</button>`}</p>`;
+        <div class="who">${w.options.map(([key, name]) => `<button type="button" data-who="${key}">${name}</button>`).join("")}</div>`;
+    };
+    const show = () => {
+      if (shown || sheet.open) return;
+      shown = true;
+      seen.disconnect();
+      draw();
+      const at = document.activeElement;
+      box.show();
+      at?.focus?.({ preventScroll: true });   // no le quita el foco a quien está leyendo
     };
     const finish = (key) => {
-      clearInterval(clock);
       countAnswer(key);
       if (!preview) try { localStorage.setItem("portfolio_visitor", key); } catch (_) {}
       box.close();
     };
-    draw();
-    box.showModal();
-    box.querySelector("h2").focus({ preventScroll: true });
-    const clock = setInterval(() => {
-      left--;
-      if (left > 0) box.querySelector(".later span").textContent = WELCOME[document.documentElement.lang === "en" ? "en" : "es"].wait(left);
-      else { clearInterval(clock); box.querySelector(".later").innerHTML = `<button type="button" class="go" data-who="omitida">${WELCOME[document.documentElement.lang === "en" ? "en" : "es"].skip}</button>`; }
-    }, 1000);
-    box.addEventListener("click", (e) => {
-      const who = e.target.closest("[data-who]");
-      if (who) finish(who.dataset.who);
-      else if (e.target.closest("[data-w-lang]")) { document.getElementById("lang").click(); draw(); box.querySelector("[data-w-lang]").focus(); }
-    });
-    // La tecla Esc también espera los 10 segundos
-    box.addEventListener("keydown", (e) => { if (e.key === "Escape") { e.preventDefault(); if (left <= 0) finish("omitida"); } });
-    box.addEventListener("cancel", (e) => { e.preventDefault(); if (left <= 0) finish("omitida"); });
+    const seen = new IntersectionObserver((x) => x.some((y) => y.isIntersecting) && show(), { threshold: 0.15 });
+    seen.observe(document.getElementById("estudio"));
+    sheet.addEventListener("close", () => setTimeout(show, 900));
+    box.addEventListener("click", (e) => { const who = e.target.closest("[data-who]"); if (who) finish(who.dataset.who); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && box.open && !document.querySelector("dialog:modal")) finish("omitida"); });
+    document.getElementById("lang").addEventListener("click", () => box.open && draw());
   }
 }

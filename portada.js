@@ -94,7 +94,7 @@ void main(){
 
   const load = (src) => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
   let draw = null;
-  Promise.all(["casa", "nubes", "esferas"].map((n) => load(`assets/${n}.jpg?v=5`))).then((images) => {
+  Promise.all(["casa", "nubes", "esferas"].map((n) => load(`assets/${n}.webp?v=6`))).then((images) => {
     const program = gl.createProgram();
     for (const [type, src] of [[gl.VERTEX_SHADER, "attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}"], [gl.FRAGMENT_SHADER, FRAG]]) {
       const s = gl.createShader(type);
