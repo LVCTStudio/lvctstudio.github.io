@@ -328,8 +328,9 @@ const PROJECTS = [
     },
     tools: ["Solid Edge", "Illustrator"],
     images: [
-      ["motor-radial-portada.jpg", 2400, 1791, "El motor armado, con el volante en primer plano", "The assembled engine, with the flywheel in the foreground"],
+      ["motor-radial-render.jpg", 1158, 864, "Render del motor armado, con acabados en metal y latón", "Render of the assembled engine, with metal and brass finishes"],
       "drawings",
+      ["motor-radial-portada.jpg", 2400, 1791, "Vista del conjunto, con un color para cada grupo de piezas", "View of the whole assembly, with parts colour-coded by group"],
       ["motor-radial-despiece.jpg", 3000, 2017, "Despiece del ensamble, con sus 27 elementos numerados", "Exploded view of the assembly, with its 27 components numbered. Labels in Spanish"],
       ["motor-radial-vistas.jpg", 3000, 1210, "Alzado, perfil y planta. Medidas en milímetros", "Front, side and top views. Dimensions in millimetres"],
       ["motor-radial-seccion.jpg", 2400, 1719, "Corte por el eje de los cilindros. En borgoña, el cárter, los cilindros y las culatas cortados", "Section through the cylinder axes. Cut crankcase, cylinders and cylinder heads in burgundy. Labels in Spanish"],
