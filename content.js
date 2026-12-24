@@ -301,7 +301,7 @@ const PROJECTS = [
       ["mercado-el-cacique-planta-cubiertas.jpg", 3200, 2500, "Planta de cubiertas: la plaza circular y la cubierta verde del volumen de servicios", "Roof plan: the circular hall and the green roof of the service volume", true],
       ["mercado-el-cacique-corte-jardin.jpg", 3400, 814, "Corte por el jardín central y la corona de vidrio", "Section through the central garden and the glazed crown", true],
       ["mercado-el-cacique-corte-servicios.jpg", 3400, 743, "Corte por el volumen de servicios, con su cubierta verde, y la plaza", "Section through the service volume, with its green roof, and the hall", true],
-      ["mercado-el-cacique-corte-perspectiva-2.jpg", 2800, 956, "Corte en perspectiva: la estructura ondulada, la corona de vidrio y el jardín", "Sectional perspective: the undulating structure, the glazed crown and the garden", true],
+      ["mercado-el-cacique-corte-perspectiva-escala.jpg", 2800, 956, "Corte en perspectiva: la estructura ondulada, la corona de vidrio y el jardín", "Sectional perspective: the undulating structure, the glazed crown and the garden", true],
       ["mercado-el-cacique-axonometria-explotada.jpg", 3000, 1552, "Axonometría explotada: cubierta, estructura, columnas, cerramiento de vidrio y cimentación", "Exploded axonometric: roof, structure, columns, glazed enclosure and foundations", true],
       ["mercado-el-cacique-axonometria-estructura.jpg", 2800, 1729, "Axonometría de la estructura, con parte de la cubierta levantada", "Axonometric view of the structure with part of the roof lifted", true],
       ["mercado-el-cacique-cimentacion-color.jpg", 2400, 2400, "Planta de cimentación, con medidas en metros", "Foundation plan, dimensions in metres"],
