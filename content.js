@@ -195,8 +195,9 @@ const PROJECTS = [
     },
     tools: ["Revit"],
     images: [
-      ["baserri-axonometria-color.jpg", 2180, 1510, "El baserri restaurado por fuera", "The restored exterior of the farmhouse"],
+      ["baserri-render.jpg", 1248, 832, "Render exterior del baserri restaurado", "Exterior render of the restored farmhouse"],
       "drawings",
+      ["baserri-axonometria-color.jpg", 2180, 1510, "Axonometría exterior", "Exterior axonometric view"],
       ["baserri-caja-madera.jpg", 2360, 1400, "Caja dentro de la caja: en borgoña, los muros existentes; en madera, la intervención", "Box within a box: existing walls in burgundy, the intervention in timber tones"],
       ["baserri-existente-explotada.jpg", 2600, 3496, "Estado existente", "Existing building", "small"],
       ["baserri-intervencion-explotada.jpg", 2600, 3496, "Con la intervención interior", "With the interior intervention", "small", "end"],
