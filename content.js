@@ -189,7 +189,7 @@ const TEXT = {
    visibles no aparece. El id sirve de enlace directo: tudominio.com/#carrera */
 const GROUPS = [
   // La selección no usa group: lista los id de los proyectos en el orden en que se ven
-  { key: "selection", id: "seleccion", projects: ["centro-acogida", "maratu", "pedrosillo", "mercado-el-cacique", "baserri", "san-cristobal"], es: ["Selección", "Seis proyectos de usos distintos: social, cultural, residencial, comercial y patrimonial."], en: ["Selected work", "Six projects across different uses: social, cultural, residential, commercial and heritage."] },
+  { key: "selection", id: "seleccion", projects: ["centro-acogida", "maratu", "pedrosillo", "baserri", "san-cristobal"], es: ["Selección", "Cinco proyectos de usos distintos: social, cultural, residencial y patrimonial."], en: ["Selected work", "Five projects across different uses: social, cultural, residential and heritage."] },
   { key: "own", id: "disenos-propios", es: ["Diseños propios", "Casas, interiores y mobiliario que diseño por mi cuenta."], en: ["Own designs", "Houses, interiors and furniture designed independently."] },
   { key: "practice", id: "practicas", es: ["Prácticas en LNG Arquitectos", "Proyectos de LNG Arquitectos, estudio de Salamanca, España. Durante mis prácticas hice el modelo BIM y parte de la redistribución."], en: ["Internship at LNG Arquitectos", "Projects by LNG Arquitectos, a practice based in Salamanca, Spain. As an intern I produced the BIM model and part of the spatial replanning."] },
   { key: "master", id: "master", es: ["Máster", "Máster en Representación y Diseño en Ingeniería y Arquitectura, universidades de Almería, Málaga y Córdoba."], en: ["Master’s degree", "Master’s in Representation and Design in Engineering and Architecture, universities of Almería, Málaga and Córdoba."] },
@@ -360,6 +360,7 @@ const PROJECTS = [
   },
   {
     id: "mercado-el-cacique",
+    hidden: true, // guardado, no se muestra: faltan mejores renders. Borra esta línea para publicarlo
     group: "degree",
     context: { es: "Proyecto académico, noveno semestre, Universidad Católica de Colombia", en: "Academic project, ninth semester, Universidad Católica de Colombia" },
     year: "2023",
