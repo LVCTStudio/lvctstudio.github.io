@@ -1,6 +1,6 @@
 {
   const raiz = document.documentElement, estilo = document.createElement("style");
-  estilo.textContent = `img[data-n]{object-position:-99999px 0!important;background-repeat:no-repeat!important;background-position:center!important;background-size:100% 100%!important;-webkit-user-select:none;user-select:none}
+  estilo.textContent = `img,video{-webkit-touch-callout:none}img[data-n]{object-position:-99999px 0!important;background-repeat:no-repeat!important;background-position:center!important;background-size:100% 100%!important;-webkit-user-select:none;user-select:none}
 .card img[data-n],.compare img[data-n]{background-size:cover!important}.card .plan img[data-n]{background-size:contain!important;background-position:left top!important}
 img[data-n].sin,.con-marca img[data-n]{object-position:center!important;background-image:none!important}
 @media print{img[data-n]{object-position:center!important;background-image:none!important}}`;
@@ -42,5 +42,7 @@ img[data-n].sin,.con-marca img[data-n]{object-position:center!important;backgrou
   let reloj; const marca = () => { raiz.classList.add("con-marca"); clearTimeout(reloj); reloj = setTimeout(() => raiz.classList.remove("con-marca"), 6000); };
   addEventListener("keydown", (e) => { if (e.key === "PrintScreen" || (e.metaKey && e.shiftKey)) marca(); }, true);
   addEventListener("keyup", (e) => { if (e.key === "PrintScreen") { marca(); navigator.clipboard?.writeText?.("LVCT Studio, lvctstudio.github.io").catch(() => {}); } }, true);
-  document.addEventListener("contextmenu", (e) => { if (e.target.closest("video, .compare")) e.preventDefault(); });
+  // Sin menú de clic derecho ni arrastre sobre las imágenes
+  document.addEventListener("contextmenu", (e) => { if (e.target.closest("img, video, .compare, .cmp, .g, .page")) e.preventDefault(); });
+  document.addEventListener("dragstart", (e) => { if (e.target.closest?.("img, .compare, .cmp, .g") || e.target.querySelector?.("img")) e.preventDefault(); });
 }

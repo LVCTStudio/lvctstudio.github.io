@@ -267,3 +267,8 @@ figcaption{margin-top:10px;font-size:.98rem;color:var(--soft)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}dialog[open]{animation:none}.card img{transition:none}}
 @media print{.bar,form,.actions{display:none}}
 [hidden]{display:none!important}
+.doc .actions{display:flex;flex-wrap:wrap;gap:12px}
+.doc-view{width:min(1500px,100%)}.doc-view .page{margin:0 0 34px;overflow:auto;background:#fff}
+.doc-view .page button{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}.doc-view .page img{display:block;width:100%;height:auto}
+.doc-view .page.big button{width:2600px;cursor:zoom-out}.doc-view figcaption{position:sticky;left:0;padding:10px 0;background:var(--cream)}
+@media(max-width:680px){.doc-view .page.big button{width:1700px}}

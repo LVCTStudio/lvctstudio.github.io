@@ -162,8 +162,8 @@ const VER = (document.currentScript?.src.match(/\?v=\d+/) || [""])[0];   // cada
       }
       if (x.swot) return `<div class="swot"><h4>${s.swot}</h4>${x.swot[lang].map(([name, ...cells]) => `<section><h5>${name}</h5><dl>${cells.map((c, k) => `<div><dt>${s.swotCols[k]}</dt><dd>${c}</dd></div>`).join("")}</dl></section>`).join("")}</div>`;
       if (x.file) {
-        const [file, es, en, infoEs, infoEn, goEs, goEn] = x.file;
-        return `<div class="doc"><h4>${lang === "es" ? es : en}</h4><p>${lang === "es" ? infoEs : infoEn}</p><a class="btn" href="assets/${file}${VER}" target="_blank" rel="noopener">${lang === "es" ? goEs : goEn}</a></div>`;
+        const [file, es, en, infoEs, infoEn, goEs, goEn, getEs, getEn] = x.file;
+        return `<div class="doc"><h4>${lang === "es" ? es : en}</h4><p>${lang === "es" ? infoEs : infoEn}</p><div class="actions"><button class="btn" type="button" data-doc>${lang === "es" ? goEs : goEn}</button> <a class="btn line" href="assets/${file}${VER}" download>${lang === "es" ? getEs : getEn}</a></div></div>`;
       }
       if (x.video) {
         const [file, w, h, es, en, poster] = x.video;
@@ -227,6 +227,7 @@ const VER = (document.currentScript?.src.match(/\?v=\d+/) || [""])[0];   // cada
   // Ventana de textos cortos: política de privacidad y aclaración sobre los renders
   function openText(title, body, note) {
     policy.classList.toggle("note", note);
+    policy.classList.remove("doc-view");
     policy.setAttribute("aria-label", title);
     policy.innerHTML = `<div class="sheet-top"><button class="close" type="button" data-close>${t().sheet.close}</button></div><div class="sheet-body">${body}</div>`;
     policy.showModal();
@@ -240,6 +241,14 @@ const VER = (document.currentScript?.src.match(/\?v=\d+/) || [""])[0];   // cada
   };
   const openCv = () => openFile(t().heroCv, $("cv").getAttribute("href"), $("cv").getAttribute("href"));
   const openFolio = () => openFile(t().folio, `portafolio/${VER}`, `assets/Laura-Camargo-Portafolio.pdf${VER}`);
+  // Vista previa de un documento: láminas nítidas en pantalla; un clic las amplía
+  const openDoc = () => {
+    const x = PROJECTS.find((p) => p.id === current)?.images.find((i) => i.file);
+    if (!x) return;
+    const k = lang === "es" ? 0 : 1, title = x.file[1 + k];
+    openText(title, `<h2>${title}</h2>${x.pages.map((p) => `<figure class="page"><button type="button" data-zoom aria-pressed="false" aria-label="${k ? "Enlarge" : "Ampliar"}: ${p[3 + k]}">${img(p)}</button><figcaption>${p[3 + k]}</figcaption></figure>`).join("")}`, false);
+    policy.classList.add("doc-view");
+  };
   const openCredit = () => openText(t().creditTitle, `<h2>${t().creditTitle}</h2><p>${t().credit}</p>`, true);
 
   document.addEventListener("click", (e) => {
@@ -254,6 +263,8 @@ const VER = (document.currentScript?.src.match(/\?v=\d+/) || [""])[0];   // cada
       $("f-type").selectedIndex = t().form.types.length - 2;   // "Ver más proyectos"
       if (!$("f-message").value.trim()) $("f-message").value = t().more.message;
     }
+    else if (e.target.closest("[data-doc]")) openDoc();
+    else if (e.target.closest("[data-zoom]")) { const z = e.target.closest("[data-zoom]"); z.setAttribute("aria-pressed", z.closest(".page").classList.toggle("big")); }
     else if (e.target.closest("[data-privacy]")) openPolicy();
     else if (e.target.closest("[data-credit]")) openCredit();
     else if (e.target.closest("[data-close]") || e.target === sheet || e.target === policy) e.target.closest("dialog").close();

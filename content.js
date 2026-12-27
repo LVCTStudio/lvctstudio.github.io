@@ -831,7 +831,10 @@ const PROJECTS = [
       "renders",
       ["cocina-l-render-axonometrico-laton.jpg", 1344, 756, "Cocina en L: vista general", "L-shaped kitchen: overall view", true],
       "docs",
-      { file: ["LVCT-Studio-Cocinas-Fichas-tecnicas.pdf", "Fichas técnicas del modelo en Revit", "Technical sheets of the Revit model", "Tres láminas: datos y reglas de diseño, cocina en línea y cocina en L.", "Three sheets, in Spanish: data and design rules, linear kitchen and L-shaped kitchen.", "Abrir PDF", "Open PDF"] }
+      { file: ["LVCT-Studio-Cocinas-Fichas-tecnicas.pdf", "Fichas técnicas del modelo en Revit", "Technical sheets of the Revit model", "Tres láminas: datos y reglas de diseño, cocina en línea y cocina en L.", "Three sheets, in Spanish: data and design rules, linear kitchen and L-shaped kitchen.", "Vista previa", "Preview", "Descargar PDF", "Download PDF"],
+        pages: [["cocinas-ficha-1.jpg", 3000, 2122, "Lámina 1: datos técnicos y reglas de diseño", "Sheet 1: technical data and design rules"],
+          ["cocinas-ficha-2.jpg", 3000, 2122, "Lámina 2: cocina en línea", "Sheet 2: linear kitchen"],
+          ["cocinas-ficha-3.jpg", 3000, 2122, "Lámina 3: cocina en L", "Sheet 3: L-shaped kitchen"]] }
     ]
   },
   {
