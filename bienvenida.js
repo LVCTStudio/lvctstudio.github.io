@@ -47,7 +47,7 @@
   }
 
   let answered = false;
-  try { answered = !!localStorage.getItem("portfolio_visitor"); } catch (_) {}
+  try { const who = localStorage.getItem("portfolio_visitor"); answered = !!(who && who !== "omitida") || !!sessionStorage.getItem("portfolio_skip"); } catch (_) {}
 
   // Sale en la esquina cuando la persona ya vio algo: al cerrar el primer proyecto o al llegar a Estudio
   if (preview || (STUDIO.goatcounter && !answered)) {
@@ -71,7 +71,8 @@
     };
     const finish = (key) => {
       countAnswer(key);
-      if (!preview) try { localStorage.setItem("portfolio_visitor", key); } catch (_) {}
+      // Si la omite, vuelve a salir la próxima vez que abra la página; si responde, no
+      if (!preview) try { key === "omitida" ? sessionStorage.setItem("portfolio_skip", "1") : localStorage.setItem("portfolio_visitor", key); } catch (_) {}
       box.close();
     };
     const seen = new IntersectionObserver((x) => x.some((y) => y.isIntersecting) && show(), { threshold: 0.15 });
