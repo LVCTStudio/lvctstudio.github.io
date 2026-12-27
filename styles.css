@@ -273,14 +273,13 @@ figcaption{margin-top:10px;font-size:.98rem;color:var(--soft)}
 .doc-view .page.big button{width:2600px;cursor:zoom-out}.doc-view figcaption{position:sticky;left:0;padding:10px 0;background:var(--cream)}
 @media(max-width:680px){.doc-view .page.big button{width:1700px}}
 
-.process{padding-block:clamp(88px,10vw,150px);background:var(--burgundy);color:#fff}.process h2,.process h3,.process dt{color:#fff}
+.process{padding-block:clamp(88px,10vw,150px);background:var(--burgundy);color:#fff}.process h2,.process h3{color:#fff}
 .stages{list-style:none;counter-reset:n;display:grid;grid-template-columns:repeat(4,1fr);gap:36px var(--gap);margin:clamp(44px,5vw,72px) 0 0;padding:0}
 .stages li{counter-increment:n;padding-top:18px;border-top:1px solid rgb(255 255 255/.55)}.stages li::before{content:counter(n);display:block;font:400 3.4rem/1 var(--display);color:var(--lilac-2);margin-bottom:14px}
-.stages h3{font-size:1.8rem;margin-bottom:10px}.process .wrap>h3{font-size:2.3rem;margin-top:clamp(56px,6vw,88px)}
-.price{display:grid;grid-template-columns:repeat(5,1fr);gap:28px var(--gap);margin:26px 0 0}.price dt{font-weight:600}.price dd{margin:4px 0 0}
-@media(max-width:900px){.stages,.price{grid-template-columns:1fr 1fr}}
-@media(max-width:560px){.stages,.price{grid-template-columns:1fr}.stages li{display:grid;grid-template-columns:56px 1fr}.stages li::before{grid-row:span 2}.stages h3{align-self:end}}
-.stages .decide{margin-top:14px;color:var(--lilac-2)}.process .actions{margin-top:clamp(36px,4vw,56px)}
+.stages h3{font-size:1.8rem;margin-bottom:10px}
+@media(max-width:900px){.stages{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.stages{grid-template-columns:1fr}.stages li{display:grid;grid-template-columns:56px 1fr}.stages li::before{grid-row:span 2}.stages h3{align-self:end}}
+.process .actions{margin-top:clamp(36px,4vw,56px)}
 .btn.light{background:#fff;border-color:#fff;color:var(--burgundy)}.btn.light:hover{background:var(--lilac-2);border-color:var(--lilac-2)}
 .stages .time{font-weight:600;margin-bottom:10px}
 .process .fine{margin-top:clamp(28px,3vw,44px);max-width:78ch;font-size:.92rem;line-height:1.55;color:var(--lilac-2)}
