@@ -14,11 +14,12 @@ img[data-n].sin,.con-marca img[data-n]{object-position:center!important;backgrou
     if (n === "portada-render-1479.webp" && px <= 800) return "portada-render-900.webp";
     return n;
   };
+  const version = document.currentScript.src.split("?")[1] || "";
   const listas = new Map();
   const trae = async (f) => {
     let a = 2166136261, b = 2538058380;
     for (const c of new TextEncoder().encode(f)) { a = Math.imul(a ^ c, 16777619) >>> 0; b = Math.imul(b ^ c, 2654435761) >>> 0; }
-    const r = await fetch(`nitidas/${[a, b].map((x) => x.toString(16).padStart(8, "0")).join("")}.bin`);
+    const r = await fetch(`nitidas/${[a, b].map((x) => x.toString(16).padStart(8, "0")).join("")}.bin?${version}`);
     if (!r.ok) throw new Error(r.status);
     const d = new Uint8Array(await r.arrayBuffer()), t = new Uint8Array(4096);
     for (let i = 0, x = (a ^ b) >>> 0 || 1; i < 4096; i++) { x ^= x << 13; x ^= x >>> 17; x ^= x << 5; t[i] = x & 255; }
