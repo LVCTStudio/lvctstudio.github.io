@@ -118,6 +118,8 @@ const VER = (document.currentScript?.src.match(/\?v=\d+/) || [""])[0];   // cada
     renderGroups();
     $("hero-cv").href = $("cv").href = `assets/Laura-Camargo-CV-${lang}.pdf${VER}`;
     $("bio").innerHTML = t().bio.map((x) => `<p>${x}</p>`).join("");
+    $("stages").innerHTML = STAGES.map((x) => `<li><h3>${x[lang][0]}</h3><div><p>${x[lang][1]}</p><p class="decide"><b>${t().decide}</b> ${x[lang][2]}</p></div></li>`).join("");
+    $("price").innerHTML = PRICE.map((x) => `<div><dt>${x[lang][0]}</dt><dd>${x[lang][1]}</dd></div>`).join("");
     $("services").innerHTML = SERVICES.map((s) => `<div><dt>${s[lang][0]}</dt><dd>${s[lang][1]}</dd></div>`).join("");
     const chosen = Math.max(0, $("f-type").selectedIndex);
     $("f-type").innerHTML = t().form.types.map((x) => `<option>${x}</option>`).join("");

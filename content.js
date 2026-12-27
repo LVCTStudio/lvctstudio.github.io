@@ -97,6 +97,10 @@ const TEXT = {
     experienceTitle: "Experiencia",
     educationTitle: "Formación",
     toolsTitle: "Herramientas",
+    processTitle: "Cómo trabajo",
+    decide: "Tú decides:",
+    processAsk: "Pedir una reunión",
+    priceTitle: "De qué depende el precio",
     contactTitle: "Hablemos de tu proyecto",
     contactLead: "Cuéntame qué quieres hacer y dónde. Trabajo en español e inglés.",
     copy: "Copiar correo",
@@ -167,6 +171,10 @@ const TEXT = {
     experienceTitle: "Experience",
     educationTitle: "Education and licensure",
     toolsTitle: "Software",
+    processTitle: "How I work",
+    decide: "You decide:",
+    processAsk: "Request a meeting",
+    priceTitle: "What the price depends on",
     contactTitle: "Let’s discuss your project",
     contactLead: "Tell me about your project, its location and what you hope to achieve. I work in both English and Spanish.",
     copy: "Copy email address",
@@ -937,6 +945,21 @@ const PROJECTS = [
       ["museo-colonial-3.jpg", 1600, 1067, "Modelo BIM de la sala", "BIM model of the gallery"]
     ]
   }
+];
+
+/* Etapas de trabajo y factores del precio */
+const STAGES = [   // [nombre, qué hago, qué decide el cliente]
+  { es: ["Conversación", "Primera reunión virtual sin costo. Reviso qué necesitas y qué información tienes.", "si seguimos con el análisis."], en: ["Conversation", "A first online meeting, free of charge. I review what you need and what information you have.", "whether we move on to the analysis."] },
+  { es: ["Análisis", "Visito el lugar y estudio la prefactibilidad y la normativa. Esta etapa se cobra y se descuenta si continúas con el proyecto.", "qué alcance quieres cotizar."], en: ["Analysis", "I visit the site and study pre-feasibility and regulations. This stage is charged, and deducted if you go ahead with the project.", "the scope you want quoted."] },
+  { es: ["Propuesta", "Te entrego una memoria base, el cronograma y la cotización.", "si apruebas el alcance, el plazo y el precio."], en: ["Proposal", "You receive an outline brief, the schedule and the quote.", "whether to approve the scope, timeframe and price."] },
+  { es: ["Desarrollo", "Trabajo según el cronograma que aprobaste.", "la distribución, antes de empezar los renders."], en: ["Development", "I work to the schedule you approved.", "the layout, before the renders begin."] }
+];
+const PRICE = [
+  { es: ["Tamaño", "El diseño se cotiza por metro cuadrado."], en: ["Size", "Design is quoted per square metre."] },
+  { es: ["Renders", "Se cotizan por imagen. El valor cambia si ya tienes el modelo 3D."], en: ["Renders", "Quoted per image. The price changes if you already have the 3D model."] },
+  { es: ["Plazo", "Una entrega urgente cuesta más que una con tiempo."], en: ["Timeframe", "An urgent delivery costs more than a planned one."] },
+  { es: ["Normativa", "Las gestiones ante entidades aumentan el valor."], en: ["Regulations", "Procedures with public authorities increase the price."] },
+  { es: ["Cambios", "Los ajustes menores están incluidos. Los cambios de distribución después de aprobar se cotizan aparte."], en: ["Changes", "Minor adjustments are included. Layout changes after approval are quoted separately."] }
 ];
 
 const SERVICES = [
