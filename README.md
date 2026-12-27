@@ -9,7 +9,7 @@ Abre `index.html` con doble clic para verlo. No necesita instalación. La portad
 | Textos, proyectos, fechas, enlaces, política | `content.js` |
 | Colores y tamaños | `styles.css` |
 | Imágenes | carpeta `assets/` |
-| Portada | `assets/casa.jpg` (casa de Pedrosillo recortada), `nubes.jpg`, `esferas.jpg`; `portada-fija.jpg` se ve si no hay animación |
+| Portada | `assets/portada-corte-2400.webp` y `portada-render-1479.webp` |
 | Hoja de vida | `assets/Laura-Camargo-CV-es.pdf` y `-en.pdf` |
 | Comportamiento | `script.js` y `portada.js` (no hace falta tocarlos) |
 

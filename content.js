@@ -131,7 +131,7 @@ const TEXT = {
     },
     sheet: { close: "Cerrar", like: "Me gusta", liked: "Te gusta", context: "Contexto", place: "Lugar", year: "Año", type: "Tipo", role: "Mi trabajo", team: "Equipo", author: "Autoría del proyecto", tools: "Herramientas", analysis: "Análisis del sector", short: { analysis: "Análisis", drawings: "Planimetría", renders: "Renders" }, parts: "Partes del proyecto", drawings: "Planimetría", renders: "Renders", swot: "Matriz FODA", swotCols: ["Debilidades", "Fortalezas", "Oportunidades", "Amenazas"], prev: "Anterior", next: "Siguiente" },
     creditTitle: "Uso de IA en los renders",
-    credit: "Los proyectos académicos están diseñados y modelados en 3D por mí o con el equipo que aparece en cada ficha. El Complejo de Medellín responde, en parte, a una directriz de la universidad, y el Motor radial sigue planos dados por el profesor. Pedrosillo y Cubo de Tierra del Vino pertenecen a LNG Arquitectos. Las imágenes originales salen de esos modelos. La inteligencia artificial se usó solo como herramienta final, para mejorar las texturas, los materiales y el entorno.",
+    credit: "Los proyectos académicos están diseñados y modelados en 3D por mí o con el equipo que aparece en cada ficha. El Complejo de Medellín responde, en parte, a una directriz de la universidad, y el Motor radial sigue planos dados por el profesor. Las imágenes originales salen de esos modelos. La inteligencia artificial se usó solo como herramienta final, para mejorar las texturas, los materiales y el entorno.",
     privacy: "Política de privacidad",
     top: "Volver arriba"
   },
@@ -201,7 +201,7 @@ const TEXT = {
     },
     sheet: { close: "Close", like: "Like", liked: "Liked", context: "Context", place: "Location", year: "Year", type: "Typology", role: "Scope of work", team: "Project team", author: "Project by", tools: "Software", analysis: "Site analysis", short: { analysis: "Analysis", drawings: "Drawings", renders: "Renders" }, parts: "Project sections", drawings: "Drawings", renders: "Visualisations", swot: "SWOT analysis", swotCols: ["Weaknesses", "Strengths", "Opportunities", "Threats"], prev: "Previous", next: "Next" },
     creditTitle: "Use of AI in the renders",
-    credit: "The academic projects were designed and 3D modelled by me or with the team named on each project page. The Medellín complex responds in part to a brief set by the university, and the Radial engine follows plans supplied by the tutor. Pedrosillo and Cubo de Tierra del Vino belong to LNG Arquitectos. The original images come from those models. Artificial intelligence was used only as a finishing tool, to refine textures, materials and surroundings.",
+    credit: "The academic projects were designed and 3D modelled by me or with the team named on each project page. The Medellín complex responds in part to a brief set by the university, and the Radial engine follows plans supplied by the tutor. The original images come from those models. Artificial intelligence was used only as a finishing tool, to refine textures, materials and surroundings.",
     privacy: "Privacy policy",
     top: "Back to top"
   }
@@ -296,10 +296,6 @@ const CAPTIONS = {
   "salon-comunal-corte-largo-render.jpg": 0,
   "salon-comunal-corte-transversal-render.jpg": 0,
   "salon-comunal-calle.jpg": 0,
-  "pedrosillo-calle-3.jpg": 0,
-  "pedrosillo-corte-detallado.jpg": 0,
-  "pedrosillo-aerea-3.jpg": 0,
-  "pedrosillo-primera-planta-vegetacion.jpg": ["Después: primera planta", "After: first floor"],
   "centro-acogida-exterior-3.jpg": 0,
   "centro-acogida-ubicacion.jpg": 0,
   "centro-acogida-planta-1-blanco.jpg": ["Primer nivel", "Ground floor"],
@@ -326,12 +322,6 @@ const CAPTIONS = {
   "san-cristobal-corte-fachada-concreto.jpg": 0,
   "san-cristobal-plaza-2.jpg": 0,
   "san-cristobal-apartamento-render.jpg": 0,
-  "cubo-del-vino-portada.jpg": 0,
-  "cubo-del-vino-planta-general-corte-recto-2.jpg": 0,
-  "cubo-del-vino-corte-a-siluetas.jpg": ["Corte A-A’. Dibujo esquemático, con alturas y capas aproximadas", "Section A-A’. Schematic drawing, with approximate heights and layers"],
-  "cubo-del-vino-sala-2.jpg": 0,
-  "cubo-del-vino-alcoba-principal.jpg": 0,
-  "cubo-del-vino-bano-principal.jpg": 0,
   "cocina-l-render-laton.jpg": 0,
   "cocina-l-axonometria-laton.jpg": ["Cocina en L", "L-shaped kitchen"],
   "cocina-lineal-planta-laton.jpg": ["Cocina lineal", "Linear kitchen"],
@@ -354,9 +344,8 @@ const CAPTIONS = {
    visibles no aparece. El id sirve de enlace directo: tudominio.com/#carrera */
 const GROUPS = [
   // La selección no usa group: lista los id de los proyectos en el orden en que se ven
-  { key: "selection", id: "seleccion", projects: ["mobiliario", "centro-acogida", "cubo-del-vino", "maratu", "baserri"], es: ["Selección", ""], en: ["Selected work", ""] },
+  { key: "selection", id: "seleccion", projects: ["mobiliario", "centro-acogida", "kurandza", "maratu", "baserri"], es: ["Selección", ""], en: ["Selected work", ""] },
   { key: "own", id: "disenos-propios", es: ["Diseños propios", "Casas, interiores y mobiliario que diseño por mi cuenta."], en: ["Own designs", "Houses, interiors and furniture designed independently."] },
-  { key: "practice", id: "practicas", es: ["Prácticas en LNG Arquitectos", "Proyectos de LNG Arquitectos, estudio de Salamanca, España. Durante mis prácticas hice el modelo BIM y parte de la redistribución."], en: ["Internship at LNG Arquitectos", "Projects by LNG Arquitectos, a practice based in Salamanca, Spain. As an intern I produced the BIM model and part of the spatial replanning."] },
   { key: "master", id: "master", es: ["Máster", "Máster en Representación y Diseño en Ingeniería y Arquitectura, universidades de Almería, Málaga y Córdoba."], en: ["Master’s degree", "Master’s in Representation and Design in Engineering and Architecture, universities of Almería, Málaga and Córdoba."] },
   { key: "degree", id: "carrera", es: ["Carrera universitaria", "Arquitectura en la Universidad Católica de Colombia, de quinto a décimo semestre."], en: ["Architecture degree", "Universidad Católica de Colombia, from fifth to tenth semester."] }
 ];
@@ -678,69 +667,6 @@ const PROJECTS = [
     ]
   },
   {
-    id: "pedrosillo",
-    drawing: "pedrosillo-corte-detallado.jpg",
-    group: "practice",
-    context: { es: "Prácticas en LNG Arquitectos", en: "Internship at LNG Arquitectos" },
-    year: "2022",
-    title: { es: "Diseño Interior Pedrosillo", en: "Pedrosillo House Refurbishment" },
-    type: { es: "Reforma de vivienda", en: "Residential refurbishment" },
-    place: { es: "Salamanca, España", en: "Salamanca, Spain" },
-    author: { es: "LNG Arquitectos", en: "LNG Arquitectos" },
-    role: { es: "Modelo BIM, modelado 3D y parte de la redistribución de espacios", en: "BIM model, 3D modelling and part of the spatial replanning" },
-    summary: {
-      es: "Redistribución de una casa de dos plantas, con la estructura original conservada.",
-      en: "New layout for a two-storey house, with its original structure retained."
-    },
-    text: {
-      es: ["La distribución original obligaba a cruzar zonas de servicio para llegar a los espacios comunes. La cocina y el comedor se reubican para ganar luz, ventilación y relación con el exterior, y los pasillos se reducen. Arriba, dormitorios y baño se redistribuyen en estancias más equilibradas.", "La fachada pasa de verde a crema. El color claro refleja más radiación solar y reduce la ganancia térmica."],
-      en: ["The existing layout required occupants to pass through service areas to reach the communal rooms. The kitchen and dining area were relocated to improve daylight, natural ventilation and the connection with the outdoors, while circulation space was reduced. On the upper floor, the bedrooms and bathroom were reconfigured into better-proportioned rooms.", "The façade was changed from green to cream: the lighter finish has a higher solar reflectance and therefore reduces heat gain through the envelope."]
-    },
-    tools: ["ArchiCAD", "Twinmotion", "Illustrator"],
-    images: [
-      ["pedrosillo-calle-3.jpg", 1344, 756, "La casa reformada vista desde la esquina", "The refurbished house seen from the corner"],
-      "drawings",
-      ["pedrosillo-sur-inicial.jpg", 1901, 1049, "Antes: fachada sur", "Existing: south elevation", "pair"],
-      ["pedrosillo-sur-propuesta-color.jpg", 1901, 1049, "Después: fachada sur", "Proposed: south elevation", "pair"],
-      ["pedrosillo-este-inicial.jpg", 1000, 514, "Antes: fachada este", "Existing: east elevation"],
-      ["pedrosillo-este-propuesta-color.jpg", 2400, 1233, "Después: fachada este", "Proposed: east elevation", "pair"],
-      ["pedrosillo-oeste-inicial.jpg", 1000, 514, "Antes: fachada oeste", "Existing: west elevation"],
-      ["pedrosillo-oeste-propuesta-color.jpg", 2400, 1233, "Después: fachada oeste", "Proposed: west elevation", "pair"],
-      ["pedrosillo-planta-antes-color.jpg", 1985, 1950, "Antes: planta baja", "Existing: ground floor plan"],
-      ["pedrosillo-planta-baja-vegetacion.jpg", 1701, 1701, "Después: planta baja", "Proposed: ground floor plan", "pair"],
-      ["pedrosillo-primera-planta-vegetacion.jpg", 1701, 1701, "Primera planta propuesta, con medidas en metros", "Proposed first floor plan, dimensions in metres"],
-      ["pedrosillo-corte-detallado.jpg", 2800, 1645, "Sección transversal", "Cross section"],
-      "renders",
-      ["pedrosillo-aerea-3.jpg", 1344, 756, "Vista aérea de la casa, el jardín y el muro bajo de ladrillo", "Aerial view of the house, garden and low brick wall", true]
-    ]
-  },
-  {
-    id: "ledesma",
-    group: "practice",
-    hidden: true, // guardado, no se muestra: borra esta línea para publicarlo
-    context: { es: "Prácticas en LNG Arquitectos", en: "Internship at LNG Arquitectos" },
-    year: "2022",
-    title: { es: "Vivienda en Ledesma", en: "House in Ledesma" },
-    type: { es: "Reforma de vivienda", en: "Residential refurbishment" },
-    place: { es: "Ledesma, Salamanca, España", en: "Ledesma, Salamanca, Spain" },
-    author: { es: "LNG Arquitectos", en: "LNG Arquitectos" },
-    role: { es: "Modelo BIM, modelado 3D y parte de la redistribución de espacios", en: "BIM model, 3D modelling and part of the spatial replanning" },
-    summary: {
-      es: "Redistribución de una casa de muros gruesos: la zona social queda junto al jardín y la mayoría de las alcobas, arriba.",
-      en: "New layout for a thick-walled house: the living areas are next to the garden and most of the bedrooms are upstairs."
-    },
-    text: {
-      es: ["En la planta baja, la cocina con isla, el comedor y la sala comparten un solo espacio con salida al jardín. Hacia la calle quedan el acceso, la escalera y una alcoba con baño.", "Arriba, dos alcobas miran al jardín y comparten un baño. La tercera, de dos camas, da a la calle y tiene baño propio.", "El proyecto pertenece a LNG Arquitectos. Durante mis prácticas hice el modelo BIM y parte de la redistribución de espacios; mi trabajo llegó hasta el diseño y el modelado 3D."],
-      en: ["On the ground floor, an island kitchen, dining area and living room share a single space that opens onto the garden. The entrance, staircase and an en-suite bedroom sit on the street side.", "Upstairs, two bedrooms overlook the garden and share a bathroom. The third, a twin room facing the street, has its own.", "The project belongs to LNG Arquitectos. During my internship I produced the BIM model and part of the spatial replanning; my involvement was limited to design and 3D modelling."]
-    },
-    tools: ["ArchiCAD", "Illustrator"],
-    images: [
-      ["ledesma-planta-baja-ref.jpg", 3520, 2059, "Planta baja: zona social abierta al jardín", "Ground floor plan: living areas opening onto the garden"],
-      "drawings",
-      ["ledesma-planta-alta-ref.jpg", 3520, 2059, "Planta de alcobas", "Bedroom floor plan"]
-    ]
-  },
-  {
     id: "centro-acogida",
     drawing: "centro-acogida-corte-a-sombra.jpg",
     group: "degree",
@@ -840,71 +766,6 @@ const PROJECTS = [
       "renders",
       ["san-cristobal-plaza-2.jpg", 2576, 1438, "Plaza central con fuente y comercio en el primer nivel", "Central plaza with fountain and ground-floor retail"],
       ["san-cristobal-apartamento-render.jpg", 1471, 704, "Interior de un apartamento en dos niveles: sala, comedor y escalera", "Duplex apartment interior: living area, dining area and stair"]
-    ]
-  },
-  {
-    id: "cubo-del-vino",
-    drawing: "cubo-del-vino-corte-a-siluetas.jpg",
-    group: "practice",
-    context: { es: "Prácticas en LNG Arquitectos", en: "Internship at LNG Arquitectos" },
-    year: "2022",
-    title: { es: "Vivienda en Cubo de Tierra del Vino", en: "House in Cubo de Tierra del Vino" },
-    type: { es: "Ampliación y reforma de vivienda", en: "House extension and refurbishment" },
-    place: { es: "El Cubo de Tierra del Vino, Zamora, España", en: "El Cubo de Tierra del Vino, Zamora, Spain" },
-    author: { es: "LNG Arquitectos", en: "LNG Arquitectos" },
-    role: { es: "Modelo BIM, modelado 3D, recorrido virtual y parte de la redistribución de espacios", en: "BIM model, 3D modelling, virtual walkthrough and part of the spatial replanning" },
-    summary: {
-      es: "Ampliación de una casa de un solo nivel hasta el límite del lote, con sala, comedor y cocina frente a la piscina.",
-      en: "A single-storey house is extended to the plot boundary, bringing living, dining and kitchen together beside the pool."
-    },
-    text: {
-      es: ["Se entra por un patio con jardín, y un corredor exterior conduce hasta la zona social. Las cuatro alcobas se reparten a ambos lados."],
-      en: ["The entrance is through a planted courtyard, where an outdoor path leads to the living areas. The four bedrooms are arranged on either side."]
-    },
-    tools: ["ArchiCAD", "Twinmotion", "Illustrator"],
-    images: [
-      ["cubo-del-vino-portada.jpg", 1280, 720, "La sala, abierta al patio de la piscina", "The living room, opening onto the pool courtyard"],
-      "drawings",
-      ["cubo-del-vino-planta-general-corte-recto-2.jpg", 2083, 2971, "Planta general, redibujada a partir del modelo 3D", "Floor plan, redrawn from the 3D model", true],
-      ["cubo-del-vino-corte-a-siluetas.jpg", 2252, 1165, "Corte A-A’ por la piscina, las dos alcobas y el acceso, mirando hacia la huerta: cubierta inclinada de lámina de UPVC termoacústica con cielo falso, y muros y zapatas de hormigón armado. Dibujo esquemático, con alturas y capas constructivas aproximadas", "Section A-A’ through the pool, both bedrooms and the entrance path, looking towards the vegetable garden: pitched thermoacoustic UPVC sheet roof above a suspended ceiling, with reinforced concrete walls and footings. Schematic drawing; heights and construction layers are approximate"],
-      "renders",
-      { video: ["cubo-del-vino-recorrido.mp4", 1280, 720, "Video sin sonido", "Silent video", "cubo-del-vino-recorrido.jpg"] },
-      ["cubo-del-vino-sala-2.jpg", 1344, 756, "Sala, comedor y cocina en isla en un solo espacio", "Living room, dining area and island kitchen in a single space", true],
-      ["cubo-del-vino-alcoba-principal.jpg", 1344, 758, "Alcoba principal, frente a la piscina", "Main bedroom, overlooking the pool", true],
-      ["cubo-del-vino-bano-principal.jpg", 1317, 736, "Baño principal, con bañera exenta y mueble de madera", "Main bathroom, with a freestanding bath and timber joinery", true]
-    ]
-  },
-  {
-    id: "aldeadavila",
-    hidden: true, // guardado, no se muestra: borra esta línea para publicarlo
-    group: "practice",
-    context: { es: "Prácticas en LNG Arquitectos", en: "Internship at LNG Arquitectos" },
-    year: "2022",
-    title: { es: "Vivienda en Aldeadávila", en: "House in Aldeadávila" },
-    type: { es: "Vivienda unifamiliar aislada", en: "Detached house" },
-    place: { es: "Aldeadávila, Salamanca, España", en: "Aldeadávila, Salamanca, Spain" },
-    author: { es: "LNG Arquitectos", en: "LNG Arquitectos" },
-    role: { es: "Modelo BIM, modelado 3D y parte de la distribución de espacios", en: "BIM model, 3D modelling and part of the spatial planning" },
-    summary: {
-      es: "Una casa de un solo nivel, estudiada en dos distribuciones: una en L y otra en T.",
-      en: "A single-storey house explored through two layouts: one L-shaped, one T-shaped."
-    },
-    text: {
-      es: ["Las dos propuestas separan la zona social de las alcobas y abren la sala hacia el jardín. En la primera, los cuartos forman un ala en L; en la segunda, cruzan el volumen principal en T.", "Un porche prolonga la sala hacia el exterior y una cubierta de teja de poca pendiente une los dos volúmenes.", "El proyecto pertenece a LNG Arquitectos. Durante mis prácticas hice el modelo BIM y parte de la distribución de espacios; mi trabajo llegó hasta el diseño y el modelado 3D."],
-      en: ["Both options separate the living areas from the bedrooms and open the living room onto the garden. In the first, the bedrooms form an L-shaped wing; in the second, they cross the main volume in a T.", "A porch extends the living room outdoors, and a low-pitched tiled roof brings the two volumes together.", "The project belongs to LNG Arquitectos. During my internship I produced the BIM model and part of the spatial planning; my involvement was limited to design and 3D modelling."]
-    },
-    tools: ["ArchiCAD", "Illustrator"],
-    images: [
-      ["aldeadavila-exterior.jpg", 800, 540, "Modelo 3D de la propuesta en T", "3D model of the T-shaped option"],
-      "drawings",
-      ["aldeadavila-planta-l-ref.jpg", 2240, 2042, "Primera propuesta: planta en L", "First option: L-shaped plan", "pair"],
-      ["aldeadavila-planta-t-ref.jpg", 2240, 1597, "Segunda propuesta: planta en T", "Second option: T-shaped plan", "pair"],
-      ["aldeadavila-fachada-1-ref.jpg", 3800, 950, "Fachada hacia el jardín, propuesta en T", "Garden elevation, T-shaped option", true],
-      ["aldeadavila-fachada-2-ref.jpg", 3800, 884, "Fachada de acceso, propuesta en T", "Entrance elevation, T-shaped option", true],
-      ["aldeadavila-corte-1-ref.jpg", 3800, 982, "Corte longitudinal", "Longitudinal section", true],
-      ["aldeadavila-corte-2-ref.jpg", 3796, 1148, "Corte transversal por la sala", "Cross section through the living room", true],
-      "renders",
-      ["aldeadavila-interior.jpg", 700, 500, "Distribución interior de la propuesta en T", "Interior layout of the T-shaped option", true]
     ]
   },
   {
