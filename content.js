@@ -811,7 +811,7 @@ const PROJECTS = [
       es: ["Cada pieza es una familia paramétrica que se ajusta a las medidas del espacio.", "Las cocinas se arman con módulos de 60 cm, de tres a ocho por brazo, y se puede añadir una torre con nevera o con lavadora. Los muebles y las banquetas son de nogal con tiradores de latón, el mesón es de travertino, y la isla y el salpicadero llevan mosaico de 5 × 5 cm."],
       en: ["Each piece is a parametric family that adapts to the dimensions of the space.", "The kitchens are assembled from 60 cm modules, three to eight per run, and a tall unit with a fridge or a washing machine can be added. The units and stools are walnut with brass handles, the countertop is travertine, and the island and splashback are clad in 5 × 5 cm mosaic."]
     },
-    tools: ["Revit", "Solid Edge", "Illustrator"],
+    tools: ["Revit", "Illustrator"],
     images: [
       ["cocina-l-render-laton.jpg", 1344, 756, "Cocina en L con torre de nevera", "L-shaped kitchen with fridge tower"],
       "drawings",
