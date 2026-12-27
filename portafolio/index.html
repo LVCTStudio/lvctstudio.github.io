@@ -14,7 +14,7 @@ button,input{font:inherit}:focus-visible{outline:3px solid light-dark(#8c0034,#f
 if (/^\?v=/.test(location.search)) history.replaceState(null, "", location.pathname + location.hash);
 (async () => { try {   // si el navegador guardó una versión anterior, carga la nueva
   const r = await fetch("version.txt", { cache: "no-store" }), n = r.ok ? (await r.text()).trim() : "";
-  if (/^v=\d{14}$/.test(n) && n !== "v=20261227123253" && sessionStorage.getItem("lvct-version") !== n) { sessionStorage.setItem("lvct-version", n); await fetch(location.href, { cache: "reload" }); location.reload(); }
+  if (/^v=\d{14}$/.test(n) && n !== "v=20261227144708" && sessionStorage.getItem("lvct-version") !== n) { sessionStorage.setItem("lvct-version", n); await fetch(location.href, { cache: "reload" }); location.reload(); }
 } catch (_) {} })();
 </script>
 </head><body>
@@ -44,17 +44,17 @@ dialog{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding
 <dialog id="lupa" aria-label="Página ampliada"><img alt=""><button type="button">Cerrar</button></dialog>
 <script>
 {
-  const $ = (id) => document.getElementById(id), libro = $("libro"), lupa = $("lupa"), TOTAL = 27;
-  const NOMBRES = { 24: "Vivienda San Cristóbal I y II: fachadas", 25: "Vivienda San Cristóbal I y II: cortes", 26: "Vivienda San Cristóbal I y II: axonometrías y renders", 2: "¿Me quieres conocer?", 3: "CV en español", 4: "CV en inglés", 5: "Proyectos", 27: "Contraportada, contacto y créditos" };
-  const ENLACES = {"2": [[3, 51.85, 72.36, 18.17, 8.19], [5, 74.74, 72.36, 18.17, 8.19]], "3": [[5, 4.72, 86.48, 15.95, 5.92], ["https://lvctstudio.github.io/assets/Laura-Camargo-CV-es.pdf", 23.34, 88.24, 11.05, 2.4], ["https://www.linkedin.com/in/laura-valentina-camargo-toro-14046021b/", 37.06, 88.24, 4.37, 2.4]], "4": [[5, 4.72, 86.48, 15.14, 5.92], ["https://lvctstudio.github.io/assets/Laura-Camargo-CV-en.pdf", 22.54, 88.24, 7.48, 2.4], ["https://www.linkedin.com/in/laura-valentina-camargo-toro-14046021b/", 32.69, 88.24, 4.45, 2.4]], "5": [[6, 4.71, 16.19, 28.84, 34.29], [10, 35.58, 16.19, 28.84, 34.29], [14, 66.44, 16.19, 28.84, 34.29], [18, 4.71, 53.81, 44.28, 39.52], [22, 51.01, 53.81, 44.28, 39.52]], "27": [["mailto:arqlauracamargot@gmail.com", 4.72, 13.36, 15.32, 2.14], ["https://www.instagram.com/lvct.studio/", 4.72, 15.63, 6.24, 2.14], ["https://lvctstudio.github.io/", 4.72, 56.22, 27.7, 8.07]]};
+  const $ = (id) => document.getElementById(id), libro = $("libro"), lupa = $("lupa"), TOTAL = 29;
+  const NOMBRES = { 10: "Cocinas modulares paramétricas: modelo en Revit", 11: "Cocinas modulares paramétricas: parámetros", 26: "Vivienda San Cristóbal I y II: fachadas", 27: "Vivienda San Cristóbal I y II: cortes", 28: "Vivienda San Cristóbal I y II: axonometrías y renders", 2: "¿Me quieres conocer?", 3: "CV en español", 4: "CV en inglés", 5: "Proyectos", 29: "Contraportada, contacto y créditos" };
+  const ENLACES = {"2": [[3, 51.85, 72.36, 18.17, 8.19], [5, 74.74, 72.36, 18.17, 8.19]], "3": [[5, 4.72, 86.48, 15.95, 5.92], ["https://lvctstudio.github.io/assets/Laura-Camargo-CV-es.pdf", 23.34, 88.24, 11.05, 2.4], ["https://www.linkedin.com/in/laura-valentina-camargo-toro-14046021b/", 37.06, 88.24, 4.37, 2.4]], "4": [[5, 4.72, 86.48, 15.14, 5.92], ["https://lvctstudio.github.io/assets/Laura-Camargo-CV-en.pdf", 22.54, 88.24, 7.48, 2.4], ["https://www.linkedin.com/in/laura-valentina-camargo-toro-14046021b/", 32.69, 88.24, 4.45, 2.4]], "5": [[6, 4.71, 16.19, 28.84, 34.29], [12, 35.58, 16.19, 28.84, 34.29], [16, 66.44, 16.19, 28.84, 34.29], [20, 4.71, 53.81, 44.28, 39.52], [24, 51.01, 53.81, 44.28, 39.52]], "29": [["mailto:arqlauracamargot@gmail.com", 4.72, 13.36, 15.32, 2.14], ["https://www.instagram.com/lvct.studio/", 4.72, 15.63, 6.24, 2.14], ["https://lvctstudio.github.io/", 4.72, 56.22, 27.7, 8.07]]};
   ["Cocinas modulares paramétricas", "Centro de Artes Digitales Maratú", "Centro de Aprendizaje Kurandza", "Centro de Acogida en Chapinero", "Vivienda San Cristóbal I y II"]
-    .forEach((n, i) => ["render principal", "descripción y plantas", "fachadas y cortes", "axonometrías y renders"].forEach((t, k) => { NOMBRES[6 + i * 4 + k] = `${n}: ${t}`; }));
+    .forEach((n, i) => ["render principal", "descripción y plantas", "fachadas y cortes", "axonometrías y renders"].forEach((t, k) => { NOMBRES[[6, 12, 16, 20, 24][i] + k] = `${n}: ${t}`; }));
   // Cada enlace del PDF queda también activo aquí
   const enlaces = (n) => (ENLACES[n] || []).map(([t, x, y, w, h]) => `<a class="ir" ${typeof t === "number" ? `href="#p${t}" data-p="${t}" aria-label="Ir a ${NOMBRES[t].split(":")[0]}"` : `href="${t}" target="_blank" rel="noopener" aria-label="Abrir ${t.replace(/^(https?:\/\/|mailto:)/, "")}"`} style="left:${x}%;top:${y}%;width:${w}%;height:${h}%"></a>`).join("");
   const hoja = (n) => `<div class="g" id="p${n}"><button type="button" data-z="${n}" aria-label="Ampliar página ${n}"><img src="marca/LVCT-Studio-libro-p${String(n).padStart(2, "0")}.jpg" data-n="libro-p${String(n).padStart(2, "0")}.webp" width="1707" height="1207" alt="${NOMBRES[n]}"${n > 7 ? ' loading="lazy"' : ""}></button>${enlaces(n)}</div>`;
   const tapa = `<div class="g tapa" id="p1"><h1>Del plano al <em>espacio</em></h1><div><b>Laura Valentina<br>Camargo Toro</b>Portafolio 2027</div>
     <div class="cmp" style="left:0;top:auto"><img src="marca/LVCT-Studio-portada-corte-2400.jpg" data-n="portada-corte-2400.webp" alt="Corte técnico de un baserri rehabilitado"><img src="marca/LVCT-Studio-portada-render-1479.jpg" data-n="portada-render-1479.webp" alt="El mismo corte en render"><input type="range" min="0" max="100" value="50" aria-label="Pasar del dibujo técnico al render"><u></u></div></div>`;
-  libro.innerHTML = `<section class="v">${tapa}</section><section class="v">${hoja(2)}</section>` + Array.from({ length: 12 }, (_, i) => `<section class="v">${hoja(3 + i * 2)}${hoja(4 + i * 2)}</section>`).join("") + `<section class="v">${hoja(27)}</section>`;
+  libro.innerHTML = `<section class="v">${tapa}</section><section class="v">${hoja(2)}</section>` + Array.from({ length: 13 }, (_, i) => `<section class="v">${hoja(3 + i * 2)}${hoja(4 + i * 2)}</section>`).join("") + `<section class="v">${hoja(29)}</section>`;
   const r = libro.querySelector("input"); r.addEventListener("input", () => r.parentNode.style.setProperty("--at", r.value));
   const sola = matchMedia("(max-width:760px),(orientation:portrait)");
   const pasos = () => [...libro.querySelectorAll(sola.matches ? ".g" : ".v")];
@@ -80,4 +80,4 @@ dialog{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding
   pinta();
 }
 </script>
-<script src="proteger.js?v=20261227123253"></script></body></html>
+<script src="proteger.js?v=20261227144708"></script></body></html>
