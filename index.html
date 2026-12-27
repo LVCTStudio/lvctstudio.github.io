@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LVCT Studio, Laura Valentina Camargo Toro, arquitecta en Bogotá</title>
+<meta name="description" content="Portafolio de Laura Valentina Camargo Toro, arquitecta e interiorista en Bogotá: arquitectura bioclimática, diseño interior, mobiliario a medida y visualización BIM.">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://lvctstudio.github.io/">
+<meta property="og:url" content="https://lvctstudio.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="LVCT Studio, Laura Camargo, arquitecta">
+<meta property="og:description" content="Arquitectura, diseño interior, mobiliario a medida y visualización BIM en Bogotá.">
+<meta property="og:image" content="https://lvctstudio.github.io/assets/portada.jpg">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/cormorant.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css?v=20261226192744">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Laura Valentina Camargo Toro","jobTitle":"Arquitecta","url":"https://lvctstudio.github.io/","sameAs":["https://www.linkedin.com/in/laura-valentina-camargo-toro-14046021b/","https://www.instagram.com/lvct.studio/","https://www.facebook.com/profile.php?id=61596610678060"],"email":"mailto:arqlauracamargot@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Bogotá","addressCountry":"CO"},"alumniOf":"Universidad Católica de Colombia","knowsLanguage":["es","en"],"worksFor":{"@type":"Organization","name":"LVCT Studio"}}
+</script>
+</head>
+<body id="inicio">
+<a class="skip" href="#contenido" data-t="skip">Saltar al contenido</a>
+
+<header class="bar">
+  <a class="brand" href="#inicio">LVCT Studio</a>
+  <nav>
+    <a href="#proyectos" data-t="nav.work">Proyectos</a>
+    <a href="#estudio" data-t="nav.studio">Estudio</a>
+    <a href="#contacto" data-t="nav.contact">Contacto</a>
+  </nav>
+  <button class="lang" id="lang" type="button">English</button>
+</header>
+
+<main id="contenido">
+  <section class="hero">
+    <div class="intro wrap">
+      <h1 id="title"></h1>
+      <div>
+        <p data-t="heroLead"></p>
+        <p class="enter"><a class="btn" href="#proyectos" data-t="heroWork">Ver proyectos</a> <a class="go" id="hero-cv" data-t="heroCv">Hoja de vida</a></p>
+      </div>
+    </div>
+    <div class="compare">
+      <img id="hero-drawing" src="marca/LVCT-Studio-portada-corte-2400.jpg" data-n="portada-corte-2400.webp" width="1479" height="672" alt="" fetchpriority="high">
+      <img id="hero-render" src="marca/LVCT-Studio-portada-render-1479.jpg" data-n="portada-render-1479.webp" width="1479" height="672" alt="">
+      <input id="compare" type="range" min="0" max="100" value="52" step="1">
+      <i aria-hidden="true"></i>
+    </div>
+    <p class="wrap compare-note" data-t="compareNote"></p>
+  </section>
+
+  <section class="wrap work" id="proyectos">
+    <h2 data-t="workTitle">Proyectos</h2>
+    <div class="groups" id="groups" role="group"></div>
+    <p class="group-note" id="group-note" aria-live="polite"></p>
+    <div id="projects"></div>
+    <div class="group-more" id="group-more"></div>
+  </section>
+
+  <section class="studio" id="estudio">
+    <div class="wrap">
+      <div class="profile">
+        <h2 data-t="studioTitle">Estudio</h2>
+        <figure class="portrait">
+          <img id="portrait" src="assets/laura-camargo-1080.webp" srcset="assets/laura-camargo-540.webp 540w, assets/laura-camargo-1080.webp 1080w" sizes="(max-width:760px) 280px, 380px" width="1080" height="1350" alt="Retrato de Laura Camargo" loading="lazy">
+          <figcaption><strong>Laura Camargo</strong></figcaption>
+        </figure>
+      </div>
+      <div>
+        <div class="bio" id="bio"></div>
+        <p><a class="btn" id="cv" data-t="cv">Hoja de vida (PDF)</a></p>
+        <dl class="services" id="services"></dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contacto">
+    <div class="wrap">
+      <div>
+        <h2 data-t="contactTitle">Hablemos de tu proyecto</h2>
+        <p data-t="contactLead">Cuéntame qué quieres hacer y dónde. Trabajo en español e inglés.</p>
+        <p class="mail"><a id="mail" href="mailto:arqlauracamargot@gmail.com">arqlauracamargot@gmail.com</a></p>
+        <p class="actions"><a class="btn" id="wa" rel="noopener" data-t="whatsapp">Escribir por WhatsApp</a> <button class="btn line" id="copy" type="button" data-t="copy">Copiar correo</button></p>
+        <h3 class="sub" data-t="hoursTitle">Horario de atención</h3>
+        <dl class="hours" id="hours"></dl>
+        <p class="hint" id="open"></p>
+        <p class="links" id="links"></p>
+      </div>
+      <form id="form" novalidate>
+        <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" hidden>
+        <div class="field"><label for="f-name" data-t="form.name">Nombre</label><input id="f-name" name="name" autocomplete="name" required><p class="err" id="e-name"></p></div>
+        <div class="field"><label for="f-email" data-t="form.email">Correo electrónico</label><input id="f-email" name="email" type="email" autocomplete="email" required><p class="err" id="e-email"></p></div>
+        <div class="field"><label for="f-type" data-t="form.type">¿Qué necesitas?</label><select id="f-type" name="type"></select></div>
+        <div class="field"><label for="f-place" data-t="form.place">Ciudad (opcional)</label><input id="f-place" name="city" autocomplete="address-level2"></div>
+        <div class="field wide"><label for="f-message" data-t="form.message">Cuéntame del proyecto</label><p class="hint" id="h-message" data-t="form.hint"></p><textarea id="f-message" name="message" rows="5" aria-describedby="h-message" required></textarea><p class="err" id="e-message"></p></div>
+        <div class="field wide check"><input id="f-consent" name="consent" type="checkbox" required><label for="f-consent" data-t="form.consentBefore">Autorizo el uso de mis datos para responder esta consulta, según la</label> <button type="button" class="text" data-privacy data-t="form.consentLink">política de privacidad</button><p class="err" id="e-consent"></p></div>
+        <div class="wide"><button class="btn" id="send" type="submit" data-t="form.send">Enviar consulta</button><p id="status" role="status"></p></div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">
+  <p>© <span id="year">2026</span> Laura Valentina Camargo Toro</p>
+  <button type="button" class="text" data-credit data-t="creditTitle">Uso de IA en los renders</button>
+  <button type="button" class="text" data-privacy data-t="privacy">Política de privacidad</button>
+  <a href="#inicio" data-t="top">Volver arriba</a>
+</div></footer>
+
+<dialog id="sheet" aria-labelledby="sheet-title"></dialog>
+<dialog id="policy" class="policy"></dialog>
+<dialog id="welcome" class="welcome" aria-labelledby="welcome-title"></dialog>
+
+<script src="content.js?v=20261226192744"></script>
+<script src="script.js?v=20261226192744"></script>
+<script src="proteger.js?v=20261226192744"></script>
+<script src="bienvenida.js?v=20261226192744"></script>
+</body>
+</html>
