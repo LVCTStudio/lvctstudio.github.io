@@ -31,7 +31,7 @@ const VER = (document.currentScript?.src.match(/\?v=\d+/) || [""])[0];   // cada
   const groups = () => GROUPS.filter((g) => inGroup(g.key).length);
   const pick = (path) => path.split(".").reduce((o, k) => o?.[k], t());
   const img = ([file, w, h, es, en], lazy = true) =>
-    `<img src="marca/LVCT-Studio-${file.replace(/\.\w+$/, "")}.jpg" data-n="${file}" width="${w}" height="${h}" alt="${lang === "es" ? es : en}"${lazy ? ' loading="lazy"' : ""}>`;
+    `<img src="assets/${file}" width="${w}" height="${h}" alt="${lang === "es" ? es : en}"${lazy ? ' loading="lazy"' : ""}>`;
 
   // Espacios reservados: si el render aún no existe en assets/, la tarjeta
   // muestra el marco vacío y la ficha omite la imagen.
@@ -70,12 +70,15 @@ const VER = (document.currentScript?.src.match(/\?v=\d+/) || [""])[0];   // cada
   /* ---------- Página ---------- */
   // Una imagen grande y lo justo de texto; el resto está en la ficha
   const cover = ([file, w, h, es, en]) => {
-    return `<img src="marca/LVCT-Studio-${file.replace(/\.\w+$/, "")}.jpg" data-n="c/${file}" width="${w}" height="${h}" alt="${lang === "es" ? es : en}" loading="lazy">`;
+    // Copias livianas en assets/cover: de 800 y hasta 1600 píxeles de ancho
+    const base = `assets/cover/${file.replace(/\.\w+$/, "")}`;
+    const set = [800, Math.min(w, 1600)].map((x) => `${base}-${x}.webp ${x}w`).join(", ");
+    return `<img src="assets/${file}" srcset="${set}" sizes="(max-width:680px) 58vw, 50vw" width="${w}" height="${h}" alt="${lang === "es" ? es : en}" loading="lazy">`;
   };
   // El plano va al lado del render; si el proyecto no tiene, la imagen ocupa todo
   const plan = (p) => {
     const d = p.images.find((x) => x[0] === p.drawing);
-    return d ? `<figure class="plan"><img src="marca/LVCT-Studio-${d[0].replace(/\.\w+$/, "")}.jpg" data-n="p/${d[0]}" width="${d[1]}" height="${d[2]}" alt="${lang === "es" ? d[3] : d[4]}" loading="lazy"></figure>` : "";
+    return d ? `<figure class="plan"><img src="assets/cover/${d[0].replace(/\.\w+$/, "")}-plano.webp" width="${d[1]}" height="${d[2]}" alt="${lang === "es" ? d[3] : d[4]}" loading="lazy"></figure>` : "";
   };
   const card = (p, tag = "article") => `<${tag} class="card"><div><h3><button type="button" data-open="${p.id}">${p.title[lang]}</button></h3>
       <p>${p.type[lang]}. ${[p.place?.[lang], p.year].filter(Boolean).join(", ")}</p><p>${p.context[lang].split(",")[0]}</p></div>
@@ -118,7 +121,7 @@ const VER = (document.currentScript?.src.match(/\?v=\d+/) || [""])[0];   // cada
     renderGroups();
     $("hero-cv").href = $("cv").href = `assets/Laura-Camargo-CV-${lang}.pdf${VER}`;
     $("bio").innerHTML = t().bio.map((x) => `<p>${x}</p>`).join("");
-    $("stages").innerHTML = STAGES.map((x) => `<li><h3>${x[lang][0]}</h3><div><p>${x[lang][1]}</p><p class="decide"><b>${t().decide}</b> ${x[lang][2]}</p></div></li>`).join("");
+    $("stages").innerHTML = STAGES.map((x) => `<li><h3>${x[lang][0]}</h3><div><p class="time">${x[lang][3]}</p><p>${x[lang][1]}</p><p class="decide"><b>${t().decide}</b> ${x[lang][2]}</p></div></li>`).join("");
     $("price").innerHTML = PRICE.map((x) => `<div><dt>${x[lang][0]}</dt><dd>${x[lang][1]}</dd></div>`).join("");
     $("services").innerHTML = SERVICES.map((s) => `<div><dt>${s[lang][0]}</dt><dd>${s[lang][1]}</dd></div>`).join("");
     const chosen = Math.max(0, $("f-type").selectedIndex);
@@ -169,7 +172,7 @@ const VER = (document.currentScript?.src.match(/\?v=\d+/) || [""])[0];   // cada
       }
       if (x.video) {
         const [file, w, h, es, en, poster] = x.video;
-        return `<figure class="wide-shot" style="--w:${Math.round(w * 1.5)}px"><video src="assets/${file}" width="${w}" height="${h}" poster="assets/${poster}" controls controlslist="nodownload" disablepictureinpicture muted playsinline preload="none" aria-label="${lang === "es" ? es : en}"></video><figcaption>${lang === "es" ? es : en}</figcaption></figure>`;
+        return `<figure class="wide-shot" style="--w:${Math.round(w * 1.5)}px"><video src="assets/${file}" width="${w}" height="${h}" poster="assets/${poster}" controls muted playsinline preload="none" aria-label="${lang === "es" ? es : en}"></video><figcaption>${lang === "es" ? es : en}</figcaption></figure>`;
       }
       const size = x[5] === "small" ? "small" : x[5] === "pair" ? "" : x[1] >= 1500 || x[5] ? "wide-shot" : "";
       return `<figure class="${size}" style="--r:${(x[1] / x[2]).toFixed(3)};--w:${Math.round(x[1] * 1.5)}px">${img(x)}${caption(x)}</figure>`;
@@ -374,6 +377,6 @@ const VER = (document.currentScript?.src.match(/\?v=\d+/) || [""])[0];   // cada
   if (!STUDIO.showPending) PROJECTS.filter((p) => p.progress).forEach((p) => {
     const probe = new Image();
     probe.onload = () => { ready.add(p.id); render(); if (!current) fromHash(); };
-    probe.src = `marca/LVCT-Studio-${p.images[0][0].replace(/\.\w+$/, "")}.jpg`;
+    probe.src = `assets/${p.images[0][0]}`;
   });
 }

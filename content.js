@@ -948,11 +948,11 @@ const PROJECTS = [
 ];
 
 /* Etapas de trabajo y factores del precio */
-const STAGES = [   // [nombre, qué hago, qué decide el cliente]
-  { es: ["Conversación", "Primera reunión virtual sin costo. Reviso qué necesitas y qué información tienes.", "si seguimos con el análisis."], en: ["Conversation", "A first online meeting, free of charge. I review what you need and what information you have.", "whether we move on to the analysis."] },
-  { es: ["Análisis", "Visito el lugar y estudio la prefactibilidad y la normativa. Esta etapa se cobra y se descuenta si continúas con el proyecto.", "qué alcance quieres cotizar."], en: ["Analysis", "I visit the site and study pre-feasibility and regulations. This stage is charged, and deducted if you go ahead with the project.", "the scope you want quoted."] },
-  { es: ["Propuesta", "Te entrego una memoria base, el cronograma y la cotización.", "si apruebas el alcance, el plazo y el precio."], en: ["Proposal", "You receive an outline brief, the schedule and the quote.", "whether to approve the scope, timeframe and price."] },
-  { es: ["Desarrollo", "Trabajo según el cronograma que aprobaste.", "la distribución, antes de empezar los renders."], en: ["Development", "I work to the schedule you approved.", "the layout, before the renders begin."] }
+const STAGES = [   // [nombre, qué hago, qué decide el cliente, tiempo]
+  { es: ["Conversación", "Primera reunión virtual sin costo. Reviso qué necesitas y qué información tienes.", "si seguimos con el análisis.", "Entre 20 y 30 minutos"], en: ["Conversation", "A first online meeting, free of charge. I review what you need and what information you have.", "whether we move on to the analysis.", "20 to 30 minutes"] },
+  { es: ["Análisis", "Visito el lugar y estudio la prefactibilidad y la normativa. Esta etapa se cobra y se descuenta si continúas con el proyecto.", "qué alcance quieres cotizar.", "Hasta 8 días hábiles después de la visita"], en: ["Analysis", "I visit the site and study pre-feasibility and regulations. This stage is charged, and deducted if you go ahead with the project.", "the scope you want quoted.", "Up to 8 working days after the visit"] },
+  { es: ["Propuesta", "Te entrego una memoria base, el cronograma y la cotización.", "si apruebas el alcance, el plazo y el precio.", "Hasta 7 días hábiles"], en: ["Proposal", "You receive an outline brief, the schedule and the quote.", "whether to approve the scope, timeframe and price.", "Up to 7 working days"] },
+  { es: ["Desarrollo", "Diseño, modelo y entrego lo que aprobaste en la propuesta.", "la distribución, antes de empezar los renders.", "Según el cronograma de tu proyecto"], en: ["Development", "I design, model and deliver what you approved in the proposal.", "the layout, before the renders begin.", "According to your project schedule"] }
 ];
 const PRICE = [
   { es: ["Tamaño", "El diseño se cotiza por metro cuadrado."], en: ["Size", "Design is quoted per square metre."] },
