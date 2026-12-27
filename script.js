@@ -161,6 +161,10 @@ const VER = (document.currentScript?.src.match(/\?v=\d+/) || [""])[0];   // cada
         return `<div class="data${x.compact ? " compact" : ""}"><h4>${title}</h4><div class="scroll" tabindex="0" role="region" aria-label="${title}"><table><thead><tr>${head.map((h) => `<th scope="col">${h}</th>`).join("")}</tr></thead><tbody>${rows.map(([first, ...cells]) => `<tr><th scope="row">${first}</th>${cells.map((c) => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div></div>`;
       }
       if (x.swot) return `<div class="swot"><h4>${s.swot}</h4>${x.swot[lang].map(([name, ...cells]) => `<section><h5>${name}</h5><dl>${cells.map((c, k) => `<div><dt>${s.swotCols[k]}</dt><dd>${c}</dd></div>`).join("")}</dl></section>`).join("")}</div>`;
+      if (x.file) {
+        const [file, es, en, infoEs, infoEn, goEs, goEn] = x.file;
+        return `<div class="doc"><h4>${lang === "es" ? es : en}</h4><p>${lang === "es" ? infoEs : infoEn}</p><a class="btn" href="assets/${file}${VER}" target="_blank" rel="noopener">${lang === "es" ? goEs : goEn}</a></div>`;
+      }
       if (x.video) {
         const [file, w, h, es, en, poster] = x.video;
         return `<figure class="wide-shot" style="--w:${Math.round(w * 1.5)}px"><video src="assets/${file}" width="${w}" height="${h}" poster="assets/${poster}" controls controlslist="nodownload" disablepictureinpicture muted playsinline preload="none" aria-label="${lang === "es" ? es : en}"></video><figcaption>${lang === "es" ? es : en}</figcaption></figure>`;

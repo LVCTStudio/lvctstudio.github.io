@@ -129,7 +129,7 @@ const TEXT = {
       failed: "No se pudo enviar. Tu texto sigue aquí: inténtalo de nuevo o escribe a",
       subject: "Consulta de proyecto"
     },
-    sheet: { close: "Cerrar", like: "Me gusta", liked: "Te gusta", context: "Contexto", place: "Lugar", year: "Año", type: "Tipo", role: "Mi trabajo", team: "Equipo", author: "Autoría del proyecto", tools: "Herramientas", analysis: "Análisis del sector", short: { analysis: "Análisis", drawings: "Planimetría", renders: "Renders" }, parts: "Partes del proyecto", drawings: "Planimetría", renders: "Renders", swot: "Matriz FODA", swotCols: ["Debilidades", "Fortalezas", "Oportunidades", "Amenazas"], prev: "Anterior", next: "Siguiente" },
+    sheet: { close: "Cerrar", like: "Me gusta", liked: "Te gusta", context: "Contexto", place: "Lugar", year: "Año", type: "Tipo", role: "Mi trabajo", team: "Equipo", author: "Autoría del proyecto", tools: "Herramientas", docs: "Documentación", analysis: "Análisis del sector", short: { docs: "Documentación", analysis: "Análisis", drawings: "Planimetría", renders: "Renders" }, parts: "Partes del proyecto", drawings: "Planimetría", renders: "Renders", swot: "Matriz FODA", swotCols: ["Debilidades", "Fortalezas", "Oportunidades", "Amenazas"], prev: "Anterior", next: "Siguiente" },
     creditTitle: "Uso de IA en los renders",
     credit: "Los proyectos académicos están diseñados y modelados en 3D por mí o con el equipo que aparece en cada ficha. El Complejo de Medellín responde, en parte, a una directriz de la universidad, y el Motor radial sigue planos dados por el profesor. Las imágenes originales salen de esos modelos. La inteligencia artificial se usó solo como herramienta final, para mejorar las texturas, los materiales y el entorno.",
     privacy: "Política de privacidad",
@@ -199,7 +199,7 @@ const TEXT = {
       failed: "Your enquiry could not be sent. Your text has been kept, so please try again or write to",
       subject: "Project enquiry"
     },
-    sheet: { close: "Close", like: "Like", liked: "Liked", context: "Context", place: "Location", year: "Year", type: "Typology", role: "Scope of work", team: "Project team", author: "Project by", tools: "Software", analysis: "Site analysis", short: { analysis: "Analysis", drawings: "Drawings", renders: "Renders" }, parts: "Project sections", drawings: "Drawings", renders: "Visualisations", swot: "SWOT analysis", swotCols: ["Weaknesses", "Strengths", "Opportunities", "Threats"], prev: "Previous", next: "Next" },
+    sheet: { close: "Close", like: "Like", liked: "Liked", context: "Context", place: "Location", year: "Year", type: "Typology", role: "Scope of work", team: "Project team", author: "Project by", tools: "Software", docs: "Documentation", analysis: "Site analysis", short: { docs: "Documentation", analysis: "Analysis", drawings: "Drawings", renders: "Renders" }, parts: "Project sections", drawings: "Drawings", renders: "Visualisations", swot: "SWOT analysis", swotCols: ["Weaknesses", "Strengths", "Opportunities", "Threats"], prev: "Previous", next: "Next" },
     creditTitle: "Use of AI in the renders",
     credit: "The academic projects were designed and 3D modelled by me or with the team named on each project page. The Medellín complex responds in part to a brief set by the university, and the Radial engine follows plans supplied by the tutor. The original images come from those models. Artificial intelligence was used only as a finishing tool, to refine textures, materials and surroundings.",
     privacy: "Privacy policy",
@@ -829,7 +829,9 @@ const PROJECTS = [
       ["cocina-l-despiece-laton.jpg", 3000, 2535, "Cocina en L: despiece", "L-shaped kitchen: exploded view", true],
       ["cocina-l-torres-laton.jpg", 3000, 1152, "Cocina en L: opciones de torre con nevera o con lavadora", "L-shaped kitchen: tall unit options with fridge or washing machine", true],
       "renders",
-      ["cocina-l-render-axonometrico-laton.jpg", 1344, 756, "Cocina en L: vista general", "L-shaped kitchen: overall view", true]
+      ["cocina-l-render-axonometrico-laton.jpg", 1344, 756, "Cocina en L: vista general", "L-shaped kitchen: overall view", true],
+      "docs",
+      { file: ["LVCT-Studio-Cocinas-Fichas-tecnicas.pdf", "Fichas técnicas del modelo en Revit", "Technical sheets of the Revit model", "Tres láminas: datos y reglas de diseño, cocina en línea y cocina en L.", "Three sheets, in Spanish: data and design rules, linear kitchen and L-shaped kitchen.", "Abrir PDF", "Open PDF"] }
     ]
   },
   {

@@ -177,6 +177,7 @@ figcaption{margin-top:10px;font-size:.98rem;color:var(--soft)}
 .sheet-body>section{margin-top:64px;scroll-margin-top:84px}
 .sheet-body>section h3{font-size:clamp(1.9rem,3vw,2.5rem)}
 .gallery figure{flex:var(--r) 1 calc(var(--r)*250px);max-width:var(--w)}
+.doc{flex:1 1 100%}.doc h4{margin:0;font-weight:500;font-size:1.1rem}.doc p{margin:6px 0 18px}
 .gallery .wide-shot{flex-basis:100%}
 .row{flex:1 1 100%;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:28px}
 .gallery .small{max-width:none}
