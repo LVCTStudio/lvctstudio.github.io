@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Portafolio 2026, Laura Camargo</title>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Portafolio 2026/2027, Laura Camargo</title>
 <base href="../">
 <meta name="description" content="Portafolio de Laura Valentina Camargo Toro, arquitecta e interiorista en Bogotá. Libro digital en español e inglés.">
 <link rel="canonical" href="https://lvctstudio.github.io/portafolio/">
@@ -14,7 +14,7 @@ button,input{font:inherit}:focus-visible{outline:3px solid light-dark(#8c0034,#f
 if (/^\?v=/.test(location.search)) history.replaceState(null, "", location.pathname + location.hash);
 (async () => { try {   // si el navegador guardó una versión anterior, carga la nueva
   const r = await fetch("version.txt", { cache: "no-store" }), n = r.ok ? (await r.text()).trim() : "";
-  if (/^v=\d{14}$/.test(n) && n !== "v=20261227150011" && sessionStorage.getItem("lvct-version") !== n) { sessionStorage.setItem("lvct-version", n); await fetch(location.href, { cache: "reload" }); location.reload(); }
+  if (/^v=\d{14}$/.test(n) && n !== "v=20261227150219" && sessionStorage.getItem("lvct-version") !== n) { sessionStorage.setItem("lvct-version", n); await fetch(location.href, { cache: "reload" }); location.reload(); }
 } catch (_) {} })();
 </script>
 </head><body>
@@ -52,7 +52,7 @@ dialog{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding
   // Cada enlace del PDF queda también activo aquí
   const enlaces = (n) => (ENLACES[n] || []).map(([t, x, y, w, h]) => `<a class="ir" ${typeof t === "number" ? `href="#p${t}" data-p="${t}" aria-label="Ir a ${NOMBRES[t].split(":")[0]}"` : `href="${t}" target="_blank" rel="noopener" aria-label="Abrir ${t.replace(/^(https?:\/\/|mailto:)/, "")}"`} style="left:${x}%;top:${y}%;width:${w}%;height:${h}%"></a>`).join("");
   const hoja = (n) => `<div class="g" id="p${n}"><button type="button" data-z="${n}" aria-label="Ampliar página ${n}"><img src="marca/LVCT-Studio-libro-p${String(n).padStart(2, "0")}.jpg" data-n="libro-p${String(n).padStart(2, "0")}.webp" width="1707" height="1207" alt="${NOMBRES[n]}"${n > 7 ? ' loading="lazy"' : ""}></button>${enlaces(n)}</div>`;
-  const tapa = `<div class="g tapa" id="p1"><h1>Del plano al <em>espacio</em></h1><div><b>Laura Valentina<br>Camargo Toro</b>Portafolio 2026</div>
+  const tapa = `<div class="g tapa" id="p1"><h1>Del plano al <em>espacio</em></h1><div><b>Laura Valentina<br>Camargo Toro</b>Portafolio 2026/2027</div>
     <div class="cmp" style="left:0;top:auto"><img src="marca/LVCT-Studio-portada-corte-2400.jpg" data-n="portada-corte-2400.webp" alt="Corte técnico de un baserri rehabilitado"><img src="marca/LVCT-Studio-portada-render-1479.jpg" data-n="portada-render-1479.webp" alt="El mismo corte en render"><input type="range" min="0" max="100" value="50" aria-label="Pasar del dibujo técnico al render"><u></u></div></div>`;
   libro.innerHTML = `<section class="v">${tapa}</section><section class="v">${hoja(2)}</section>` + Array.from({ length: 13 }, (_, i) => `<section class="v">${hoja(3 + i * 2)}${hoja(4 + i * 2)}</section>`).join("") + `<section class="v">${hoja(29)}</section>`;
   const r = libro.querySelector("input"); r.addEventListener("input", () => r.parentNode.style.setProperty("--at", r.value));
@@ -80,4 +80,4 @@ dialog{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding
   pinta();
 }
 </script>
-<script src="proteger.js?v=20261227150011"></script></body></html>
+<script src="proteger.js?v=20261227150219"></script></body></html>
