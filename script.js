@@ -1,3 +1,4 @@
+const VER = (document.currentScript?.src.match(/\?v=\d+/) || [""])[0];   // cada publicación cambia los enlaces y evita copias viejas
 /* Comportamiento del sitio. Los textos y proyectos están en content.js. */
 {
   const $ = (id) => document.getElementById(id);
@@ -115,7 +116,7 @@
     $("compare").setAttribute("aria-label", t().compareLabel);
 
     renderGroups();
-    $("hero-cv").href = $("cv").href = `assets/Laura-Camargo-CV-${lang}.pdf`;
+    $("hero-cv").href = $("cv").href = `assets/Laura-Camargo-CV-${lang}.pdf${VER}`;
     $("bio").innerHTML = t().bio.map((x) => `<p>${x}</p>`).join("");
     $("services").innerHTML = SERVICES.map((s) => `<div><dt>${s[lang][0]}</dt><dd>${s[lang][1]}</dd></div>`).join("");
     const chosen = Math.max(0, $("f-type").selectedIndex);
@@ -234,7 +235,7 @@
     openText(title, `<h2>${title}</h2><p class="actions"><a class="btn" href="${page}" target="_blank" rel="noopener" aria-label="${view} (${tab})">${view}</a> <a class="btn line" href="${file}" download>${save}</a></p>`, true);
   };
   const openCv = () => openFile(t().heroCv, $("cv").getAttribute("href"), $("cv").getAttribute("href"));
-  const openFolio = () => openFile(t().folio, "portafolio/", "assets/Laura-Camargo-Portafolio.pdf");
+  const openFolio = () => openFile(t().folio, `portafolio/${VER}`, `assets/Laura-Camargo-Portafolio.pdf${VER}`);
   const openCredit = () => openText(t().creditTitle, `<h2>${t().creditTitle}</h2><p>${t().credit}</p>`, true);
 
   document.addEventListener("click", (e) => {

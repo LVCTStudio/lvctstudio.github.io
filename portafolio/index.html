@@ -10,7 +10,14 @@
 *{box-sizing:border-box;min-width:0}body{margin:0;height:100dvh;display:grid;grid-template-rows:1fr auto;background:var(--bg);color:var(--ink);font:16px/1.45 H,sans-serif;overflow:hidden}
 button,input{font:inherit}:focus-visible{outline:3px solid light-dark(#8c0034,#f0a9c0);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
-</style></head><body>
+</style><script>
+if (/^\?v=/.test(location.search)) history.replaceState(null, "", location.pathname + location.hash);
+(async () => { try {   // si el navegador guardó una versión anterior, carga la nueva
+  const r = await fetch("version.txt", { cache: "no-store" }), n = r.ok ? (await r.text()).trim() : "";
+  if (/^v=\d{14}$/.test(n) && n !== "v=20261226210239" && sessionStorage.getItem("lvct-version") !== n) { sessionStorage.setItem("lvct-version", n); await fetch(location.href, { cache: "reload" }); location.reload(); }
+} catch (_) {} })();
+</script>
+</head><body>
 <style>
 #libro{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none}#libro::-webkit-scrollbar{display:none}
 .v{flex:0 0 100%;display:flex;align-items:center;justify-content:center;scroll-snap-align:center}
@@ -73,4 +80,4 @@ dialog{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding
   pinta();
 }
 </script>
-<script src="proteger.js?v=20261226205500"></script></body></html>
+<script src="proteger.js?v=20261226210239"></script></body></html>
