@@ -87,6 +87,7 @@ const TEXT = {
     pending: "Render en preparación",
     cv: "Hoja de vida (PDF)",
     cvOptions: ["Ver", "Descargar", "se abre en otra pestaña"],
+    folio: "Portafolio",
     studioTitle: "Estudio",
     portraitAlt: "Retrato de Laura Camargo",
     bio: [
@@ -156,6 +157,7 @@ const TEXT = {
     pending: "Render forthcoming",
     cv: "Curriculum vitae (PDF)",
     cvOptions: ["View", "Download", "opens in a new tab"],
+    folio: "Portfolio",
     studioTitle: "Studio",
     portraitAlt: "Portrait of Laura Camargo",
     bio: [

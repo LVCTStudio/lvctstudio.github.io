@@ -228,16 +228,20 @@
     policy.scrollTop = 0;
   }
   const openPolicy = () => openText(t().privacy, PRIVACY[lang](STUDIO), false);
-  const openCv = () => {
-    const file = $("cv").getAttribute("href"), [view, save, tab] = t().cvOptions;
-    openText(t().heroCv, `<h2>${t().heroCv}</h2><p class="actions"><a class="btn" href="${file}" target="_blank" rel="noopener" aria-label="${view} (${tab})">${view}</a> <a class="btn line" href="${file}" download>${save}</a></p>`, true);
+  // Ventana con dos opciones: ver o descargar
+  const openFile = (title, page, file) => {
+    const [view, save, tab] = t().cvOptions;
+    openText(title, `<h2>${title}</h2><p class="actions"><a class="btn" href="${page}" target="_blank" rel="noopener" aria-label="${view} (${tab})">${view}</a> <a class="btn line" href="${file}" download>${save}</a></p>`, true);
   };
+  const openCv = () => openFile(t().heroCv, $("cv").getAttribute("href"), $("cv").getAttribute("href"));
+  const openFolio = () => openFile(t().folio, "portafolio/", "assets/Laura-Camargo-Portafolio.pdf");
   const openCredit = () => openText(t().creditTitle, `<h2>${t().creditTitle}</h2><p>${t().credit}</p>`, true);
 
   document.addEventListener("click", (e) => {
     const open = e.target.closest("[data-open]");
     const tab = e.target.closest("[data-group]");
     if (e.target.closest("#cv, #hero-cv") && !e.ctrlKey && !e.metaKey && !e.shiftKey) { e.preventDefault(); openCv(); }
+    else if (e.target.closest("[data-folio]") && !e.ctrlKey && !e.metaKey && !e.shiftKey) { e.preventDefault(); openFolio(); }
     else if (open) openProject(open.dataset.open);
     else if (tab) openGroup(tab.dataset.group, "jump" in tab.dataset);
     else if (e.target.closest("[data-part]")) $(`parte-${e.target.closest("[data-part]").dataset.part}`).scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
