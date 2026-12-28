@@ -947,7 +947,7 @@ const PROJECTS = [
 
 /* Etapas de trabajo */
 const STAGES = [   // [nombre, qué hago, tiempo]
-  { es: ["Conversación", "Primera reunión virtual sin costo. Reviso qué necesitas y qué información tienes.", "Entre 20 y 30 minutos"], en: ["Conversation", "A first online meeting, free of charge. I review what you need and what information you have.", "20 to 30 minutes"] },
+  { es: ["Conversación", "Primera reunión virtual sin costo. Reviso qué necesitas y qué información tienes.", "Entre 45 minutos y 1 hora"], en: ["Conversation", "A first online meeting, free of charge. I review what you need and what information you have.", "45 minutes to 1 hour"] },
   { es: ["Análisis", "Visito el lugar y estudio la prefactibilidad y la normativa. Esta etapa se cobra y se descuenta si continúas con el proyecto.", "Hasta 8 días hábiles después de la visita"], en: ["Analysis", "I visit the site and study pre-feasibility and regulations. This stage is charged, and deducted if you go ahead with the project.", "Up to 8 working days after the visit"] },
   { es: ["Propuesta", "Te entrego una memoria base, el cronograma y la cotización.", "Hasta 7 días hábiles"], en: ["Proposal", "You receive an outline brief, the schedule and the quote.", "Up to 7 working days"] },
   { es: ["Desarrollo", "Diseño, modelo y entrego lo que aprobaste en la propuesta.", "Según el cronograma de tu proyecto"], en: ["Development", "I design, model and deliver what you approved in the proposal.", "According to your project schedule"] }
